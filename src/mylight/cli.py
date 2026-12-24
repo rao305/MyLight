@@ -18,7 +18,7 @@ import numpy as np
 
 from mylight import __version__
 
-MOVEMENTS = ("straight", "left", "right", "u_turn", "unknown")
+MOVEMENTS = ("straight", "left", "right", "u_turn", "unknown", "auto")
 DEFAULT_RECORDS = "/workspace/mylight-data/p4/association_records.pkl"
 
 

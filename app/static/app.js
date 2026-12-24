@@ -44,6 +44,18 @@ function renderFrame(i) {
     if (key === "m" && ans.temporal_state) reason = ans.temporal_state + " | " + reason;
     $(key + "-reason").textContent = reason;
   }
+  const ego = r.ego_lane;
+  if (ego) {
+    $("ego-movement").textContent = "auto -> " + ego.inferred_movement;
+    const b = ego.lane_bounds;
+    const bounds = b ? "left " + b.left.length + " pts, right " + b.right.length + " pts" : "no lane bounds";
+    const why = ego.abstention_reason ? " | abstained: " + ego.abstention_reason : "";
+    $("ego-detail").textContent =
+      "confidence " + ego.confidence.toFixed(2) + " | " + ego.lane_position_hint + " | " + bounds + why;
+  } else {
+    $("ego-movement").textContent = "manual: " + r.movement;
+    $("ego-detail").textContent = "movement set by the user";
+  }
   const lat = r.latency_ms;
   const max = Math.max(...Object.values(lat), 1);
   $("latency").innerHTML = Object.entries(lat)
@@ -71,8 +83,32 @@ async function loadReplay(name) {
   renderFrame(0);
 }
 
+async function runReplay() {
+  const input = $("replay-input").value.trim();
+  if (!input) return;
+  const movement = $("movement").value;
+  const name = "replay_" + movement + "_" + Date.now();
+  const res = await fetch("/api/replays", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ input, movement, name }),
+  });
+  if (!res.ok) {
+    $("ego-detail").textContent = "replay failed (" + res.status + ")";
+    return;
+  }
+  await init();
+  $("replay").value = name;
+  await loadReplay(name);
+}
+
 async function init() {
   $("disclaimer").textContent = (await getJSON("/api/disclaimer")).text;
+  const choices = await getJSON("/api/movements");
+  $("movement").innerHTML = choices.movements
+    .map((m) => '<option value="' + m + '"' + (m === "unknown" ? " selected" : "") + '>' + (m === "auto" ? "auto (infer ego lane)" : m) + "</option>")
+    .join("");
+  $("run-replay").onclick = () => runReplay().catch((err) => { $("ego-detail").textContent = err.message; });
   const list = await getJSON("/api/replays");
   $("replay").innerHTML = list.map((r) => `<option value="${r.name}">${r.name} (${r.frames} frames)</option>`).join("");
   $("replay").addEventListener("change", (e) => loadReplay(e.target.value));

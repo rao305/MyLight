@@ -60,6 +60,14 @@ latency has not been measured; [deploy/pi](deploy/pi/README.md) is ready to run 
 
 ![Benchmark summary](docs/figures/benchmark_summary.png)
 
+### Automatic ego lane (`--movement auto`)
+
+`--movement auto` infers the ego lane and its movement from road markings and
+detected signal heads. On the same 272 held-out queries it answered 127 and abstained
+on 145 (UNKNOWN). It was correct on 65/127 answered queries (65/81 with a known movement). It never predicted LEFT (0/70). With the inferred
+movement, MyLight association answered 240/244 correctly with 3 wrong-lane greens,
+against 242/246 and 3 with the explicit movement.
+
 ## Quickstart
 
 ```bash
@@ -68,7 +76,7 @@ uv pip install --python .venv/bin/python -e ".[dev,models]"
 .venv/bin/pytest -q
 
 mylight inspect --input clip_or_frames/
-mylight replay --input clip_or_frames/ --movement left --output-dir replay_out/
+mylight replay --input clip_or_frames/ --movement auto --output-dir replay_out/
 mylight evaluate --records association_records.pkl
 mylight benchmark --input frames/ --precision fp32
 ```

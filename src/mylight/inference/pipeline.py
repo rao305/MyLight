@@ -75,9 +75,11 @@ class FrameResult:
     mylight: dict
     latency_ms: dict[str, float]
     name: str = ""
+    movement_mode: str = ""
+    ego_lane: dict | None = None
 
     def to_dict(self) -> dict:
-        return {
+        out = {
             "index": self.index,
             "name": self.name,
             "timestamp": round(self.timestamp, 4),
@@ -88,6 +90,19 @@ class FrameResult:
             "mylight": self.mylight,
             "latency_ms": {k: round(v, 3) for k, v in self.latency_ms.items()},
         }
+        if self.ego_lane is not None:
+            out["movement_mode"] = "AUTO"
+            out["ego_lane"] = self.ego_lane
+            out["inferred_movement"] = self.ego_lane["inferred_movement"]
+            out["ego_lane_confidence"] = self.ego_lane["confidence"]
+            out["lane_bounds"] = self.ego_lane["lane_bounds"]
+            out["ego_lane_abstention_reason"] = self.ego_lane["abstention_reason"]
+        return out
+
+
+def sig_box(cand) -> list[float]:
+    b = cand.box
+    return [float(b.x_min), float(b.y_min), float(b.x_max), float(b.y_max)]
 
 
 @dataclass
@@ -99,6 +114,7 @@ class MyLightPipeline:
     estimators: dict[int, SignalStateEstimator] = field(default_factory=dict)
     thresholds: Thresholds = CLS_THRESHOLDS
     use_temporal_colour: bool = True
+    ego_lane: object = None
 
     @classmethod
     def from_artifacts(
@@ -124,6 +140,8 @@ class MyLightPipeline:
     def reset(self) -> None:
         self.tracker.reset()
         self.estimators.clear()
+        if self.ego_lane is not None:
+            self.ego_lane.reset()
 
     def _detect(self, image: np.ndarray, lat: dict) -> tuple[np.ndarray, np.ndarray]:
         det = self.detector
@@ -212,6 +230,21 @@ class MyLightPipeline:
             states.append(st)
         lat["temporal"] = (time.perf_counter() - t0) * 1e3
 
+        ego = None
+        requested = movement
+        if str(movement).upper() == "AUTO":
+            from mylight.association.ego_lane import EgoLaneEstimator
+
+            t_ego = time.perf_counter()
+            if self.ego_lane is None:
+                self.ego_lane = EgoLaneEstimator.load(smooth_window=5)
+            ego = self.ego_lane.estimate(
+                image,
+                [{"box": sig_box(c), "shape": c.shape, "direction": c.direction} for c in cands],
+            )
+            movement = ego.predicted_movement
+            lat["ego_lane"] = (time.perf_counter() - t_ego) * 1e3
+
         t0 = time.perf_counter()
         obs = [c.to_observation() for c in cands]
         mv = IntendedMovement(movement)
@@ -259,6 +292,12 @@ class MyLightPipeline:
                 "reason": r.reason,
             }
 
-        return FrameResult(
+        result = FrameResult(
             index, timestamp, movement, signals, base(res_a), base(res_b), my, lat, name
         )
+        if ego is not None:
+            result.movement_mode = "AUTO"
+            result.ego_lane = ego.to_dict()
+        elif str(requested).upper() != "AUTO":
+            result.movement_mode = str(requested).upper()
+        return result

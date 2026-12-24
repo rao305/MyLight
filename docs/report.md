@@ -207,6 +207,68 @@ The small FP32 vs INT8 latency difference is run-to-run noise on the same models
 **Raspberry Pi 5:** not measured. `deploy/pi/` has the setup script, a bench replay runner
 with a bounded queue and a 30-minute soak procedure, ready to run once a Pi 5 is available.
 
+## Automatic ego-lane and movement inference
+
+`mylight replay --movement auto` estimates the ego lane and the movement it permits
+from the frame itself, so the user does not have to name the movement. The estimator
+(`src/mylight/association/ego_lane.py`) crops the lower 45% of the frame, resizes it to
+320x160, and measures painted lane markings on scan rows: the markings bracketing the
+bottom centre give the ego-lane bounds and a lane-position hint (leftmost, middle,
+rightmost, single lane). A histogram-gradient-boosting classifier combines those
+marking features with the layout and arrow types of the detected signal heads.
+
+The classifier was trained on the frozen train split only (90 segments, 1095 queries).
+The abstention threshold (0.85) was chosen on the frozen val split only. The val split
+has no left-only ego lanes (161 straight, 128 unknown), so the threshold was picked
+without left-turn examples. The model returns UNKNOWN with `shared_or_ambiguous_lane`
+when it predicts a shared lane, `low_confidence` below the threshold, and
+`no_lane_cues` when no lane marking is found. If the model file is missing, a
+conservative marking-based fallback is used. Map topology is used only for labels.
+
+Held-out result (`benchmarks/results/ego_lane_eval.json`), 272 scored queries:
+
+| Ego-lane metric | Value |
+| --- | --- |
+| Coverage (answered with a movement) | 127/272 |
+| Accuracy at coverage | 65/127 |
+| Known-movement queries answered | 81/165 |
+| Known-movement accuracy at coverage | 65/81 |
+| Abstention on known-movement queries | 84/165 |
+| Abstention on ambiguous/shared queries | 61/107 |
+| Abstention reasons | low_confidence 64, shared_or_ambiguous_lane 81 |
+| CPU latency p50 / p95 (ms) | 14.18 / 18.09 |
+
+Confusion matrix, rows = true movement, columns = predicted (LEFT, STRAIGHT, RIGHT, UNKNOWN):
+
+| True \ Predicted | LEFT | STRAIGHT | RIGHT | UNKNOWN |
+| --- | --- | --- | --- | --- |
+| LEFT (70) | 0 | 16 | 0 | 54 |
+| STRAIGHT (95) | 0 | 65 | 0 | 30 |
+| RIGHT (0) | 0 | 0 | 0 | 0 |
+| UNKNOWN (107) | 0 | 46 | 0 | 61 |
+
+Per class, counting abstentions as UNKNOWN: STRAIGHT precision 65/127, recall 65/95;
+UNKNOWN precision 61/145, recall 61/107; LEFT recall 0/70. RIGHT has no held-out support.
+
+End-to-end association on the same queries, using cached detector and classifier outputs:
+
+| Method | Coverage | Correct / answered | Wrong-lane green |
+| --- | --- | --- | --- |
+| A: any-green (ignores movement) | 270/272 | 250/270 | 18 |
+| B: nearest/plausible, explicit movement | 162/272 | 150/162 | 3 |
+| B: nearest/plausible, auto movement | 122/272 | 120/122 | 0 |
+| MyLight, explicit movement | 246/272 | 242/246 | 3 |
+| MyLight, `--movement auto` | 244/272 | 240/244 | 3 |
+
+The learned association barely changes with the inferred movement because it often
+answers UNKNOWN-movement queries correctly and the auto output is mostly STRAIGHT or
+UNKNOWN. Baseline B loses coverage because it abstains on UNKNOWN movement.
+
+Limitations: left-turn lanes are not recognised from these features; the lane-bound
+lines are coarse and can follow crosswalk stripes or the bonnet edge; a single frame
+cannot reveal the driver's intent in a shared lane; replay smooths probabilities over
+the last 5 frames, while the evaluation above scores each frame on its own.
+
 ## What is not shown
 
 - No Raspberry Pi 5 result. `deploy/pi/` is ready to run but has not been run on a Pi.

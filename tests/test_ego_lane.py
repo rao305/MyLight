@@ -1,0 +1,193 @@
+import json
+import os
+
+import cv2
+import numpy as np
+import pytest
+
+from mylight.association.ego_lane import (
+    CLASSES,
+    EgoLaneEstimate,
+    EgoLaneEstimator,
+    extract_features,
+)
+from mylight.cli import build_parser
+from mylight.inference.pipeline import FrameResult
+from mylight.replay.render import render_side_by_side
+from mylight.replay.runner import run_replay
+
+ARTIFACT = os.path.join("training", "artifacts", "ego_lane", "ego_lane_model.pkl")
+
+
+def road_frame(left_x=520, right_x=1000, yellow_left=False, marks=True, w=1550, h=2048):
+    """Synthetic front-camera frame: grey road, darker sides, painted lane lines."""
+    img = np.full((h, w, 3), 70, np.uint8)
+    img[int(h * 0.5) :, :] = (95, 95, 95)
+    if marks:
+        col_l = (40, 200, 220) if yellow_left else (235, 235, 235)
+        cv2.line(img, (left_x - 250, h), (left_x + 120, int(h * 0.55)), col_l, 14)
+        cv2.line(img, (right_x + 250, h), (right_x - 120, int(h * 0.55)), (235, 235, 235), 14)
+    return img
+
+
+def test_feature_extraction_on_synthetic_road():
+    feats, geo = extract_features(road_frame())
+    assert feats.ndim == 1 and feats.dtype == np.float32
+    assert np.isfinite(feats).all()
+    assert geo["bounds"] is not None
+    for side in ("left", "right"):
+        for x, y in geo["bounds"][side]:
+            assert 0.0 <= x <= 1.0
+            assert 0.5 <= y <= 1.0
+    blank, geo_blank = extract_features(road_frame(marks=False))
+    assert blank.shape == feats.shape
+    assert geo_blank["bounds"] is None
+
+
+def test_estimate_contract_and_fallback_without_model(tmp_path):
+    est = EgoLaneEstimator.load(str(tmp_path / "missing.pkl"))
+    assert not est.has_model
+    out = est.estimate(road_frame())
+    assert isinstance(out, EgoLaneEstimate)
+    assert out.predicted_movement in CLASSES
+    assert 0.0 <= out.confidence <= 1.0
+    assert set(out.probabilities) == set(CLASSES)
+    assert abs(sum(out.probabilities.values()) - 1.0) < 1e-4
+    assert out.source == "visual_fallback"
+    d = out.to_dict()
+    assert {"inferred_movement", "confidence", "lane_bounds", "abstention_reason"} <= set(d)
+
+
+def test_no_lane_cues_abstains(tmp_path):
+    est = EgoLaneEstimator.load(str(tmp_path / "missing.pkl"))
+    out = est.estimate(road_frame(marks=False))
+    if out.lane_bounds is None:
+        assert out.predicted_movement == "UNKNOWN"
+        assert out.abstention_reason == "no_lane_cues"
+
+
+def test_decide_abstains_on_shared_lane_and_low_confidence():
+    est = EgoLaneEstimator(model=None, min_confidence=0.6)
+    geo = {"bounds": {"left": [[0.3, 0.9]], "right": [[0.7, 0.9]]}, "hint": "middle", "n_marks": 4}
+    shared = est.decide(
+        {"LEFT": 0.1, "STRAIGHT": 0.2, "RIGHT": 0.05, "UNKNOWN": 0.65}, geo, "model"
+    )
+    assert shared.predicted_movement == "UNKNOWN"
+    assert shared.abstention_reason == "shared_or_ambiguous_lane"
+    low = est.decide({"LEFT": 0.45, "STRAIGHT": 0.35, "RIGHT": 0.05, "UNKNOWN": 0.15}, geo, "model")
+    assert low.predicted_movement == "UNKNOWN"
+    assert low.abstention_reason == "low_confidence"
+    assert low.raw_movement == "LEFT"
+    sure = est.decide({"LEFT": 0.1, "STRAIGHT": 0.8, "RIGHT": 0.0, "UNKNOWN": 0.1}, geo, "model")
+    assert sure.predicted_movement == "STRAIGHT" and sure.abstention_reason is None
+
+
+@pytest.mark.skipif(not os.path.exists(ARTIFACT), reason="ego-lane artifact not trained")
+def test_trained_model_loads_and_predicts():
+    est = EgoLaneEstimator.load(ARTIFACT, smooth_window=1)
+    assert est.has_model
+    out = est.estimate(
+        road_frame(),
+        [{"box": [700, 300, 730, 380], "shape": "CIRCULAR", "direction": "UNKNOWN"}],
+        smooth=False,
+    )
+    assert out.source == "model"
+    assert out.predicted_movement in CLASSES
+    assert out.features.shape[0] > 0
+
+
+def test_cli_accepts_movement_auto():
+    args = build_parser().parse_args(["replay", "--input", "x", "--movement", "auto"])
+    assert args.movement == "auto"
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["replay", "--input", "x", "--movement", "sideways"])
+
+
+class FakePipeline:
+    def __init__(self):
+        self.seen = []
+
+    def reset(self):
+        pass
+
+    def process(self, image, timestamp, movement="UNKNOWN", lane=None, index=0, name=""):
+        self.seen.append(movement)
+        sig = {
+            "track_id": 1,
+            "box": [10, 10, 30, 50],
+            "color": "RED",
+            "governing": True,
+            "association_score": 0.9,
+            "temporal_state": "STEADY",
+            "shape": "CIRCULAR",
+            "direction": "UNKNOWN",
+        }
+        ans = {"color": "RED", "abstained": False, "selected": 0, "reason": "r"}
+        my = dict(ans, governing=[0], confidence=0.9, temporal_state=None)
+        res = FrameResult(
+            index,
+            timestamp,
+            "STRAIGHT",
+            [sig],
+            ans,
+            ans,
+            my,
+            {"detection": 1.0, "total": 2.0},
+            name,
+        )
+        if movement == "AUTO":
+            res.movement_mode = "AUTO"
+            res.ego_lane = {
+                "inferred_movement": "STRAIGHT",
+                "raw_movement": "STRAIGHT",
+                "confidence": 0.91,
+                "probabilities": {"STRAIGHT": 0.91},
+                "lane_bounds": {
+                    "left": [[0.3, 0.8], [0.2, 0.95]],
+                    "right": [[0.7, 0.8], [0.8, 0.95]],
+                    "normalised": True,
+                },
+                "lane_position_hint": "middle",
+                "abstention_reason": None,
+                "source": "model",
+            }
+        return res
+
+
+def test_replay_auto_records_ego_lane_fields(tmp_path):
+    frames = tmp_path / "frames"
+    frames.mkdir()
+    for i in range(3):
+        cv2.imwrite(str(frames / f"{i:04d}.jpg"), road_frame(w=320, h=240))
+    out = tmp_path / "out"
+    fake = FakePipeline()
+    run_replay(fake, str(frames), "auto", str(out), write_video=False)
+    assert fake.seen == ["AUTO"] * 3
+    rows = [json.loads(line) for line in open(out / "predictions.jsonl")]
+    assert rows[0]["movement_mode"] == "AUTO"
+    assert rows[0]["inferred_movement"] == "STRAIGHT"
+    assert rows[0]["ego_lane_confidence"] == 0.91
+    assert rows[0]["lane_bounds"]["left"]
+    assert "ego_lane_abstention_reason" in rows[0]
+    img = render_side_by_side(road_frame(w=320, h=240), rows[0])
+    assert img.ndim == 3
+
+
+def test_app_offers_auto_movement(tmp_path, monkeypatch):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+
+    monkeypatch.setenv("MYLIGHT_REPLAY_ROOT", str(tmp_path))
+    from app.server import app
+
+    client = TestClient(app)
+    data = client.get("/api/movements").json()
+    assert "auto" in data["movements"] and "left" in data["movements"]
+    html = client.get("/").text
+    assert 'id="movement"' in html and "auto" in html
+    js = client.get("/static/app.js").text
+    assert "ego_lane" in js
+    bad = client.post(
+        "/api/replays", json={"input": str(tmp_path), "movement": "sideways", "name": "x"}
+    )
+    assert bad.status_code == 400
