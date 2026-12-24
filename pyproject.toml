@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mylight"
+version = "0.1.0"
+description = "Offline lane-aware traffic signal recognition research prototype"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Rohit Rao" }]
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+    "pillow",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "pandas",
+    "matplotlib",
+    "scikit-learn",
+]
+models = [
+    "torch",
+    "torchvision",
+    "onnxruntime",
+]
+
+[project.scripts]
+mylight = "mylight.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mylight"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "benchmarks", "training"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

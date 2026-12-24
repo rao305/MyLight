@@ -1,0 +1,35 @@
+# Raw datasets, media and model artifacts stay out of git
+data/raw/
+data/downloads/
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.zip
+data/**/*.tar
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.tiff
+*.pth
+*.pt
+*.onnx
+checkpoints/
+models/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
