@@ -1,0 +1,142 @@
+{
+ "bosch": [
+  [
+   "RedLeft",
+   5
+  ],
+  [
+   "RedLeft",
+   7
+  ],
+  [
+   "RedLeft",
+   9
+  ],
+  [
+   "RedLeft",
+   11
+  ],
+  [
+   "RedLeft",
+   13
+  ],
+  [
+   "RedLeft",
+   16
+  ],
+  [
+   "RedLeft",
+   20
+  ],
+  [
+   "RedLeft",
+   26
+  ],
+  [
+   "GreenLeft",
+   8
+  ],
+  [
+   "GreenLeft",
+   12
+  ],
+  [
+   "GreenLeft",
+   18
+  ],
+  [
+   "GreenRight",
+   9
+  ],
+  [
+   "GreenRight",
+   15
+  ],
+  [
+   "GreenRight",
+   25
+  ],
+  [
+   "GreenStraight",
+   8
+  ],
+  [
+   "GreenStraight",
+   12
+  ],
+  [
+   "GreenStraight",
+   25
+  ],
+  [
+   "Red",
+   8
+  ],
+  [
+   "Green",
+   20
+  ]
+ ],
+ "openlane_v2": [
+  [
+   "10073",
+   "315966255649927216",
+   "tl_09",
+   "gov. left-turn lane"
+  ],
+  [
+   "10027",
+   "315969636949927211",
+   "tl_09",
+   "gov. left-turn lane"
+  ],
+  [
+   "10026",
+   "315966113249927212",
+   "tl_01",
+   "left arrow (visual)"
+  ],
+  [
+   "10026",
+   "315966113249927212",
+   "tl_02",
+   "circular (visual)"
+  ],
+  [
+   "10018",
+   "315972882449927215",
+   "tl_00",
+   "straight arrow (visual)"
+  ],
+  [
+   "10008",
+   "315969535349927216",
+   "tl_05",
+   "circular (visual)"
+  ],
+  [
+   "10019",
+   "315969617349927211",
+   "tl_00",
+   "left arrow, horizontal (visual)"
+  ],
+  [
+   "10037",
+   "315971921449927218",
+   "tl_01",
+   "horizontal head, circular"
+  ],
+  [
+   "10019",
+   "315969615849927220",
+   "tl_07",
+   "gov. left-turn lane"
+  ],
+  [
+   "10008",
+   "315969535349927216",
+   "tl_09",
+   "distant head"
+  ]
+ ]
+}
