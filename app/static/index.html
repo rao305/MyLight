@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyLight offline replay</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>MyLight <span>offline replay viewer</span></h1>
+    <p id="disclaimer" class="disclaimer"></p>
+  </header>
+  <main>
+    <section class="controls">
+      <label>Replay <select id="replay"></select></label>
+      <button id="play">Play</button>
+      <input id="slider" type="range" min="0" max="0" value="0">
+      <span id="frame-label">-</span>
+      <label class="chime"><input id="chime" type="checkbox"> simulated chime on MyLight GREEN
+        (offline replay / stationary bench only)</label>
+    </section>
+    <section class="viewer">
+      <img id="frame" alt="side-by-side replay frame">
+    </section>
+    <section class="panels">
+      <div class="card"><h2>Baseline A: any green</h2><p id="a-answer" class="answer"></p><p id="a-reason" class="reason"></p></div>
+      <div class="card"><h2>Baseline B: nearest/plausible</h2><p id="b-answer" class="answer"></p><p id="b-reason" class="reason"></p></div>
+      <div class="card highlight"><h2>MyLight: lane-aware</h2><p id="m-answer" class="answer"></p><p id="m-reason" class="reason"></p></div>
+      <div class="card"><h2>Per-stage CPU latency (ms)</h2><div id="latency"></div></div>
+    </section>
+    <section class="timeline">
+      <h2>Answer timeline</h2>
+      <ol id="timeline"></ol>
+      <h2>Signals in this frame</h2>
+      <table id="signals"><thead><tr><th>track</th><th>colour</th><th>shape / dir</th><th>temporal state</th><th>assoc. score</th><th>governing</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

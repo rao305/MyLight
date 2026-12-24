@@ -1,0 +1,30 @@
+:root { --bg: #16181c; --card: #22252b; --text: #e8e8e8; --muted: #9aa0a6;
+  --red: #eb4040; --yellow: #f5c828; --green: #3cc85a; --unknown: #aaaaaa; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { padding: 16px 24px 4px; }
+h1 { margin: 0; font-size: 22px; }
+h1 span { color: var(--muted); font-weight: 400; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 6px; }
+.disclaimer { color: var(--yellow); font-size: 12px; margin: 6px 0 0; }
+main { padding: 8px 24px 24px; display: grid; gap: 12px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.controls input[type=range] { flex: 1; min-width: 200px; }
+.chime { color: var(--muted); font-size: 12px; }
+button, select { background: var(--card); color: var(--text); border: 1px solid #3a3f47; border-radius: 6px; padding: 6px 10px; }
+.viewer img { width: 100%; max-height: 70vh; object-fit: contain; background: #000; border-radius: 8px; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.card { background: var(--card); border-radius: 8px; padding: 12px; }
+.card.highlight { outline: 1px solid #4b6cb7; }
+.answer { font-size: 22px; font-weight: 700; margin: 0; }
+.reason { color: var(--muted); margin: 4px 0 0; }
+.red { color: var(--red); } .yellow { color: var(--yellow); } .green { color: var(--green); }
+.unknown, .off { color: var(--unknown); }
+.bar { display: grid; grid-template-columns: 100px 1fr 50px; align-items: center; gap: 6px; font-size: 12px; }
+.bar i { display: block; height: 8px; background: #4b6cb7; border-radius: 4px; }
+.timeline ol { max-height: 180px; overflow: auto; padding-left: 20px; }
+.timeline li { cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+td, th { padding: 4px 6px; border-bottom: 1px solid #30343b; text-align: left; }
+tr.gov { background: #2b3242; }
+.error { color: var(--red); padding: 24px; }
