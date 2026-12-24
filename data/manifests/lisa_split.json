@@ -1,0 +1,42 @@
+{
+ "dataset": "LISA Traffic Light, public YOLO box export (dronefreak/LISA-Traffic-Lights), train and val clips, 1280x960",
+ "grouping": "video clip",
+ "seed": null,
+ "note": "whole recordings are assigned to one split; no frame crosses splits",
+ "splits": {
+  "train": {
+   "groups": {
+    "dayClip1": 2161,
+    "dayClip10": 49,
+    "dayClip11": 1053,
+    "dayClip12": 152,
+    "dayClip13": 693,
+    "dayClip2": 1031,
+    "dayClip3": 441,
+    "nightClip2": 1150,
+    "nightClip3": 526,
+    "nightClip4": 527
+   },
+   "frames": 7783
+  },
+  "val": {
+   "groups": {
+    "dayClip4": 398,
+    "nightClip1": 591
+   },
+   "frames": 989
+  },
+  "test": {
+   "groups": {
+    "dayClip8": 1000,
+    "nightClip5": 454
+   },
+   "frames": 1454
+  }
+ },
+ "boxes": {
+  "train": 18349,
+  "val": 2529,
+  "test": 2827
+ }
+}
