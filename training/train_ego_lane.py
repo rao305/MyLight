@@ -219,9 +219,7 @@ def main() -> None:
     val_pred = decide_batch(val_probs_raw, val_classes, thresholds)
 
     cm_labels = list(CLASSES)
-    cv_cm = [
-        [int(((yt == a) & (oof_pred == b)).sum()) for b in cm_labels] for a in cm_labels
-    ]
+    cv_cm = [[int(((yt == a) & (oof_pred == b)).sum()) for b in cm_labels] for a in cm_labels]
     summary = {
         "model": "HistGradientBoostingClassifier",
         "class_weight": "balanced sample weights",
