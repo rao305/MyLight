@@ -240,7 +240,15 @@ class MyLightPipeline:
                 self.ego_lane = EgoLaneEstimator.load(smooth_window=5)
             ego = self.ego_lane.estimate(
                 image,
-                [{"box": sig_box(c), "shape": c.shape, "direction": c.direction} for c in cands],
+                [
+                    {
+                        "box": sig_box(c),
+                        "shape": c.shape,
+                        "direction": c.direction,
+                        "color": c.color,
+                    }
+                    for c in cands
+                ],
             )
             movement = ego.predicted_movement
             lat["ego_lane"] = (time.perf_counter() - t_ego) * 1e3

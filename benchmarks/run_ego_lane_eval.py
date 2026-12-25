@@ -62,7 +62,12 @@ def main() -> None:
     for r in held:
         img = cv2.imread(r["image"])
         signals = [
-            {"box": d["box"], "shape": d["pred"]["shape"], "direction": d["pred"]["direction"]}
+            {
+                "box": d["box"],
+                "shape": d["pred"]["shape"],
+                "direction": d["pred"]["direction"],
+                "color": d["pred"]["color"],
+            }
             for d in r["det"]
         ]
         t0 = time.perf_counter()
@@ -111,6 +116,7 @@ def main() -> None:
         "labels": dict(Counter(y.tolist())),
         "source": estimates[0].source if estimates else None,
         "min_confidence": est.min_confidence,
+        "class_thresholds": est.class_thresholds,
         "coverage": ratio(int(answered.sum()), len(y)),
         "abstention_rate": ratio(int((~answered).sum()), len(y)),
         "accuracy_at_coverage": ratio(int(((pred == y) & answered).sum()), int(answered.sum())),
@@ -168,14 +174,16 @@ def main() -> None:
     out = {
         "dataset": "OpenLane-V2 subset_A val, Argoverse 2 ring_front_center, frozen "
         "location-cluster-disjoint split, held-out part",
-        "protocol": "ego-lane model trained on train split only; abstention threshold tuned on "
-        "val only; held-out evaluated once. Queries scored are those whose governing lights "
+        "protocol": "ego-lane model trained on train split only with balanced sample weights; "
+        "per-class thresholds tuned via 5-fold location-clustered GroupKFold CV on train only; "
+        "held-out evaluated once. Queries scored are those whose governing lights "
         "show one known colour (same 272 as Phase 4).",
         "ego_lane": ego,
         "association_end_to_end": assoc,
         "limitations": [
-            "The val split contains no LEFT-only ego lanes, so the abstention threshold was "
-            "chosen without left-turn examples.",
+            "The frozen OpenLane-V2 train split contains only 95 LEFT-only queries across 4 "
+            "location clusters (and val contains 0), which sharply limits cross-intersection "
+            "LEFT-lane generalization from single front-camera frames without map priors.",
             "OpenLane-V2 has no RIGHT-only ego-lane queries in the held-out split; right turns "
             "appear only inside shared lanes labelled UNKNOWN.",
             "A single front camera frame does not show the driver's intended movement in a "

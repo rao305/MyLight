@@ -82,6 +82,27 @@ def test_decide_abstains_on_shared_lane_and_low_confidence():
     assert sure.predicted_movement == "STRAIGHT" and sure.abstention_reason is None
 
 
+def test_decide_supports_per_class_thresholds():
+    est = EgoLaneEstimator(
+        model=None,
+        min_confidence=0.85,
+        class_thresholds={"LEFT": 0.2, "STRAIGHT": 0.85, "RIGHT": 0.5},
+    )
+    geo = {
+        "bounds": {"left": [[0.3, 0.9]], "right": [[0.7, 0.9]]},
+        "hint": "leftmost",
+        "n_marks": 4,
+    }
+    left = est.decide({"LEFT": 0.35, "STRAIGHT": 0.45, "RIGHT": 0.0, "UNKNOWN": 0.20}, geo, "model")
+    assert left.predicted_movement == "LEFT"
+    assert left.abstention_reason is None
+    abstain = est.decide(
+        {"LEFT": 0.10, "STRAIGHT": 0.65, "RIGHT": 0.0, "UNKNOWN": 0.25}, geo, "model"
+    )
+    assert abstain.predicted_movement == "UNKNOWN"
+    assert abstain.abstention_reason == "low_confidence"
+
+
 @pytest.mark.skipif(not os.path.exists(ARTIFACT), reason="ego-lane artifact not trained")
 def test_trained_model_loads_and_predicts():
     est = EgoLaneEstimator.load(ARTIFACT, smooth_window=1)

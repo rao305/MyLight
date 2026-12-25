@@ -217,38 +217,41 @@ bottom centre give the ego-lane bounds and a lane-position hint (leftmost, middl
 rightmost, single lane). A histogram-gradient-boosting classifier combines those
 marking features with the layout and arrow types of the detected signal heads.
 
-The classifier was trained on the frozen train split only (90 segments, 1095 queries).
-The abstention threshold (0.85) was chosen on the frozen val split only. The val split
-has no left-only ego lanes (161 straight, 128 unknown), so the threshold was picked
-without left-turn examples. The model returns UNKNOWN with `shared_or_ambiguous_lane`
-when it predicts a shared lane, `low_confidence` below the threshold, and
-`no_lane_cues` when no lane marking is found. If the model file is missing, a
-conservative marking-based fallback is used. Map topology is used only for labels.
+The classifier (835 features: scan-row lane markings, left-turn pocket paint cues, and
+detected signal-head layout) was trained on the frozen train split only (90 segments,
+1095 queries) with balanced sample weights. Per-class thresholds (`LEFT` 0.20, `STRAIGHT`
+0.85, `RIGHT` 0.50) were selected via 5-fold location-clustered `GroupKFold` CV on `train`
+only (because `val` has no left-only ego lanes: 161 straight, 128 unknown). The model
+returns UNKNOWN with `shared_or_ambiguous_lane` when it predicts a shared lane,
+`low_confidence` below threshold, and `no_lane_cues` when no lane marking is found. If
+the model file is missing, a conservative marking-based fallback is used. Map topology is
+used only for labels.
 
 Held-out result (`benchmarks/results/ego_lane_eval.json`), 272 scored queries:
 
 | Ego-lane metric | Value |
 | --- | --- |
-| Coverage (answered with a movement) | 127/272 |
-| Accuracy at coverage | 65/127 |
-| Known-movement queries answered | 81/165 |
-| Known-movement accuracy at coverage | 65/81 |
-| Abstention on known-movement queries | 84/165 |
+| Coverage (answered with a movement) | 122/272 |
+| Accuracy at coverage | 61/122 |
+| Known-movement queries answered | 76/165 |
+| Known-movement accuracy at coverage | 61/76 |
+| Abstention on known-movement queries | 89/165 |
 | Abstention on ambiguous/shared queries | 61/107 |
-| Abstention reasons | low_confidence 64, shared_or_ambiguous_lane 81 |
-| CPU latency p50 / p95 (ms) | 14.18 / 18.09 |
+| Abstention reasons | low_confidence 46, shared_or_ambiguous_lane 104 |
+| CPU latency p50 / p95 (ms) | 16.07 / 31.80 |
 
 Confusion matrix, rows = true movement, columns = predicted (LEFT, STRAIGHT, RIGHT, UNKNOWN):
 
 | True \ Predicted | LEFT | STRAIGHT | RIGHT | UNKNOWN |
 | --- | --- | --- | --- | --- |
-| LEFT (70) | 0 | 16 | 0 | 54 |
-| STRAIGHT (95) | 0 | 65 | 0 | 30 |
+| LEFT (70) | 6 | 9 | 0 | 55 |
+| STRAIGHT (95) | 6 | 55 | 0 | 34 |
 | RIGHT (0) | 0 | 0 | 0 | 0 |
-| UNKNOWN (107) | 0 | 46 | 0 | 61 |
+| UNKNOWN (107) | 23 | 23 | 0 | 61 |
 
-Per class, counting abstentions as UNKNOWN: STRAIGHT precision 65/127, recall 65/95;
-UNKNOWN precision 61/145, recall 61/107; LEFT recall 0/70. RIGHT has no held-out support.
+Per class, counting abstentions as UNKNOWN: LEFT precision 6/35, recall 6/70; STRAIGHT
+precision 55/87, recall 55/95; UNKNOWN precision 61/150, recall 61/107. RIGHT has no
+held-out support.
 
 End-to-end association on the same queries, using cached detector and classifier outputs:
 
@@ -256,18 +259,23 @@ End-to-end association on the same queries, using cached detector and classifier
 | --- | --- | --- | --- |
 | A: any-green (ignores movement) | 270/272 | 250/270 | 18 |
 | B: nearest/plausible, explicit movement | 162/272 | 150/162 | 3 |
-| B: nearest/plausible, auto movement | 122/272 | 120/122 | 0 |
+| B: nearest/plausible, auto movement | 117/272 | 113/117 | 0 |
 | MyLight, explicit movement | 246/272 | 242/246 | 3 |
-| MyLight, `--movement auto` | 244/272 | 240/244 | 3 |
+| MyLight, `--movement auto` | 246/272 | 242/246 | 3 |
 
-The learned association barely changes with the inferred movement because it often
-answers UNKNOWN-movement queries correctly and the auto output is mostly STRAIGHT or
-UNKNOWN. Baseline B loses coverage because it abstains on UNKNOWN movement.
+With class-balanced training and per-class GroupKFold thresholds, `--movement auto`
+matches explicit-movement MyLight end-to-end (242/246 correct, 3 wrong-lane greens).
+Baseline B loses coverage because it abstains on UNKNOWN movement.
 
-Limitations: left-turn lanes are not recognised from these features; the lane-bound
-lines are coarse and can follow crosswalk stripes or the bonnet edge; a single frame
-cannot reveal the driver's intent in a shared lane; replay smooths probabilities over
-the last 5 frames, while the evaluation above scores each frame on its own.
+Limitations: standalone `LEFT` recall remains low (6/70) because the frozen OpenLane-V2
+`subset_A val` train split contains only 95 `LEFT`-only queries across 4 distinct location
+clusters (and 0 in `val`), which sharply limits cross-intersection generalization from a
+single front-camera frame without map or turn-signal priors (confirmed on train-only
+location-disjoint CV with both hand-crafted features and a frozen ImageNet
+MobileNetV3-Small backbone). The lane-bound lines are coarse and can follow crosswalk
+stripes or the bonnet edge; a single frame cannot reveal driver intent in a shared lane;
+replay smooths probabilities over the last 5 frames, while the evaluation above scores
+each frame independently.
 
 ## What is not shown
 

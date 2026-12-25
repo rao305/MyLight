@@ -1,6 +1,6 @@
 {
   "dataset": "OpenLane-V2 subset_A val, Argoverse 2 ring_front_center, frozen location-cluster-disjoint split, held-out part",
-  "protocol": "ego-lane model trained on train split only; abstention threshold tuned on val only; held-out evaluated once. Queries scored are those whose governing lights show one known colour (same 272 as Phase 4).",
+  "protocol": "ego-lane model trained on train split only with balanced sample weights; per-class thresholds tuned via 5-fold location-clustered GroupKFold CV on train only; held-out evaluated once. Queries scored are those whose governing lights show one known colour (same 272 as Phase 4).",
   "ego_lane": {
     "scored_queries": 272,
     "heldout_records": 289,
@@ -12,46 +12,51 @@
     },
     "source": "model",
     "min_confidence": 0.85,
+    "class_thresholds": {
+      "LEFT": 0.2,
+      "STRAIGHT": 0.85,
+      "RIGHT": 0.5
+    },
     "coverage": {
-      "num": 127,
+      "num": 122,
       "den": 272,
-      "value": 0.4669
+      "value": 0.4485
     },
     "abstention_rate": {
-      "num": 145,
+      "num": 150,
       "den": 272,
-      "value": 0.5331
+      "value": 0.5515
     },
     "accuracy_at_coverage": {
-      "num": 65,
-      "den": 127,
-      "value": 0.5118
+      "num": 61,
+      "den": 122,
+      "value": 0.5
     },
     "accuracy_over_all_queries_abstention_counts_wrong": {
-      "num": 126,
+      "num": 122,
       "den": 272,
-      "value": 0.4632
+      "value": 0.4485
     },
     "known_movement_queries": 165,
     "known_movement_coverage": {
-      "num": 81,
+      "num": 76,
       "den": 165,
-      "value": 0.4909
+      "value": 0.4606
     },
     "known_movement_abstention_rate": {
-      "num": 84,
+      "num": 89,
       "den": 165,
-      "value": 0.5091
+      "value": 0.5394
     },
     "known_movement_accuracy_at_coverage": {
-      "num": 65,
-      "den": 81,
-      "value": 0.8025
+      "num": 61,
+      "den": 76,
+      "value": 0.8026
     },
     "known_movement_correct_over_known": {
-      "num": 65,
+      "num": 61,
       "den": 165,
-      "value": 0.3939
+      "value": 0.3697
     },
     "ambiguous_or_shared_queries": 107,
     "ambiguous_abstention_rate": {
@@ -65,28 +70,28 @@
       "value": 0.4299
     },
     "raw_argmax_accuracy_without_abstention": {
-      "num": 108,
+      "num": 120,
       "den": 272,
-      "value": 0.3971
+      "value": 0.4412
     },
     "abstention_reasons": {
-      "low_confidence": 64,
-      "shared_or_ambiguous_lane": 81
+      "shared_or_ambiguous_lane": 104,
+      "low_confidence": 46
     },
     "per_class": {
       "LEFT": {
         "support": 70,
-        "predicted": 0,
-        "precision": null,
-        "recall": 0.0,
-        "f1": null
+        "predicted": 35,
+        "precision": 0.1714,
+        "recall": 0.0857,
+        "f1": 0.1143
       },
       "STRAIGHT": {
         "support": 95,
-        "predicted": 127,
-        "precision": 0.5118,
-        "recall": 0.6842,
-        "f1": 0.5856
+        "predicted": 87,
+        "precision": 0.6322,
+        "recall": 0.5789,
+        "f1": 0.6044
       },
       "RIGHT": {
         "support": 0,
@@ -97,10 +102,10 @@
       },
       "UNKNOWN": {
         "support": 107,
-        "predicted": 145,
-        "precision": 0.4207,
+        "predicted": 150,
+        "precision": 0.4067,
         "recall": 0.5701,
-        "f1": 0.4841
+        "f1": 0.4747
       }
     },
     "confusion_matrix": {
@@ -112,16 +117,16 @@
       ],
       "matrix": [
         [
+          6,
+          9,
           0,
-          16,
-          0,
-          54
+          55
         ],
         [
+          6,
+          55,
           0,
-          65,
-          0,
-          30
+          34
         ],
         [
           0,
@@ -130,8 +135,8 @@
           0
         ],
         [
-          0,
-          46,
+          23,
+          23,
           0,
           61
         ]
@@ -146,16 +151,16 @@
       ],
       "matrix": [
         [
+          4,
+          20,
           0,
-          42,
-          0,
-          28
+          46
         ],
         [
-          2,
-          74,
+          3,
+          75,
           0,
-          19
+          17
         ],
         [
           0,
@@ -164,17 +169,17 @@
           0
         ],
         [
-          1,
-          72,
+          13,
+          53,
           0,
-          34
+          41
         ]
       ]
     },
     "cpu_latency_ms": {
-      "p50": 14.18,
-      "p95": 18.09,
-      "mean": 14.8,
+      "p50": 16.07,
+      "p95": 31.8,
+      "mean": 19.76,
       "note": "single frame, feature extraction + classifier, this x86-64 CPU"
     }
   },
@@ -217,19 +222,19 @@
     },
     "B_nearest_plausible_auto_movement": {
       "coverage": {
-        "num": 122,
+        "num": 117,
         "den": 272,
-        "value": 0.4485
+        "value": 0.4301
       },
       "accuracy_at_coverage": {
-        "num": 120,
-        "den": 122,
-        "value": 0.9836
+        "num": 113,
+        "den": 117,
+        "value": 0.9658
       },
       "correct_over_all_queries": {
-        "num": 120,
+        "num": 113,
         "den": 272,
-        "value": 0.4412
+        "value": 0.4154
       },
       "wrong_lane_green_events": 0
     },
@@ -253,19 +258,19 @@
     },
     "C_mylight_auto_movement": {
       "coverage": {
-        "num": 244,
+        "num": 246,
         "den": 272,
-        "value": 0.8971
+        "value": 0.9044
       },
       "accuracy_at_coverage": {
-        "num": 240,
-        "den": 244,
-        "value": 0.9836
+        "num": 242,
+        "den": 246,
+        "value": 0.9837
       },
       "correct_over_all_queries": {
-        "num": 240,
+        "num": 242,
         "den": 272,
-        "value": 0.8824
+        "value": 0.8897
       },
       "wrong_lane_green_events": 3
     },
@@ -289,7 +294,7 @@
     }
   },
   "limitations": [
-    "The val split contains no LEFT-only ego lanes, so the abstention threshold was chosen without left-turn examples.",
+    "The frozen OpenLane-V2 train split contains only 95 LEFT-only queries across 4 location clusters (and val contains 0), which sharply limits cross-intersection LEFT-lane generalization from single front-camera frames without map priors.",
     "OpenLane-V2 has no RIGHT-only ego-lane queries in the held-out split; right turns appear only inside shared lanes labelled UNKNOWN.",
     "A single front camera frame does not show the driver's intended movement in a shared lane; UNKNOWN is the correct output there.",
     "Association uses the inferred movement with no map lane geometry, as in replay."

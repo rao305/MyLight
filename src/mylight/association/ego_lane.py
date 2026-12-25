@@ -223,7 +223,6 @@ def _signal_features(signals: list[dict] | None, width: float) -> list[float]:
     ]
 
 
-
 def pocket_features(
     white: np.ndarray,
     yellow: np.ndarray,
@@ -427,10 +426,16 @@ class EgoLaneEstimator:
         classes: tuple[str, ...] = CLASSES,
         min_confidence: float = 0.5,
         smooth_window: int = 1,
+        class_thresholds: dict[str, float] | None = None,
     ) -> None:
         self.model = model
         self.classes = tuple(classes)
         self.min_confidence = float(min_confidence)
+        self.class_thresholds = (
+            {str(k): float(v) for k, v in class_thresholds.items()}
+            if class_thresholds is not None
+            else None
+        )
         self.smooth_window = max(1, int(smooth_window))
         self._history: list[np.ndarray] = []
 
@@ -445,6 +450,7 @@ class EgoLaneEstimator:
                 tuple(art["classes"]),
                 float(art["min_confidence"]),
                 smooth_window,
+                class_thresholds=art.get("class_thresholds"),
             )
         return cls(None, CLASSES, 0.5, smooth_window)
 
@@ -482,6 +488,19 @@ class EgoLaneEstimator:
             pred, reason = "UNKNOWN", "no_lane_cues"
         elif raw == "UNKNOWN":
             reason = "shared_or_ambiguous_lane"
+        elif self.class_thresholds is not None:
+            best, best_score = None, -1.0
+            for c in ("LEFT", "STRAIGHT", "RIGHT"):
+                p_c = float(probs.get(c, 0.0))
+                t_c = float(self.class_thresholds.get(c, self.min_confidence))
+                if p_c >= t_c:
+                    score = p_c / max(t_c, 1e-6)
+                    if score > best_score:
+                        best, best_score = c, score
+            if best is not None:
+                pred = best
+            else:
+                pred, reason = "UNKNOWN", "low_confidence"
         elif probs[raw] < self.min_confidence:
             pred, reason = "UNKNOWN", "low_confidence"
         return EgoLaneEstimate(
