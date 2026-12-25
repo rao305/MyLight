@@ -11,87 +11,87 @@
       "UNKNOWN": 107
     },
     "source": "model",
-    "min_confidence": 0.85,
+    "min_confidence": 0.4,
     "class_thresholds": {
-      "LEFT": 0.2,
-      "STRAIGHT": 0.85,
+      "LEFT": 0.3,
+      "STRAIGHT": 0.4,
       "RIGHT": 0.5
     },
     "coverage": {
-      "num": 122,
+      "num": 154,
       "den": 272,
-      "value": 0.4485
+      "value": 0.5662
     },
     "abstention_rate": {
+      "num": 118,
+      "den": 272,
+      "value": 0.4338
+    },
+    "accuracy_at_coverage": {
+      "num": 93,
+      "den": 154,
+      "value": 0.6039
+    },
+    "accuracy_over_all_queries_abstention_counts_wrong": {
       "num": 150,
       "den": 272,
       "value": 0.5515
     },
-    "accuracy_at_coverage": {
-      "num": 61,
-      "den": 122,
-      "value": 0.5
-    },
-    "accuracy_over_all_queries_abstention_counts_wrong": {
-      "num": 122,
-      "den": 272,
-      "value": 0.4485
-    },
     "known_movement_queries": 165,
     "known_movement_coverage": {
-      "num": 76,
+      "num": 104,
       "den": 165,
-      "value": 0.4606
+      "value": 0.6303
     },
     "known_movement_abstention_rate": {
-      "num": 89,
-      "den": 165,
-      "value": 0.5394
-    },
-    "known_movement_accuracy_at_coverage": {
-      "num": 61,
-      "den": 76,
-      "value": 0.8026
-    },
-    "known_movement_correct_over_known": {
       "num": 61,
       "den": 165,
       "value": 0.3697
     },
+    "known_movement_accuracy_at_coverage": {
+      "num": 93,
+      "den": 104,
+      "value": 0.8942
+    },
+    "known_movement_correct_over_known": {
+      "num": 93,
+      "den": 165,
+      "value": 0.5636
+    },
     "ambiguous_or_shared_queries": 107,
     "ambiguous_abstention_rate": {
-      "num": 61,
+      "num": 57,
       "den": 107,
-      "value": 0.5701
+      "value": 0.5327
     },
     "ambiguous_answered_with_a_movement": {
-      "num": 46,
+      "num": 50,
       "den": 107,
-      "value": 0.4299
+      "value": 0.4673
     },
     "raw_argmax_accuracy_without_abstention": {
-      "num": 120,
+      "num": 150,
       "den": 272,
-      "value": 0.4412
+      "value": 0.5515
     },
     "abstention_reasons": {
-      "shared_or_ambiguous_lane": 104,
-      "low_confidence": 46
+      "low_confidence": 28,
+      "shared_or_ambiguous_lane": 90
     },
     "per_class": {
       "LEFT": {
         "support": 70,
-        "predicted": 35,
-        "precision": 0.1714,
-        "recall": 0.0857,
-        "f1": 0.1143
+        "predicted": 33,
+        "precision": 0.7273,
+        "recall": 0.3429,
+        "f1": 0.466
       },
       "STRAIGHT": {
         "support": 95,
-        "predicted": 87,
-        "precision": 0.6322,
-        "recall": 0.5789,
-        "f1": 0.6044
+        "predicted": 121,
+        "precision": 0.5702,
+        "recall": 0.7263,
+        "f1": 0.6389
       },
       "RIGHT": {
         "support": 0,
@@ -102,10 +102,10 @@
       },
       "UNKNOWN": {
         "support": 107,
-        "predicted": 150,
-        "precision": 0.4067,
-        "recall": 0.5701,
-        "f1": 0.4747
+        "predicted": 118,
+        "precision": 0.4831,
+        "recall": 0.5327,
+        "f1": 0.5067
       }
     },
     "confusion_matrix": {
@@ -117,16 +117,16 @@
       ],
       "matrix": [
         [
-          6,
-          9,
+          24,
+          10,
           0,
-          55
+          36
         ],
         [
-          6,
-          55,
+          1,
+          69,
           0,
-          34
+          25
         ],
         [
           0,
@@ -135,10 +135,10 @@
           0
         ],
         [
-          23,
-          23,
+          8,
+          42,
           0,
-          61
+          57
         ]
       ]
     },
@@ -151,16 +151,16 @@
       ],
       "matrix": [
         [
-          4,
-          20,
+          26,
+          14,
           0,
-          46
+          30
         ],
         [
-          3,
-          75,
+          1,
+          79,
           0,
-          17
+          15
         ],
         [
           0,
@@ -169,17 +169,17 @@
           0
         ],
         [
-          13,
-          53,
+          8,
+          54,
           0,
-          41
+          45
         ]
       ]
     },
     "cpu_latency_ms": {
-      "p50": 16.07,
-      "p95": 31.8,
-      "mean": 19.76,
+      "p50": 51.4,
+      "p95": 56.25,
+      "mean": 51.49,
       "note": "single frame, feature extraction + classifier, this x86-64 CPU"
     }
   },
@@ -222,21 +222,21 @@
     },
     "B_nearest_plausible_auto_movement": {
       "coverage": {
-        "num": 117,
+        "num": 150,
         "den": 272,
-        "value": 0.4301
+        "value": 0.5515
       },
       "accuracy_at_coverage": {
-        "num": 113,
-        "den": 117,
-        "value": 0.9658
+        "num": 143,
+        "den": 150,
+        "value": 0.9533
       },
       "correct_over_all_queries": {
-        "num": 113,
+        "num": 143,
         "den": 272,
-        "value": 0.4154
+        "value": 0.5257
       },
-      "wrong_lane_green_events": 0
+      "wrong_lane_green_events": 3
     },
     "C_mylight_explicit_movement": {
       "coverage": {
@@ -291,6 +291,176 @@
         "value": 0.9191
       },
       "wrong_lane_green_events": 18
+    }
+  },
+  "expanded_eval": {
+    "note": "location-disjoint official subset_A train segments, >=150 m from frozen held-out, frozen train/val, and expanded training segments",
+    "segments": [
+      "00013",
+      "00018",
+      "00040",
+      "00064",
+      "00093",
+      "00226",
+      "00364",
+      "00430",
+      "00617",
+      "00634",
+      "00699"
+    ],
+    "scored_queries": 210,
+    "labels": {
+      "UNKNOWN": 54,
+      "STRAIGHT": 100,
+      "RIGHT": 25,
+      "LEFT": 31
+    },
+    "coverage": {
+      "num": 102,
+      "den": 210,
+      "value": 0.4857
+    },
+    "accuracy_at_coverage": {
+      "num": 85,
+      "den": 102,
+      "value": 0.8333
+    },
+    "accuracy_over_all_queries_abstention_counts_wrong": {
+      "num": 136,
+      "den": 210,
+      "value": 0.6476
+    },
+    "known_movement_abstention_rate": {
+      "num": 57,
+      "den": 156,
+      "value": 0.3654
+    },
+    "ambiguous_abstention_rate": {
+      "num": 51,
+      "den": 54,
+      "value": 0.9444
+    },
+    "per_class": {
+      "LEFT": {
+        "support": 31,
+        "predicted": 23,
+        "precision": 0.8261,
+        "recall": 0.6129
+      },
+      "STRAIGHT": {
+        "support": 100,
+        "predicted": 79,
+        "precision": 0.8354,
+        "recall": 0.66
+      },
+      "RIGHT": {
+        "support": 25,
+        "predicted": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "UNKNOWN": {
+        "support": 54,
+        "predicted": 108,
+        "precision": 0.4722,
+        "recall": 0.9444
+      }
+    },
+    "confusion_matrix": {
+      "labels_rows_true_cols_pred": [
+        "LEFT",
+        "STRAIGHT",
+        "RIGHT",
+        "UNKNOWN"
+      ],
+      "matrix": [
+        [
+          19,
+          2,
+          0,
+          10
+        ],
+        [
+          3,
+          66,
+          0,
+          31
+        ],
+        [
+          0,
+          9,
+          0,
+          16
+        ],
+        [
+          1,
+          2,
+          0,
+          51
+        ]
+      ]
+    },
+    "association_end_to_end_no_map_lane": {
+      "C_mylight_explicit_movement": {
+        "coverage": {
+          "num": 188,
+          "den": 210,
+          "value": 0.8952
+        },
+        "accuracy_at_coverage": {
+          "num": 155,
+          "den": 188,
+          "value": 0.8245
+        },
+        "correct_over_all_queries": {
+          "num": 155,
+          "den": 210,
+          "value": 0.7381
+        },
+        "wrong_lane_green_events": 17
+      },
+      "C_mylight_auto_movement": {
+        "coverage": {
+          "num": 187,
+          "den": 210,
+          "value": 0.8905
+        },
+        "accuracy_at_coverage": {
+          "num": 154,
+          "den": 187,
+          "value": 0.8235
+        },
+        "correct_over_all_queries": {
+          "num": 154,
+          "den": 210,
+          "value": 0.7333
+        },
+        "wrong_lane_green_events": 17
+      }
+    }
+  },
+  "edge_cases": {
+    "u_turn_labels": 0,
+    "u_turn_note": "OpenLane-V2 subset A queries used here have no U-turn movement labels.",
+    "right_on_red": {
+      "go": false,
+      "caution": "right_on_red_stop_then_proceed_only_if_permitted"
+    },
+    "red_stop": {
+      "go": false,
+      "caution": "red_stop"
+    },
+    "flashing_red": {
+      "go": false,
+      "caution": "flashing_red_stop"
+    },
+    "flashing_yellow": {
+      "go": false,
+      "caution": "flashing_yellow_caution"
+    },
+    "green_go": {
+      "go": true,
+      "caution": null
     }
   },
   "limitations": [

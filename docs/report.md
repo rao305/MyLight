@@ -210,72 +210,83 @@ with a bounded queue and a 30-minute soak procedure, ready to run once a Pi 5 is
 ## Automatic ego-lane and movement inference
 
 `mylight replay --movement auto` estimates the ego lane and the movement it permits
-from the frame itself, so the user does not have to name the movement. The estimator
-(`src/mylight/association/ego_lane.py`) crops the lower 45% of the frame, resizes it to
-320x160, and measures painted lane markings on scan rows: the markings bracketing the
-bottom centre give the ego-lane bounds and a lane-position hint (leftmost, middle,
-rightmost, single lane). A histogram-gradient-boosting classifier combines those
-marking features with the layout and arrow types of the detected signal heads.
+from the frame itself. The estimator (`src/mylight/association/ego_lane.py`) crops the
+lower 45% of the frame, resizes it to 320x160, and measures painted lane markings.
+Those markings, left-turn pocket paint cues, and the layout of detected signal heads
+form an 835-feature vector.
 
-The classifier (835 features: scan-row lane markings, left-turn pocket paint cues, and
-detected signal-head layout) was trained on the frozen train split only (90 segments,
-1095 queries) with balanced sample weights. Per-class thresholds (`LEFT` 0.20, `STRAIGHT`
-0.85, `RIGHT` 0.50) were selected via 5-fold location-clustered `GroupKFold` CV on `train`
-only (because `val` has no left-only ego lanes: 161 straight, 128 unknown). The model
-returns UNKNOWN with `shared_or_ambiguous_lane` when it predicts a shared lane,
-`low_confidence` below threshold, and `no_lane_cues` when no lane marking is found. If
-the model file is missing, a conservative marking-based fallback is used. Map topology is
-used only for labels.
+The earlier model was trained only on the frozen 90-segment train split (1095 queries,
+95 LEFT-only). That model recalled 6/70 LEFT queries on the frozen 272-query held-out
+split, with precision 6/35. Additional official OpenLane-V2 subset_A train segments
+were added only when their trajectories stay at least 150 m from every frozen held-out
+trajectory. Segments reserved for an expanded evaluation slice were also kept at least
+150 m from the expanded training segments and from the frozen train and val segments.
+The expanded training set has 2942 queries: LEFT 364, RIGHT 168, STRAIGHT 1376,
+UNKNOWN 1034. A class-balanced random forest replaced the gradient-boosting model
+because it had the better LEFT precision on location-clustered GroupKFold CV of that
+training set. Per-class thresholds (`LEFT` 0.30, `STRAIGHT` 0.40, `RIGHT` 0.50) were
+chosen from those CV predictions only. The frozen held-out split was not used for
+training or threshold selection.
 
-Held-out result (`benchmarks/results/ego_lane_eval.json`), 272 scored queries:
+Train CV after the expansion: LEFT precision 61/264 = 0.231, recall 61/364 = 0.168.
+RIGHT was never predicted correctly on CV. A CPU fine-tune of MobileNetV3-Small on
+the road crop overfit and did not improve LEFT on the held-out location groups, so it
+was not used. No RunPod GPU was started.
 
-| Ego-lane metric | Value |
-| --- | --- |
-| Coverage (answered with a movement) | 122/272 |
-| Accuracy at coverage | 61/122 |
-| Known-movement queries answered | 76/165 |
-| Known-movement accuracy at coverage | 61/76 |
-| Abstention on known-movement queries | 89/165 |
-| Abstention on ambiguous/shared queries | 61/107 |
-| Abstention reasons | low_confidence 46, shared_or_ambiguous_lane 104 |
-| CPU latency p50 / p95 (ms) | 16.07 / 31.80 |
+Held-out result on the original 272 scored queries:
 
-Confusion matrix, rows = true movement, columns = predicted (LEFT, STRAIGHT, RIGHT, UNKNOWN):
+| Ego-lane metric | Before (6/70 LEFT) | After |
+| --- | --- | --- |
+| Coverage | 122/272 | 154/272 |
+| Accuracy at coverage | 61/122 | 93/154 |
+| Accuracy, abstention counts as wrong | 122/272 | 150/272 |
+| Known-movement queries answered | 76/165 | 104/165 |
+| Abstention on known-movement queries | 89/165 | 61/165 |
+| Abstention on ambiguous/shared queries | 61/107 | 57/107 |
+| LEFT precision / recall | 6/35 / 6/70 | 24/33 / 24/70 |
+| STRAIGHT precision / recall | 55/87 / 55/95 | 69/121 / 69/95 |
+| CPU latency p50 / p95 (ms) | 16.07 / 31.80 | 51.40 / 56.25 |
+
+Confusion matrix after the expansion, rows = true, columns = predicted
+(LEFT, STRAIGHT, RIGHT, UNKNOWN):
 
 | True \ Predicted | LEFT | STRAIGHT | RIGHT | UNKNOWN |
 | --- | --- | --- | --- | --- |
-| LEFT (70) | 6 | 9 | 0 | 55 |
-| STRAIGHT (95) | 6 | 55 | 0 | 34 |
+| LEFT (70) | 24 | 10 | 0 | 36 |
+| STRAIGHT (95) | 1 | 69 | 0 | 25 |
 | RIGHT (0) | 0 | 0 | 0 | 0 |
-| UNKNOWN (107) | 23 | 23 | 0 | 61 |
+| UNKNOWN (107) | 8 | 42 | 0 | 57 |
 
-Per class, counting abstentions as UNKNOWN: LEFT precision 6/35, recall 6/70; STRAIGHT
-precision 55/87, recall 55/95; UNKNOWN precision 61/150, recall 61/107. RIGHT has no
-held-out support.
+The original held-out split has no RIGHT-only queries. The expanded location-disjoint
+eval slice has 210 scored queries: LEFT 31, RIGHT 25, STRAIGHT 100, UNKNOWN 54.
+LEFT precision 19/23, recall 19/31. STRAIGHT precision 66/79, recall 66/100.
+RIGHT recall 0/25 (9 predicted STRAIGHT, 16 UNKNOWN). Shared/ambiguous abstention
+was 51/54.
 
-End-to-end association on the same queries, using cached detector and classifier outputs:
+End-to-end association on the original 272 queries:
 
 | Method | Coverage | Correct / answered | Wrong-lane green |
 | --- | --- | --- | --- |
 | A: any-green (ignores movement) | 270/272 | 250/270 | 18 |
 | B: nearest/plausible, explicit movement | 162/272 | 150/162 | 3 |
-| B: nearest/plausible, auto movement | 117/272 | 113/117 | 0 |
+| B: nearest/plausible, auto movement | 150/272 | 143/150 | 3 |
 | MyLight, explicit movement | 246/272 | 242/246 | 3 |
 | MyLight, `--movement auto` | 246/272 | 242/246 | 3 |
 
-With class-balanced training and per-class GroupKFold thresholds, `--movement auto`
-matches explicit-movement MyLight end-to-end (242/246 correct, 3 wrong-lane greens).
-Baseline B loses coverage because it abstains on UNKNOWN movement.
+On the expanded slice, without map lane geometry, MyLight explicit movement answered
+188/210 with 155 correct and 17 wrong-lane greens; auto movement answered 187/210
+with 154 correct and 17 wrong-lane greens.
 
-Limitations: standalone `LEFT` recall remains low (6/70) because the frozen OpenLane-V2
-`subset_A val` train split contains only 95 `LEFT`-only queries across 4 distinct location
-clusters (and 0 in `val`), which sharply limits cross-intersection generalization from a
-single front-camera frame without map or turn-signal priors (confirmed on train-only
-location-disjoint CV with both hand-crafted features and a frozen ImageNet
-MobileNetV3-Small backbone). The lane-bound lines are coarse and can follow crosswalk
-stripes or the bonnet edge; a single frame cannot reveal driver intent in a shared lane;
-replay smooths probabilities over the last 5 frames, while the evaluation above scores
-each frame independently.
+Safety flags (`src/mylight/association/safety.py`) mark `go` false on red, flashing
+red, and flashing yellow. A red right-turn query is flagged
+`right_on_red_stop_then_proceed_only_if_permitted` and is not turned into GREEN.
+Conflicting governing heads still abstain. Heads narrower than 15 px stay unreadable
+in the classifier. There are no U-turn labels in these OpenLane-V2 queries.
+
+Limitations: LEFT recall improved but is still 24/70 on the frozen held-out split,
+and dedicated RIGHT lanes are not recognized. Lane-bound lines are coarse. A single
+frame cannot reveal driver intent in a shared lane. Replay smooths probabilities over
+the last 5 frames; the evaluation scores each frame independently.
 
 ## What is not shown
 

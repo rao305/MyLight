@@ -212,3 +212,46 @@ def test_app_offers_auto_movement(tmp_path, monkeypatch):
         "/api/replays", json={"input": str(tmp_path), "movement": "sideways", "name": "x"}
     )
     assert bad.status_code == 400
+
+
+def test_turn_safety_never_goes_on_red():
+    from mylight.association.safety import turn_safety
+
+    red = turn_safety("RED", "STRAIGHT")
+    assert red["go"] is False and red["caution"] == "red_stop"
+    right = turn_safety("RED", "RIGHT")
+    assert right["go"] is False
+    assert right["caution"] == "right_on_red_stop_then_proceed_only_if_permitted"
+    flash_red = turn_safety("RED", "LEFT", "FLASHING_RED")
+    assert flash_red["go"] is False and flash_red["caution"] == "flashing_red_stop"
+    flash_yellow = turn_safety("YELLOW", "LEFT", "FLASHING_YELLOW")
+    assert flash_yellow["go"] is False and flash_yellow["caution"] == "flashing_yellow_caution"
+    green = turn_safety("GREEN", "STRAIGHT")
+    assert green["go"] is True and green["caution"] is None
+
+
+def test_right_threshold_does_not_emit_right_below_threshold():
+    est = EgoLaneEstimator(
+        model=None,
+        min_confidence=0.4,
+        class_thresholds={"LEFT": 0.3, "STRAIGHT": 0.4, "RIGHT": 0.8},
+    )
+    geo = {
+        "bounds": {"left": [[0.3, 0.9]], "right": [[0.7, 0.9]]},
+        "hint": "rightmost",
+        "n_marks": 4,
+    }
+    out = est.decide({"LEFT": 0.05, "STRAIGHT": 0.2, "RIGHT": 0.45, "UNKNOWN": 0.3}, geo, "model")
+    assert out.predicted_movement != "RIGHT"
+
+
+def test_shared_lane_abstains_with_reason():
+    est = EgoLaneEstimator(model=None, min_confidence=0.4)
+    geo = {
+        "bounds": {"left": [[0.3, 0.9]], "right": [[0.7, 0.9]]},
+        "hint": "middle",
+        "n_marks": 4,
+    }
+    out = est.decide({"LEFT": 0.1, "STRAIGHT": 0.2, "RIGHT": 0.1, "UNKNOWN": 0.6}, geo, "model")
+    assert out.predicted_movement == "UNKNOWN"
+    assert out.abstention_reason == "shared_or_ambiguous_lane"

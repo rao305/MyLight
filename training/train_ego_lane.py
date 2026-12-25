@@ -29,7 +29,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import cv2
 import numpy as np
-from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GroupKFold
 from sklearn.utils.class_weight import compute_sample_weight
 from threadpoolctl import threadpool_limits
@@ -72,13 +72,58 @@ def build_features(records: list[dict], cache: str | None, workers: int) -> np.n
     return x
 
 
-def make_model() -> HistGradientBoostingClassifier:
-    return HistGradientBoostingClassifier(
-        max_iter=300,
-        learning_rate=0.06,
-        max_leaf_nodes=15,
-        l2_regularization=1.0,
+def location_groups(orig_train, extra_train, seg2c, val_geo_path, extra_geo_path):
+    """Group extra training rows with frozen-train clusters within 150 m."""
+    geo = {str(g["segment"]): g for g in json.load(open(val_geo_path))}
+    extra_geo = {r["segment_id"]: r for r in json.load(open(extra_geo_path))}
+    orig_segs = sorted({r["segment_id"] for r in orig_train})
+    extra_segs = sorted({r["segment_id"] for r in extra_train})
+    parent = {}
+
+    def find(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    def mind(a, b):
+        a = np.asarray(a)
+        b = np.asarray(b)
+        return float(np.sqrt(((a[:, None, :] - b[None, :, :]) ** 2).sum(-1)).min())
+
+    for seg in orig_segs:
+        parent["o:" + seg] = "c:" + seg2c[seg]
+        parent["c:" + seg2c[seg]] = "c:" + seg2c[seg]
+    for seg in extra_segs:
+        parent["e:" + seg] = "e:" + seg
+    for seg in extra_segs:
+        eg = extra_geo[seg]
+        for other in orig_segs:
+            g = geo[other]
+            if g["city"] != eg["city"]:
+                continue
+            if mind(eg["xy"], g["pts"]) < 150:
+                union("e:" + seg, "o:" + other)
+    for i, seg in enumerate(extra_segs):
+        for other in extra_segs[i + 1 :]:
+            if extra_geo[seg]["city"] != extra_geo[other]["city"]:
+                continue
+            if mind(extra_geo[seg]["xy"], extra_geo[other]["xy"]) < 150:
+                union("e:" + seg, "e:" + other)
+    return np.array([find("e:" + r["segment_id"]) for r in extra_train])
+
+
+def make_model() -> RandomForestClassifier:
+    return RandomForestClassifier(
+        n_estimators=400,
+        min_samples_leaf=2,
+        class_weight="balanced",
         random_state=0,
+        n_jobs=2,
     )
 
 
@@ -184,6 +229,12 @@ def main() -> None:
     ap.add_argument("--split", default=SPLIT)
     ap.add_argument("--out", default=DEFAULT_ARTIFACT)
     ap.add_argument("--cache", default="/workspace/mylight-data/ego_lane/features_v2.npz")
+    ap.add_argument("--extra-records", default="/workspace/mylight-data/ego_lane/extra_records.pkl")
+    ap.add_argument("--extra-cache", default="/workspace/mylight-data/ego_lane/extra_features.npz")
+    ap.add_argument(
+        "--extra-geo", default="/workspace/mylight-data/ego_lane/official_train_geo.json"
+    )
+    ap.add_argument("--val-geo", default="/workspace/mylight-data/olv2_val_seg_geo.json")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 
@@ -198,6 +249,27 @@ def main() -> None:
 
     tr, va = split == "train", split == "val"
     xt, yt, gt = x[tr], y[tr], groups[tr]
+    extra_note = "frozen train split only"
+    if args.extra_records and os.path.exists(args.extra_records):
+        with open(args.extra_records, "rb") as f:
+            extra = pickle.load(f)
+        xe = build_features(extra, args.extra_cache, args.workers)
+        keep = np.array([r["split"] == "extra_train" for r in extra])
+        extra_groups = location_groups(
+            [records[i] for i in np.flatnonzero(tr)],
+            [extra[i] for i in np.flatnonzero(keep)],
+            seg2c,
+            args.val_geo,
+            args.extra_geo,
+        )
+        xt = np.concatenate([xt, xe[keep]])
+        yt = np.concatenate([yt, np.array([extra[i]["movement"] for i in np.flatnonzero(keep)])])
+        gt = np.concatenate([gt, extra_groups])
+        extra_note = (
+            "frozen train split plus official subset_A train segments that stay "
+            "at least 150 m from the frozen held-out trajectories and from the "
+            "expanded evaluation slice"
+        )
 
     classes = sorted(set(yt.tolist()))
     oof = np.zeros((len(yt), len(classes)), dtype=np.float64)
@@ -221,16 +293,16 @@ def main() -> None:
     cm_labels = list(CLASSES)
     cv_cm = [[int(((yt == a) & (oof_pred == b)).sum()) for b in cm_labels] for a in cm_labels]
     summary = {
-        "model": "HistGradientBoostingClassifier",
+        "model": "RandomForestClassifier",
         "class_weight": "balanced sample weights",
         "features": int(x.shape[1]),
         "uses_detected_signals": True,
-        "train_queries": int(tr.sum()),
+        "train_queries": int(len(yt)),
         "val_queries": int(va.sum()),
         "train_labels": dict(Counter(yt.tolist())),
         "val_labels": dict(Counter(y[va].tolist())),
         "train_location_clusters": int(len(set(gt.tolist()))),
-        "cv": "GroupKFold(5) grouped by 150 m location cluster, train split only",
+        "cv": "GroupKFold(5) grouped by 150 m location cluster, " + extra_note,
         "class_thresholds": thresholds,
         "threshold_selection": tune_info,
         "cv_macro_f1": round(macro_f1(yt, oof_pred), 4),

@@ -291,6 +291,11 @@ class MyLightPipeline:
         my["temporal_state"] = flashing[0] if flashing else None
         if flashing and not dec.abstained:
             my["note"] = f"governing signal is {flashing[0].lower().replace('_', ' ')}"
+        from mylight.association.safety import turn_safety
+
+        safety = turn_safety(my["color"], movement, my["temporal_state"])
+        my["go"] = safety["go"]
+        my["caution"] = safety["caution"]
 
         def base(r) -> dict:
             return {

@@ -63,9 +63,10 @@ latency has not been measured; [deploy/pi](deploy/pi/README.md) is ready to run 
 ### Automatic ego lane (`--movement auto`)
 
 `--movement auto` infers the ego lane and its movement from road markings and
-detected signal heads. On the 272 held-out queries it answered 122 (61/122 correct,
-61/76 on known movements, 6/70 LEFT recall) and abstained on 150. With `--movement auto`,
-MyLight association matched explicit movement: 242/246 correct with 3 wrong-lane greens.
+detected signal heads. With extra subset_A train segments, the frozen 272-query held-out split answered 154 (93/154 correct,
+LEFT recall 24/70, precision 24/33), up from 6/70. RIGHT-only recall is still 0/25 on a separate eval slice.
+With `--movement auto`, association stayed at 242/246 correct with 3
+wrong-lane greens. Red is never go; right-on-red is caution.
 
 ## Quickstart
 

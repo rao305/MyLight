@@ -51,6 +51,7 @@ def main() -> None:
     ap.add_argument("--records", default="/workspace/mylight-data/p4/association_records.pkl")
     ap.add_argument("--artifacts", default="training/artifacts/association")
     ap.add_argument("--out", default="benchmarks/results/ego_lane_eval.json")
+    ap.add_argument("--extra-records", default="/workspace/mylight-data/ego_lane/extra_records.pkl")
     args = ap.parse_args()
 
     with open(args.records, "rb") as f:
@@ -171,6 +172,98 @@ def main() -> None:
     # Baseline A ignores the movement, so its auto result equals the explicit one.
     assoc["A_generic_any_green_auto_movement"] = assoc["A_generic_any_green_explicit_movement"]
 
+    expanded = None
+    if args.extra_records and __import__("os").path.exists(args.extra_records):
+        with open(args.extra_records, "rb") as f:
+            extra = pickle.load(f)
+        ex = [r for r in extra if r["split"] == "extra_eval"]
+        ex_est = []
+        for r in ex:
+            img = cv2.imread(r["image"])
+            signals = [
+                {
+                    "box": d["box"],
+                    "shape": d["pred"]["shape"],
+                    "direction": d["pred"]["direction"],
+                    "color": d["pred"]["color"],
+                }
+                for d in r["det"]
+            ]
+            ex_est.append(est.estimate(img, signals, smooth=False))
+        ex_scored = [i for i, r in enumerate(ex) if r["gt_color"] in SCORED]
+        ey = np.array([ex[i]["movement"] for i in ex_scored])
+        ep = np.array([ex_est[i].predicted_movement for i in ex_scored])
+        e_answered = ep != "UNKNOWN"
+        e_known = ey != "UNKNOWN"
+        e_per = {}
+        for c in CLASSES:
+            tp = int(((ep == c) & (ey == c)).sum())
+            fp = int(((ep == c) & (ey != c)).sum())
+            fn = int(((ep != c) & (ey == c)).sum())
+            e_per[c] = {
+                "support": int((ey == c).sum()),
+                "predicted": int((ep == c).sum()),
+                "precision": round(tp / (tp + fp), 4) if tp + fp else None,
+                "recall": round(tp / (tp + fn), 4) if tp + fn else None,
+            }
+        e_labels = list(CLASSES)
+        expanded = {
+            "note": "extra location-disjoint subset_A eval slice",
+            "segments": sorted({ex[i]["segment_id"] for i in ex_scored}),
+            "scored_queries": len(ex_scored),
+            "labels": dict(Counter(ey.tolist())),
+            "coverage": ratio(int(e_answered.sum()), len(ey)),
+            "accuracy_at_coverage": ratio(
+                int(((ep == ey) & e_answered).sum()), int(e_answered.sum())
+            ),
+            "accuracy_over_all_queries_abstention_counts_wrong": ratio(
+                int((ep == ey).sum()), len(ey)
+            ),
+            "known_movement_abstention_rate": ratio(
+                int((~e_answered & e_known).sum()), int(e_known.sum())
+            ),
+            "ambiguous_abstention_rate": ratio(
+                int((~e_answered & ~e_known).sum()), int((~e_known).sum())
+            ),
+            "per_class": e_per,
+            "confusion_matrix": {
+                "labels_rows_true_cols_pred": e_labels,
+                "matrix": [
+                    [int(((ey == a) & (ep == b)).sum()) for b in e_labels] for a in e_labels
+                ],
+            },
+        }
+        auto_ex = []
+        for r, e in zip(ex, ex_est, strict=True):
+            rr = dict(r)
+            rr["movement"] = e.predicted_movement
+            auto_ex.append(rr)
+        expanded["association_end_to_end_no_map_lane"] = {
+            "C_mylight_explicit_movement": compact(
+                run_learned(
+                    score_records(ex, "end_to_end", model.scorer, use_lane=False), model.thresholds
+                )
+            ),
+            "C_mylight_auto_movement": compact(
+                run_learned(
+                    score_records(auto_ex, "end_to_end", model.scorer, use_lane=False),
+                    model.thresholds,
+                )
+            ),
+        }
+
+    from mylight.association.safety import turn_safety
+
+    edge = {
+        "u_turn_labels": 0,
+        "u_turn_note": "OpenLane-V2 subset A queries used here have no U-turn movement labels.",
+        "right_on_red": turn_safety("RED", "RIGHT"),
+        "red_stop": turn_safety("RED", "STRAIGHT"),
+        "flashing_red": turn_safety("RED", "STRAIGHT", "FLASHING_RED"),
+        "flashing_yellow": turn_safety("YELLOW", "LEFT", "FLASHING_YELLOW"),
+        "green_go": turn_safety("GREEN", "STRAIGHT"),
+    }
+
     out = {
         "dataset": "OpenLane-V2 subset_A val, Argoverse 2 ring_front_center, frozen "
         "location-cluster-disjoint split, held-out part",
@@ -180,6 +273,8 @@ def main() -> None:
         "show one known colour (same 272 as Phase 4).",
         "ego_lane": ego,
         "association_end_to_end": assoc,
+        "expanded_eval": expanded,
+        "edge_cases": edge,
         "limitations": [
             "The frozen OpenLane-V2 train split contains only 95 LEFT-only queries across 4 "
             "location clusters (and val contains 0), which sharply limits cross-intersection "
