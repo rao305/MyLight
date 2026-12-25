@@ -11,11 +11,13 @@ detected in the upper part of the frame:
 2. A fixed feature vector combines those markings, a coarse paint occupancy
    grid, yellow-line statistics, Hough-segment slopes and the layout of the
    detected signal heads.
-3. A small scikit-learn classifier, trained on the frozen OpenLane-V2 train
-   split, predicts the movement the ego lane permits. A lane that permits more
-   than one movement (a shared lane) does not reveal the driver's intent, so
-   the estimator returns UNKNOWN with an abstention_reason. Without a
-   trained artifact a conservative visual fallback is used.
+3. A small scikit-learn classifier on that feature vector predicts the
+   movement the ego lane permits. An optional visual CNN on the whole frame
+   (mylight.association.ego_lane_model, ONNX on CPU) can be used instead.
+   A lane that permits more than one movement (a shared lane) does not
+   reveal the driver's intent, so the estimator returns UNKNOWN with an
+   abstention_reason. Without a trained artifact a conservative visual
+   fallback is used.
 
 Map data and lane topology are never inputs; they only provide training labels.
 """
@@ -31,6 +33,7 @@ import numpy as np
 
 CLASSES = ("LEFT", "STRAIGHT", "RIGHT", "UNKNOWN")
 DEFAULT_ARTIFACT = os.path.join("training", "artifacts", "ego_lane", "ego_lane_model.pkl")
+DEFAULT_CNN = os.path.join("training", "artifacts", "ego_lane", "ego_lane_cnn.onnx")
 WORK_WIDTH = 320
 N_ROWS = 12
 ROW_TOP = 0.05
@@ -427,8 +430,10 @@ class EgoLaneEstimator:
         min_confidence: float = 0.5,
         smooth_window: int = 1,
         class_thresholds: dict[str, float] | None = None,
+        cnn=None,
     ) -> None:
         self.model = model
+        self.cnn = cnn
         self.classes = tuple(classes)
         self.min_confidence = float(min_confidence)
         self.class_thresholds = (
@@ -440,8 +445,38 @@ class EgoLaneEstimator:
         self._history: list[np.ndarray] = []
 
     @classmethod
-    def load(cls, path: str | None = None, smooth_window: int = 5) -> EgoLaneEstimator:
-        path = path or os.environ.get("MYLIGHT_EGO_LANE_MODEL", DEFAULT_ARTIFACT)
+    def load(cls, path: str | None = None, smooth_window: int | None = None) -> EgoLaneEstimator:
+        """Load the best available estimator.
+
+        The default is the feature classifier pickle, then the conservative
+        visual fallback. The visual CNN (ONNX + JSON next to it) is opt-in: pass
+        a .onnx path or set MYLIGHT_EGO_LANE_CNN. On location-clustered training
+        CV the CNN recalled fewer LEFT lanes than the feature classifier, so it
+        is not the default. smooth_window
+        defaults to the window chosen on cross-validation for the CNN and to 5
+        for the feature classifier.
+        """
+        from mylight.association.ego_lane_model import OnnxEgoLaneModel
+
+        cnn_path = None
+        if path is None:
+            cnn_path = os.environ.get("MYLIGHT_EGO_LANE_CNN")
+            path = os.environ.get("MYLIGHT_EGO_LANE_MODEL", DEFAULT_ARTIFACT)
+        elif path.endswith(".onnx"):
+            cnn_path, path = path, None
+        if cnn_path:
+            cnn = OnnxEgoLaneModel.load(cnn_path)
+            if cnn is not None:
+                window = smooth_window or int(cnn.meta.get("smooth_window", 1))
+                return cls(
+                    None,
+                    tuple(cnn.classes),
+                    0.5,
+                    window,
+                    class_thresholds=cnn.class_thresholds,
+                    cnn=cnn,
+                )
+        window = smooth_window or 5
         if path and os.path.exists(path):
             with open(path, "rb") as f:
                 art = pickle.load(f)
@@ -449,14 +484,14 @@ class EgoLaneEstimator:
                 art["model"],
                 tuple(art["classes"]),
                 float(art["min_confidence"]),
-                smooth_window,
+                window,
                 class_thresholds=art.get("class_thresholds"),
             )
-        return cls(None, CLASSES, 0.5, smooth_window)
+        return cls(None, CLASSES, 0.5, window)
 
     @property
     def has_model(self) -> bool:
-        return self.model is not None
+        return self.model is not None or self.cnn is not None
 
     def reset(self) -> None:
         self._history.clear()
@@ -514,19 +549,56 @@ class EgoLaneEstimator:
             raw_movement=raw,
         )
 
+    def decide_cnn(self, probs: dict[str, float], geo: dict) -> EgoLaneEstimate:
+        from mylight.association.ego_lane_model import decide_movement
+
+        vec = np.array([[probs[c] for c in CLASSES]])
+        raw = max(CLASSES, key=lambda c: probs[c])
+        pred = str(decide_movement(vec, self.class_thresholds or {}, CLASSES)[0])
+        reason = None
+        if raw == "UNKNOWN":
+            reason = "shared_or_ambiguous_lane"
+        elif pred == "UNKNOWN":
+            reason = "low_confidence"
+        return EgoLaneEstimate(
+            predicted_movement=pred,
+            confidence=float(probs[pred]) if pred != "UNKNOWN" else float(probs[raw]),
+            probabilities=probs,
+            lane_bounds=geo["bounds"],
+            lane_position_hint=geo["hint"],
+            abstention_reason=reason,
+            source="cnn",
+            raw_movement=raw,
+        )
+
     def estimate(
-        self, image: np.ndarray, signals: list[dict] | None = None, smooth: bool = True
+        self,
+        image: np.ndarray,
+        signals: list[dict] | None = None,
+        smooth: bool = True,
+        geometry: bool = True,
     ) -> EgoLaneEstimate:
-        feats, geo = extract_features(image, signals)
-        if self.model is not None:
-            probs, source = self.probabilities(feats), "model"
+        feats = None
+        if self.cnn is not None:
+            p = self.cnn.probabilities(image)
+            probs = {c: float(p.get(c, 0.0)) for c in CLASSES}
+            if geometry:
+                rows_y, runs, _, _ = scan_markings(_norm(image))
+                geo = lane_geometry(rows_y, runs)
+            else:
+                geo = {"bounds": None, "hint": "unknown", "n_marks": 0}
+            source = "cnn"
         else:
-            probs, source = self.fallback_probabilities(geo), "visual_fallback"
+            feats, geo = extract_features(image, signals)
+            if self.model is not None:
+                probs, source = self.probabilities(feats), "model"
+            else:
+                probs, source = self.fallback_probabilities(geo), "visual_fallback"
         if smooth and self.smooth_window > 1:
             self._history.append(np.array([probs[c] for c in CLASSES]))
             self._history = self._history[-self.smooth_window :]
             avg = np.mean(self._history, axis=0)
             probs = {c: float(v) for c, v in zip(CLASSES, avg, strict=True)}
-        est = self.decide(probs, geo, source)
+        est = self.decide_cnn(probs, geo) if source == "cnn" else self.decide(probs, geo, source)
         est.features = feats
         return est

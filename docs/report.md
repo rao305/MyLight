@@ -288,6 +288,102 @@ and dedicated RIGHT lanes are not recognized. Lane-bound lines are coarse. A sin
 frame cannot reveal driver intent in a shared lane. Replay smooths probabilities over
 the last 5 frames; the evaluation scores each frame independently.
 
+## Visual CNN ego-lane classifier (optional)
+
+A whole-frame CNN was trained to see if pixels alone could beat the hand-built lane
+features, mostly to get RIGHT-only lanes, which the random forest never predicts.
+The code is in `src/mylight/association/ego_lane_model.py` and `training/*_ego_lane_cnn.py`.
+
+**Data.** The training pool has 4604 labelled frames from 248 segments in 115
+location clusters: LEFT 364 frames from 32 segments, RIGHT 168 from 10, STRAIGHT 2402
+from 187, UNKNOWN 1670 from 120. It combines the frozen train and val splits, the
+official subset_A train segments added earlier, and 90 more official train segments.
+Every pool segment is at least 150 m from the frozen held-out split (closest 163 m)
+and from the expanded eval slice (closest 159 m). Every location-disjoint LEFT or
+RIGHT segment in subset_A train was already in the pool, so the new segments add
+only STRAIGHT and shared-lane frames. Frames are resized whole to 288x384.
+
+**Training.** One RunPod RTX 4090 ran for 35 minutes. The balance went from
+$10.3833 to $9.8810, so the spend was $0.50. The pod was terminated and the account
+shows `pods: []` and `networkVolumes: []`. Imbalance was handled with
+class-balanced sampling, class-weighted cross-entropy with 0.05 label smoothing,
+and a horizontal flip that swaps LEFT and RIGHT. Augmentation also included
+photometric and geometric jitter and a low-light mix: darkening gamma, a warm or
+cool cast, glare blobs and sensor noise.
+
+The configuration, temperature, per-class thresholds and smoothing window were
+chosen only from out-of-fold predictions of 5-fold location-clustered CV inside the
+pool. The objective was mean F1 over LEFT, STRAIGHT, RIGHT and UNKNOWN.
+
+| CV config (pool, out-of-fold) | LEFT tp/pred | RIGHT tp/pred | STRAIGHT tp/pred | ECE before / after T |
+| --- | --- | --- | --- | --- |
+| MobileNetV3-Large, flip | 39/115 | 9/33 | 1630/2362 | 0.091 / 0.065 |
+| MobileNetV3-Large, no flip | 0/0 | 15/83 | 1684/2642 | 0.135 / 0.036 |
+| ConvNeXt-Tiny, flip (chosen) | 15/101 | 32/44 | 1582/2185 | 0.088 / 0.029 |
+| ResNet50, flip | 0/0 | 18/67 | 1706/2460 | 0.102 / 0.037 |
+| MobileNetV3-Large, flip, 5 epochs | 31/155 | 30/81 | 1311/2063 | 0.092 / 0.056 |
+
+Support in the pool: LEFT 364, RIGHT 168, STRAIGHT 2402. A 432x576 input run was
+stopped before it finished to keep the pod short. Without the flip, LEFT disappears,
+so the flip was kept. The chosen ConvNeXt-Tiny settings are temperature 1.387,
+thresholds LEFT 0.30, STRAIGHT 0.45 and RIGHT 0.40, and a 3-frame causal mean.
+On the same kind of CV, the random forest recalled LEFT 61/364 against the CNN's
+15/364. For that reason the CNN is opt-in (`MYLIGHT_EGO_LANE_CNN=.../ego_lane_cnn.onnx`)
+and the random forest stays the default.
+
+ONNX export (static 1x3x384x288, FP32, 111 MB): the largest logit difference from
+PyTorch on 31 frames was 1.3e-6, and the argmax agreed on 31/31. CPU latency on
+this machine with 2 threads is p50 95.7 ms and p95 106.0 ms, against 51.4 / 56.3 ms
+for the random forest.
+
+**Held-out, evaluated once** (frozen 272 queries; CNN with 3-frame smoothing):
+
+| Metric | Random forest (fcc1736) | CNN |
+| --- | --- | --- |
+| Coverage | 154/272 | 130/272 |
+| Known-movement accuracy at coverage | 93/104 | 66/99 |
+| Ambiguous/shared abstention | 57/107 | 76/107 |
+| LEFT precision / recall | 24/33 / 24/70 | 9/9 / 9/70 |
+| STRAIGHT precision / recall | 69/121 / 69/95 | 57/121 / 57/95 |
+| Mean / median calibrated confidence, correct LEFT | n/a | 0.465 / 0.420 |
+| Top-label ECE | n/a | 0.168 |
+| MyLight `--movement auto` (correct/answered, wrong-lane green) | 242/246, 3 | 242/246, 3 |
+
+Single-frame CNN results without smoothing: LEFT 7/8 correct of 70, STRAIGHT 56/123
+correct of 95, ECE 0.191.
+
+On the expanded eval slice, CNN RIGHT went from 0/25 to 3/25 (precision 3/4,
+mean confidence 0.41). LEFT was 0/31, against 19/31 for the random forest, and
+STRAIGHT was 79/100 (precision 79/133). End-to-end without map lanes stayed at
+155/188 with 17 wrong-lane greens.
+
+Calibration fit on CV (ECE 0.029) did not carry over to held-out (0.168): the model
+is less accurate at new locations than at CV locations. Correct LEFT and RIGHT
+answers come with confidence around 0.4-0.5, not high, and that is the honest
+reading of these probabilities.
+
+**Night.** None of the Argoverse 2 frames used here are night. The darkest held-out
+frame has a mean luma of 101, so real-night ego-lane numbers do not exist. Real-night
+signal results come from LISA nightClip5. Tiled detection recall is 762/864 with
+precision 0.743. Colour classification on ground-truth crops is 864/864. Tracking
+covers 736/835 track frames. In a synthetic low-light stress test on the held-out
+frames (darkening, warm cast, glare and noise), the CNN gave:
+
+| Held-out, CNN | Day | Low-light 0.6 | Low-light 1.0 |
+| --- | --- | --- | --- |
+| Coverage | 130/272 | 168/272 | 146/272 |
+| LEFT tp / predicted | 9/9 | 11/14 | 12/15 |
+| STRAIGHT tp / predicted | 57/121 | 69/154 | 68/131 |
+| Ambiguous abstention | 76/107 | 51/107 | 72/107 |
+
+Darkening did not collapse the CNN, but it answered more often and with lower
+STRAIGHT precision. This is synthetic, not a measurement on real night driving.
+
+**Limitations.** RIGHT-only training data is 168 frames from 10 segments, and LEFT
+is 364 frames from 32 segments. Across unseen intersections that is not enough for
+a single-frame CNN to separate turn pockets from shared lanes. Better ego-lane
+recall likely needs more turn-lane locations, map priors or multi-camera input.
+
 ## What is not shown
 
 - No Raspberry Pi 5 result. `deploy/pi/` is ready to run but has not been run on a Pi.

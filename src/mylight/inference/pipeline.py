@@ -237,7 +237,7 @@ class MyLightPipeline:
 
             t_ego = time.perf_counter()
             if self.ego_lane is None:
-                self.ego_lane = EgoLaneEstimator.load(smooth_window=5)
+                self.ego_lane = EgoLaneEstimator.load()
             ego = self.ego_lane.estimate(
                 image,
                 [

@@ -1,111 +1,333 @@
 {
   "dataset": "OpenLane-V2 subset_A val, Argoverse 2 ring_front_center, frozen location-cluster-disjoint split, held-out part",
-  "protocol": "ego-lane model trained on train split only with balanced sample weights; per-class thresholds tuned via 5-fold location-clustered GroupKFold CV on train only; held-out evaluated once. Queries scored are those whose governing lights show one known colour (same 272 as Phase 4).",
+  "protocol": "ego-lane CNN trained on a pool that excludes the held-out split and the expanded eval slice (every pool segment >= 150 m from both); temperature, per-class thresholds and smoothing window chosen on 5-fold location-clustered CV inside the pool; held-out evaluated once. Scored queries are those whose governing lights show one known colour (same 272 as Phase 4).",
+  "before": {
+    "commit": "fcc1736",
+    "model": "random forest on hand-built lane features",
+    "ego_lane": {
+      "coverage": {
+        "num": 154,
+        "den": 272,
+        "value": 0.5662
+      },
+      "accuracy_at_coverage": {
+        "num": 93,
+        "den": 154,
+        "value": 0.6039
+      },
+      "known_movement_coverage": {
+        "num": 104,
+        "den": 165,
+        "value": 0.6303
+      },
+      "ambiguous_abstention_rate": {
+        "num": 57,
+        "den": 107,
+        "value": 0.5327
+      },
+      "per_class": {
+        "LEFT": {
+          "support": 70,
+          "predicted": 33,
+          "precision": 0.7273,
+          "recall": 0.3429,
+          "f1": 0.466
+        },
+        "STRAIGHT": {
+          "support": 95,
+          "predicted": 121,
+          "precision": 0.5702,
+          "recall": 0.7263,
+          "f1": 0.6389
+        },
+        "RIGHT": {
+          "support": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "UNKNOWN": {
+          "support": 107,
+          "predicted": 118,
+          "precision": 0.4831,
+          "recall": 0.5327,
+          "f1": 0.5067
+        }
+      },
+      "cpu_latency_ms": {
+        "p50": 51.4,
+        "p95": 56.25,
+        "mean": 51.49,
+        "note": "single frame, feature extraction + classifier, this x86-64 CPU"
+      }
+    },
+    "association_end_to_end": {
+      "A_generic_any_green_explicit_movement": {
+        "coverage": {
+          "num": 270,
+          "den": 272,
+          "value": 0.9926
+        },
+        "accuracy_at_coverage": {
+          "num": 250,
+          "den": 270,
+          "value": 0.9259
+        },
+        "correct_over_all_queries": {
+          "num": 250,
+          "den": 272,
+          "value": 0.9191
+        },
+        "wrong_lane_green_events": 18
+      },
+      "B_nearest_plausible_explicit_movement": {
+        "coverage": {
+          "num": 162,
+          "den": 272,
+          "value": 0.5956
+        },
+        "accuracy_at_coverage": {
+          "num": 150,
+          "den": 162,
+          "value": 0.9259
+        },
+        "correct_over_all_queries": {
+          "num": 150,
+          "den": 272,
+          "value": 0.5515
+        },
+        "wrong_lane_green_events": 3
+      },
+      "B_nearest_plausible_auto_movement": {
+        "coverage": {
+          "num": 150,
+          "den": 272,
+          "value": 0.5515
+        },
+        "accuracy_at_coverage": {
+          "num": 143,
+          "den": 150,
+          "value": 0.9533
+        },
+        "correct_over_all_queries": {
+          "num": 143,
+          "den": 272,
+          "value": 0.5257
+        },
+        "wrong_lane_green_events": 3
+      },
+      "C_mylight_explicit_movement": {
+        "coverage": {
+          "num": 246,
+          "den": 272,
+          "value": 0.9044
+        },
+        "accuracy_at_coverage": {
+          "num": 242,
+          "den": 246,
+          "value": 0.9837
+        },
+        "correct_over_all_queries": {
+          "num": 242,
+          "den": 272,
+          "value": 0.8897
+        },
+        "wrong_lane_green_events": 3
+      },
+      "C_mylight_auto_movement": {
+        "coverage": {
+          "num": 246,
+          "den": 272,
+          "value": 0.9044
+        },
+        "accuracy_at_coverage": {
+          "num": 242,
+          "den": 246,
+          "value": 0.9837
+        },
+        "correct_over_all_queries": {
+          "num": 242,
+          "den": 272,
+          "value": 0.8897
+        },
+        "wrong_lane_green_events": 3
+      },
+      "A_generic_any_green_auto_movement": {
+        "coverage": {
+          "num": 270,
+          "den": 272,
+          "value": 0.9926
+        },
+        "accuracy_at_coverage": {
+          "num": 250,
+          "den": 270,
+          "value": 0.9259
+        },
+        "correct_over_all_queries": {
+          "num": 250,
+          "den": 272,
+          "value": 0.9191
+        },
+        "wrong_lane_green_events": 18
+      }
+    },
+    "expanded_eval_per_class": {
+      "LEFT": {
+        "support": 31,
+        "predicted": 23,
+        "precision": 0.8261,
+        "recall": 0.6129
+      },
+      "STRAIGHT": {
+        "support": 100,
+        "predicted": 79,
+        "precision": 0.8354,
+        "recall": 0.66
+      },
+      "RIGHT": {
+        "support": 25,
+        "predicted": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "UNKNOWN": {
+        "support": 54,
+        "predicted": 108,
+        "precision": 0.4722,
+        "recall": 0.9444
+      }
+    }
+  },
+  "training_cv": {
+    "chosen": "cnt_flip",
+    "configs": [
+      {
+        "run": "mnl_flip",
+        "temperature": 1.4418,
+        "ece_uncalibrated": 0.0907,
+        "argmax_accuracy": 0.5795,
+        "best_window": 5,
+        "best_objective": 0.3747,
+        "single_frame_objective": 0.3668
+      },
+      {
+        "run": "mnl_noflip",
+        "temperature": 1.6052,
+        "ece_uncalibrated": 0.1347,
+        "argmax_accuracy": 0.5469,
+        "best_window": 3,
+        "best_objective": 0.3334,
+        "single_frame_objective": 0.3237
+      },
+      {
+        "run": "cnt_flip",
+        "temperature": 1.387,
+        "ece_uncalibrated": 0.0884,
+        "argmax_accuracy": 0.581,
+        "best_window": 3,
+        "best_objective": 0.4069,
+        "single_frame_objective": 0.399
+      },
+      {
+        "run": "r50_flip",
+        "temperature": 1.4272,
+        "ece_uncalibrated": 0.1017,
+        "argmax_accuracy": 0.5912,
+        "best_window": 1,
+        "best_objective": 0.3555,
+        "single_frame_objective": 0.3555
+      },
+      {
+        "run": "mnl_flip_short",
+        "temperature": 1.529,
+        "ece_uncalibrated": 0.0924,
+        "argmax_accuracy": 0.5043,
+        "best_window": 5,
+        "best_objective": 0.3698,
+        "single_frame_objective": 0.3591
+      }
+    ]
+  },
   "ego_lane": {
     "scored_queries": 272,
-    "heldout_records": 289,
-    "heldout_logs": 14,
     "labels": {
       "STRAIGHT": 95,
       "LEFT": 70,
       "UNKNOWN": 107
     },
-    "source": "model",
-    "min_confidence": 0.4,
-    "class_thresholds": {
-      "LEFT": 0.3,
-      "STRAIGHT": 0.4,
-      "RIGHT": 0.5
-    },
     "coverage": {
-      "num": 154,
+      "num": 130,
       "den": 272,
-      "value": 0.5662
-    },
-    "abstention_rate": {
-      "num": 118,
-      "den": 272,
-      "value": 0.4338
+      "value": 0.4779
     },
     "accuracy_at_coverage": {
-      "num": 93,
-      "den": 154,
-      "value": 0.6039
+      "num": 66,
+      "den": 130,
+      "value": 0.5077
     },
     "accuracy_over_all_queries_abstention_counts_wrong": {
-      "num": 150,
+      "num": 142,
       "den": 272,
-      "value": 0.5515
+      "value": 0.5221
     },
-    "known_movement_queries": 165,
     "known_movement_coverage": {
-      "num": 104,
+      "num": 99,
       "den": 165,
-      "value": 0.6303
-    },
-    "known_movement_abstention_rate": {
-      "num": 61,
-      "den": 165,
-      "value": 0.3697
+      "value": 0.6
     },
     "known_movement_accuracy_at_coverage": {
-      "num": 93,
-      "den": 104,
-      "value": 0.8942
+      "num": 66,
+      "den": 99,
+      "value": 0.6667
     },
-    "known_movement_correct_over_known": {
-      "num": 93,
-      "den": 165,
-      "value": 0.5636
-    },
-    "ambiguous_or_shared_queries": 107,
     "ambiguous_abstention_rate": {
-      "num": 57,
+      "num": 76,
       "den": 107,
-      "value": 0.5327
+      "value": 0.7103
     },
-    "ambiguous_answered_with_a_movement": {
-      "num": 50,
-      "den": 107,
-      "value": 0.4673
-    },
-    "raw_argmax_accuracy_without_abstention": {
-      "num": 150,
-      "den": 272,
-      "value": 0.5515
-    },
-    "abstention_reasons": {
-      "low_confidence": 28,
-      "shared_or_ambiguous_lane": 90
-    },
+    "ece_top_label": 0.1677,
+    "mean_top_confidence": 0.5522,
     "per_class": {
       "LEFT": {
         "support": 70,
-        "predicted": 33,
-        "precision": 0.7273,
-        "recall": 0.3429,
-        "f1": 0.466
+        "predicted": 9,
+        "tp": 9,
+        "precision": 1.0,
+        "recall": 0.1286,
+        "f1": 0.2278,
+        "mean_conf_correct": 0.4652,
+        "median_conf_correct": 0.4204
       },
       "STRAIGHT": {
         "support": 95,
         "predicted": 121,
-        "precision": 0.5702,
-        "recall": 0.7263,
-        "f1": 0.6389
+        "tp": 57,
+        "precision": 0.4711,
+        "recall": 0.6,
+        "f1": 0.5278,
+        "mean_conf_correct": 0.7093,
+        "median_conf_correct": 0.7304
       },
       "RIGHT": {
         "support": 0,
         "predicted": 0,
+        "tp": 0,
         "precision": null,
         "recall": null,
-        "f1": null
+        "f1": null,
+        "mean_conf_correct": null,
+        "median_conf_correct": null
       },
       "UNKNOWN": {
         "support": 107,
-        "predicted": 118,
-        "precision": 0.4831,
-        "recall": 0.5327,
-        "f1": 0.5067
+        "predicted": 142,
+        "tp": 76,
+        "precision": 0.5352,
+        "recall": 0.7103,
+        "f1": 0.6104,
+        "mean_conf_correct": 0.404,
+        "median_conf_correct": 0.3966
       }
     },
     "confusion_matrix": {
@@ -117,16 +339,16 @@
       ],
       "matrix": [
         [
-          24,
-          10,
+          9,
+          33,
           0,
-          36
+          28
         ],
         [
-          1,
-          69,
           0,
-          25
+          57,
+          0,
+          38
         ],
         [
           0,
@@ -135,52 +357,159 @@
           0
         ],
         [
-          8,
-          42,
           0,
-          57
+          31,
+          0,
+          76
         ]
       ]
     },
-    "confusion_matrix_raw_argmax": {
-      "labels_rows_true_cols_pred": [
-        "LEFT",
-        "STRAIGHT",
-        "RIGHT",
-        "UNKNOWN"
-      ],
-      "matrix": [
-        [
-          26,
-          14,
-          0,
-          30
+    "single_frame": {
+      "scored_queries": 272,
+      "labels": {
+        "STRAIGHT": 95,
+        "LEFT": 70,
+        "UNKNOWN": 107
+      },
+      "coverage": {
+        "num": 131,
+        "den": 272,
+        "value": 0.4816
+      },
+      "accuracy_at_coverage": {
+        "num": 63,
+        "den": 131,
+        "value": 0.4809
+      },
+      "accuracy_over_all_queries_abstention_counts_wrong": {
+        "num": 137,
+        "den": 272,
+        "value": 0.5037
+      },
+      "known_movement_coverage": {
+        "num": 98,
+        "den": 165,
+        "value": 0.5939
+      },
+      "known_movement_accuracy_at_coverage": {
+        "num": 63,
+        "den": 98,
+        "value": 0.6429
+      },
+      "ambiguous_abstention_rate": {
+        "num": 74,
+        "den": 107,
+        "value": 0.6916
+      },
+      "ece_top_label": 0.1911,
+      "mean_top_confidence": 0.5601,
+      "per_class": {
+        "LEFT": {
+          "support": 70,
+          "predicted": 8,
+          "tp": 7,
+          "precision": 0.875,
+          "recall": 0.1,
+          "f1": 0.1795,
+          "mean_conf_correct": 0.5291,
+          "median_conf_correct": 0.5156
+        },
+        "STRAIGHT": {
+          "support": 95,
+          "predicted": 123,
+          "tp": 56,
+          "precision": 0.4553,
+          "recall": 0.5895,
+          "f1": 0.5138,
+          "mean_conf_correct": 0.7137,
+          "median_conf_correct": 0.7348
+        },
+        "RIGHT": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mean_conf_correct": null,
+          "median_conf_correct": null
+        },
+        "UNKNOWN": {
+          "support": 107,
+          "predicted": 141,
+          "tp": 74,
+          "precision": 0.5248,
+          "recall": 0.6916,
+          "f1": 0.5968,
+          "mean_conf_correct": 0.4143,
+          "median_conf_correct": 0.3978
+        }
+      },
+      "confusion_matrix": {
+        "labels_rows_true_cols_pred": [
+          "LEFT",
+          "STRAIGHT",
+          "RIGHT",
+          "UNKNOWN"
         ],
-        [
-          1,
-          79,
-          0,
-          15
-        ],
-        [
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          8,
-          54,
-          0,
-          45
+        "matrix": [
+          [
+            7,
+            34,
+            0,
+            29
+          ],
+          [
+            1,
+            56,
+            0,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            33,
+            0,
+            74
+          ]
         ]
-      ]
+      }
+    },
+    "source": "cnn",
+    "heldout_records": 289,
+    "heldout_logs": 14,
+    "class_thresholds": {
+      "LEFT": 0.3,
+      "STRAIGHT": 0.45,
+      "RIGHT": 0.4
+    },
+    "smooth_window_frames": 3,
+    "model": {
+      "backbone": "convnext_tiny",
+      "temperature": 1.387,
+      "input_size_wh": [
+        288,
+        384
+      ],
+      "parity": {
+        "images": 31,
+        "max_abs_logit_diff": 1.3113021850585938e-06,
+        "argmax_agreement": "31/31"
+      },
+      "cv_run": "cnt_flip"
     },
     "cpu_latency_ms": {
-      "p50": 51.4,
-      "p95": 56.25,
-      "mean": 51.49,
-      "note": "single frame, feature extraction + classifier, this x86-64 CPU"
+      "cnn_onnx_p50": 95.74,
+      "cnn_onnx_p95": 106.03,
+      "with_lane_bounds_p50": 100.64,
+      "with_lane_bounds_p95": 112.17,
+      "per_record_eval_p50": 96.21,
+      "note": "single 1550x2048 frame incl. resize, ONNX Runtime FP32, 2 threads, this x86-64 CPU"
     }
   },
   "association_end_to_end": {
@@ -222,19 +551,19 @@
     },
     "B_nearest_plausible_auto_movement": {
       "coverage": {
-        "num": 150,
+        "num": 112,
         "den": 272,
-        "value": 0.5515
+        "value": 0.4118
       },
       "accuracy_at_coverage": {
-        "num": 143,
-        "den": 150,
-        "value": 0.9533
+        "num": 107,
+        "den": 112,
+        "value": 0.9554
       },
       "correct_over_all_queries": {
-        "num": 143,
+        "num": 107,
         "den": 272,
-        "value": 0.5257
+        "value": 0.3934
       },
       "wrong_lane_green_events": 3
     },
@@ -274,27 +603,259 @@
       },
       "wrong_lane_green_events": 3
     },
-    "A_generic_any_green_auto_movement": {
+    "C_mylight_auto_movement_single_frame": {
       "coverage": {
-        "num": 270,
+        "num": 246,
         "den": 272,
-        "value": 0.9926
+        "value": 0.9044
       },
       "accuracy_at_coverage": {
-        "num": 250,
-        "den": 270,
-        "value": 0.9259
+        "num": 242,
+        "den": 246,
+        "value": 0.9837
       },
       "correct_over_all_queries": {
-        "num": 250,
+        "num": 242,
         "den": 272,
-        "value": 0.9191
+        "value": 0.8897
       },
-      "wrong_lane_green_events": 18
+      "wrong_lane_green_events": 3
     }
   },
   "expanded_eval": {
-    "note": "location-disjoint official subset_A train segments, >=150 m from frozen held-out, frozen train/val, and expanded training segments",
+    "scored_queries": 210,
+    "labels": {
+      "UNKNOWN": 54,
+      "STRAIGHT": 100,
+      "RIGHT": 25,
+      "LEFT": 31
+    },
+    "coverage": {
+      "num": 137,
+      "den": 210,
+      "value": 0.6524
+    },
+    "accuracy_at_coverage": {
+      "num": 82,
+      "den": 137,
+      "value": 0.5985
+    },
+    "accuracy_over_all_queries_abstention_counts_wrong": {
+      "num": 111,
+      "den": 210,
+      "value": 0.5286
+    },
+    "known_movement_coverage": {
+      "num": 112,
+      "den": 156,
+      "value": 0.7179
+    },
+    "known_movement_accuracy_at_coverage": {
+      "num": 82,
+      "den": 112,
+      "value": 0.7321
+    },
+    "ambiguous_abstention_rate": {
+      "num": 29,
+      "den": 54,
+      "value": 0.537
+    },
+    "ece_top_label": 0.0976,
+    "mean_top_confidence": 0.5876,
+    "per_class": {
+      "LEFT": {
+        "support": 31,
+        "predicted": 0,
+        "tp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_conf_correct": null,
+        "median_conf_correct": null
+      },
+      "STRAIGHT": {
+        "support": 100,
+        "predicted": 133,
+        "tp": 79,
+        "precision": 0.594,
+        "recall": 0.79,
+        "f1": 0.6781,
+        "mean_conf_correct": 0.7059,
+        "median_conf_correct": 0.7543
+      },
+      "RIGHT": {
+        "support": 25,
+        "predicted": 4,
+        "tp": 3,
+        "precision": 0.75,
+        "recall": 0.12,
+        "f1": 0.2069,
+        "mean_conf_correct": 0.4108,
+        "median_conf_correct": 0.4087
+      },
+      "UNKNOWN": {
+        "support": 54,
+        "predicted": 73,
+        "tp": 29,
+        "precision": 0.3973,
+        "recall": 0.537,
+        "f1": 0.4567,
+        "mean_conf_correct": 0.4063,
+        "median_conf_correct": 0.4398
+      }
+    },
+    "confusion_matrix": {
+      "labels_rows_true_cols_pred": [
+        "LEFT",
+        "STRAIGHT",
+        "RIGHT",
+        "UNKNOWN"
+      ],
+      "matrix": [
+        [
+          0,
+          24,
+          0,
+          7
+        ],
+        [
+          0,
+          79,
+          0,
+          21
+        ],
+        [
+          0,
+          6,
+          3,
+          16
+        ],
+        [
+          0,
+          24,
+          1,
+          29
+        ]
+      ]
+    },
+    "single_frame": {
+      "scored_queries": 210,
+      "labels": {
+        "UNKNOWN": 54,
+        "STRAIGHT": 100,
+        "RIGHT": 25,
+        "LEFT": 31
+      },
+      "coverage": {
+        "num": 144,
+        "den": 210,
+        "value": 0.6857
+      },
+      "accuracy_at_coverage": {
+        "num": 84,
+        "den": 144,
+        "value": 0.5833
+      },
+      "accuracy_over_all_queries_abstention_counts_wrong": {
+        "num": 112,
+        "den": 210,
+        "value": 0.5333
+      },
+      "known_movement_coverage": {
+        "num": 118,
+        "den": 156,
+        "value": 0.7564
+      },
+      "known_movement_accuracy_at_coverage": {
+        "num": 84,
+        "den": 118,
+        "value": 0.7119
+      },
+      "ambiguous_abstention_rate": {
+        "num": 28,
+        "den": 54,
+        "value": 0.5185
+      },
+      "ece_top_label": 0.0712,
+      "mean_top_confidence": 0.5941,
+      "per_class": {
+        "LEFT": {
+          "support": 31,
+          "predicted": 1,
+          "tp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_conf_correct": null,
+          "median_conf_correct": null
+        },
+        "STRAIGHT": {
+          "support": 100,
+          "predicted": 137,
+          "tp": 80,
+          "precision": 0.5839,
+          "recall": 0.8,
+          "f1": 0.6751,
+          "mean_conf_correct": 0.7074,
+          "median_conf_correct": 0.7606
+        },
+        "RIGHT": {
+          "support": 25,
+          "predicted": 6,
+          "tp": 4,
+          "precision": 0.6667,
+          "recall": 0.16,
+          "f1": 0.2581,
+          "mean_conf_correct": 0.4186,
+          "median_conf_correct": 0.4125
+        },
+        "UNKNOWN": {
+          "support": 54,
+          "predicted": 66,
+          "tp": 28,
+          "precision": 0.4242,
+          "recall": 0.5185,
+          "f1": 0.4667,
+          "mean_conf_correct": 0.426,
+          "median_conf_correct": 0.4518
+        }
+      },
+      "confusion_matrix": {
+        "labels_rows_true_cols_pred": [
+          "LEFT",
+          "STRAIGHT",
+          "RIGHT",
+          "UNKNOWN"
+        ],
+        "matrix": [
+          [
+            0,
+            26,
+            0,
+            5
+          ],
+          [
+            0,
+            80,
+            0,
+            20
+          ],
+          [
+            0,
+            8,
+            4,
+            13
+          ],
+          [
+            1,
+            23,
+            2,
+            28
+          ]
+        ]
+      }
+    },
+    "note": "location-disjoint subset_A eval slice (only data with RIGHT-only ego lanes)",
     "segments": [
       "00013",
       "00018",
@@ -308,98 +869,6 @@
       "00634",
       "00699"
     ],
-    "scored_queries": 210,
-    "labels": {
-      "UNKNOWN": 54,
-      "STRAIGHT": 100,
-      "RIGHT": 25,
-      "LEFT": 31
-    },
-    "coverage": {
-      "num": 102,
-      "den": 210,
-      "value": 0.4857
-    },
-    "accuracy_at_coverage": {
-      "num": 85,
-      "den": 102,
-      "value": 0.8333
-    },
-    "accuracy_over_all_queries_abstention_counts_wrong": {
-      "num": 136,
-      "den": 210,
-      "value": 0.6476
-    },
-    "known_movement_abstention_rate": {
-      "num": 57,
-      "den": 156,
-      "value": 0.3654
-    },
-    "ambiguous_abstention_rate": {
-      "num": 51,
-      "den": 54,
-      "value": 0.9444
-    },
-    "per_class": {
-      "LEFT": {
-        "support": 31,
-        "predicted": 23,
-        "precision": 0.8261,
-        "recall": 0.6129
-      },
-      "STRAIGHT": {
-        "support": 100,
-        "predicted": 79,
-        "precision": 0.8354,
-        "recall": 0.66
-      },
-      "RIGHT": {
-        "support": 25,
-        "predicted": 0,
-        "precision": null,
-        "recall": 0.0
-      },
-      "UNKNOWN": {
-        "support": 54,
-        "predicted": 108,
-        "precision": 0.4722,
-        "recall": 0.9444
-      }
-    },
-    "confusion_matrix": {
-      "labels_rows_true_cols_pred": [
-        "LEFT",
-        "STRAIGHT",
-        "RIGHT",
-        "UNKNOWN"
-      ],
-      "matrix": [
-        [
-          19,
-          2,
-          0,
-          10
-        ],
-        [
-          3,
-          66,
-          0,
-          31
-        ],
-        [
-          0,
-          9,
-          0,
-          16
-        ],
-        [
-          1,
-          2,
-          0,
-          51
-        ]
-      ]
-    },
     "association_end_to_end_no_map_lane": {
       "C_mylight_explicit_movement": {
         "coverage": {
@@ -421,21 +890,854 @@
       },
       "C_mylight_auto_movement": {
         "coverage": {
-          "num": 187,
+          "num": 188,
           "den": 210,
-          "value": 0.8905
+          "value": 0.8952
         },
         "accuracy_at_coverage": {
-          "num": 154,
-          "den": 187,
-          "value": 0.8235
+          "num": 155,
+          "den": 188,
+          "value": 0.8245
         },
         "correct_over_all_queries": {
-          "num": 154,
+          "num": 155,
           "den": 210,
-          "value": 0.7333
+          "value": 0.7381
         },
         "wrong_lane_green_events": 17
+      },
+      "C_mylight_auto_movement_single_frame": {
+        "coverage": {
+          "num": 188,
+          "den": 210,
+          "value": 0.8952
+        },
+        "accuracy_at_coverage": {
+          "num": 155,
+          "den": 188,
+          "value": 0.8245
+        },
+        "correct_over_all_queries": {
+          "num": 155,
+          "den": 210,
+          "value": 0.7381
+        },
+        "wrong_lane_green_events": 17
+      }
+    }
+  },
+  "night": {
+    "real_openlane_v2": {
+      "heldout_frames_scored": 272,
+      "mean_luma_min": 101.3,
+      "mean_luma_median": 121.8,
+      "frames_with_mean_luma_below_60": 0,
+      "note": "Argoverse 2 / OpenLane-V2 subset_A frames used here are daytime; the darkest held-out frame is overcast/shaded, not night. No real-night ego-lane labels exist here."
+    },
+    "synthetic_lowlight_stress_heldout": {
+      "description": "frozen held-out frames darkened (gamma 1+1.2s, exposure 1-0.6s), warm cast, two glare blobs and signal-dependent sensor noise; synthetic, not real night footage",
+      "daytime_reference": {
+        "deployed": {
+          "scored_queries": 272,
+          "labels": {
+            "STRAIGHT": 95,
+            "LEFT": 70,
+            "UNKNOWN": 107
+          },
+          "coverage": {
+            "num": 130,
+            "den": 272,
+            "value": 0.4779
+          },
+          "accuracy_at_coverage": {
+            "num": 66,
+            "den": 130,
+            "value": 0.5077
+          },
+          "accuracy_over_all_queries_abstention_counts_wrong": {
+            "num": 142,
+            "den": 272,
+            "value": 0.5221
+          },
+          "known_movement_coverage": {
+            "num": 99,
+            "den": 165,
+            "value": 0.6
+          },
+          "known_movement_accuracy_at_coverage": {
+            "num": 66,
+            "den": 99,
+            "value": 0.6667
+          },
+          "ambiguous_abstention_rate": {
+            "num": 76,
+            "den": 107,
+            "value": 0.7103
+          },
+          "ece_top_label": 0.1677,
+          "mean_top_confidence": 0.5522,
+          "per_class": {
+            "LEFT": {
+              "support": 70,
+              "predicted": 9,
+              "tp": 9,
+              "precision": 1.0,
+              "recall": 0.1286,
+              "f1": 0.2278,
+              "mean_conf_correct": 0.4652,
+              "median_conf_correct": 0.4204
+            },
+            "STRAIGHT": {
+              "support": 95,
+              "predicted": 121,
+              "tp": 57,
+              "precision": 0.4711,
+              "recall": 0.6,
+              "f1": 0.5278,
+              "mean_conf_correct": 0.7093,
+              "median_conf_correct": 0.7304
+            },
+            "RIGHT": {
+              "support": 0,
+              "predicted": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "mean_conf_correct": null,
+              "median_conf_correct": null
+            },
+            "UNKNOWN": {
+              "support": 107,
+              "predicted": 142,
+              "tp": 76,
+              "precision": 0.5352,
+              "recall": 0.7103,
+              "f1": 0.6104,
+              "mean_conf_correct": 0.404,
+              "median_conf_correct": 0.3966
+            }
+          },
+          "confusion_matrix": {
+            "labels_rows_true_cols_pred": [
+              "LEFT",
+              "STRAIGHT",
+              "RIGHT",
+              "UNKNOWN"
+            ],
+            "matrix": [
+              [
+                9,
+                33,
+                0,
+                28
+              ],
+              [
+                0,
+                57,
+                0,
+                38
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                31,
+                0,
+                76
+              ]
+            ]
+          }
+        },
+        "single_frame": {
+          "scored_queries": 272,
+          "labels": {
+            "STRAIGHT": 95,
+            "LEFT": 70,
+            "UNKNOWN": 107
+          },
+          "coverage": {
+            "num": 131,
+            "den": 272,
+            "value": 0.4816
+          },
+          "accuracy_at_coverage": {
+            "num": 63,
+            "den": 131,
+            "value": 0.4809
+          },
+          "accuracy_over_all_queries_abstention_counts_wrong": {
+            "num": 137,
+            "den": 272,
+            "value": 0.5037
+          },
+          "known_movement_coverage": {
+            "num": 98,
+            "den": 165,
+            "value": 0.5939
+          },
+          "known_movement_accuracy_at_coverage": {
+            "num": 63,
+            "den": 98,
+            "value": 0.6429
+          },
+          "ambiguous_abstention_rate": {
+            "num": 74,
+            "den": 107,
+            "value": 0.6916
+          },
+          "ece_top_label": 0.1911,
+          "mean_top_confidence": 0.5601,
+          "per_class": {
+            "LEFT": {
+              "support": 70,
+              "predicted": 8,
+              "tp": 7,
+              "precision": 0.875,
+              "recall": 0.1,
+              "f1": 0.1795,
+              "mean_conf_correct": 0.5291,
+              "median_conf_correct": 0.5156
+            },
+            "STRAIGHT": {
+              "support": 95,
+              "predicted": 123,
+              "tp": 56,
+              "precision": 0.4553,
+              "recall": 0.5895,
+              "f1": 0.5138,
+              "mean_conf_correct": 0.7137,
+              "median_conf_correct": 0.7348
+            },
+            "RIGHT": {
+              "support": 0,
+              "predicted": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "mean_conf_correct": null,
+              "median_conf_correct": null
+            },
+            "UNKNOWN": {
+              "support": 107,
+              "predicted": 141,
+              "tp": 74,
+              "precision": 0.5248,
+              "recall": 0.6916,
+              "f1": 0.5968,
+              "mean_conf_correct": 0.4143,
+              "median_conf_correct": 0.3978
+            }
+          },
+          "confusion_matrix": {
+            "labels_rows_true_cols_pred": [
+              "LEFT",
+              "STRAIGHT",
+              "RIGHT",
+              "UNKNOWN"
+            ],
+            "matrix": [
+              [
+                7,
+                34,
+                0,
+                29
+              ],
+              [
+                1,
+                56,
+                0,
+                38
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                33,
+                0,
+                74
+              ]
+            ]
+          }
+        }
+      },
+      "strength_0.6": {
+        "deployed": {
+          "scored_queries": 272,
+          "labels": {
+            "STRAIGHT": 95,
+            "LEFT": 70,
+            "UNKNOWN": 107
+          },
+          "coverage": {
+            "num": 168,
+            "den": 272,
+            "value": 0.6176
+          },
+          "accuracy_at_coverage": {
+            "num": 80,
+            "den": 168,
+            "value": 0.4762
+          },
+          "accuracy_over_all_queries_abstention_counts_wrong": {
+            "num": 131,
+            "den": 272,
+            "value": 0.4816
+          },
+          "known_movement_coverage": {
+            "num": 112,
+            "den": 165,
+            "value": 0.6788
+          },
+          "known_movement_accuracy_at_coverage": {
+            "num": 80,
+            "den": 112,
+            "value": 0.7143
+          },
+          "ambiguous_abstention_rate": {
+            "num": 51,
+            "den": 107,
+            "value": 0.4766
+          },
+          "ece_top_label": 0.178,
+          "mean_top_confidence": 0.5769,
+          "per_class": {
+            "LEFT": {
+              "support": 70,
+              "predicted": 14,
+              "tp": 11,
+              "precision": 0.7857,
+              "recall": 0.1571,
+              "f1": 0.2619,
+              "mean_conf_correct": 0.5079,
+              "median_conf_correct": 0.4968
+            },
+            "STRAIGHT": {
+              "support": 95,
+              "predicted": 154,
+              "tp": 69,
+              "precision": 0.4481,
+              "recall": 0.7263,
+              "f1": 0.5542,
+              "mean_conf_correct": 0.6816,
+              "median_conf_correct": 0.6598
+            },
+            "RIGHT": {
+              "support": 0,
+              "predicted": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "mean_conf_correct": null,
+              "median_conf_correct": null
+            },
+            "UNKNOWN": {
+              "support": 107,
+              "predicted": 104,
+              "tp": 51,
+              "precision": 0.4904,
+              "recall": 0.4766,
+              "f1": 0.4834,
+              "mean_conf_correct": 0.4724,
+              "median_conf_correct": 0.4559
+            }
+          },
+          "confusion_matrix": {
+            "labels_rows_true_cols_pred": [
+              "LEFT",
+              "STRAIGHT",
+              "RIGHT",
+              "UNKNOWN"
+            ],
+            "matrix": [
+              [
+                11,
+                29,
+                0,
+                30
+              ],
+              [
+                3,
+                69,
+                0,
+                23
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                56,
+                0,
+                51
+              ]
+            ]
+          }
+        },
+        "single_frame": {
+          "scored_queries": 272,
+          "labels": {
+            "STRAIGHT": 95,
+            "LEFT": 70,
+            "UNKNOWN": 107
+          },
+          "coverage": {
+            "num": 157,
+            "den": 272,
+            "value": 0.5772
+          },
+          "accuracy_at_coverage": {
+            "num": 76,
+            "den": 157,
+            "value": 0.4841
+          },
+          "accuracy_over_all_queries_abstention_counts_wrong": {
+            "num": 135,
+            "den": 272,
+            "value": 0.4963
+          },
+          "known_movement_coverage": {
+            "num": 109,
+            "den": 165,
+            "value": 0.6606
+          },
+          "known_movement_accuracy_at_coverage": {
+            "num": 76,
+            "den": 109,
+            "value": 0.6972
+          },
+          "ambiguous_abstention_rate": {
+            "num": 59,
+            "den": 107,
+            "value": 0.5514
+          },
+          "ece_top_label": 0.1731,
+          "mean_top_confidence": 0.588,
+          "per_class": {
+            "LEFT": {
+              "support": 70,
+              "predicted": 11,
+              "tp": 9,
+              "precision": 0.8182,
+              "recall": 0.1286,
+              "f1": 0.2222,
+              "mean_conf_correct": 0.561,
+              "median_conf_correct": 0.5964
+            },
+            "STRAIGHT": {
+              "support": 95,
+              "predicted": 146,
+              "tp": 67,
+              "precision": 0.4589,
+              "recall": 0.7053,
+              "f1": 0.556,
+              "mean_conf_correct": 0.6905,
+              "median_conf_correct": 0.6746
+            },
+            "RIGHT": {
+              "support": 0,
+              "predicted": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "mean_conf_correct": null,
+              "median_conf_correct": null
+            },
+            "UNKNOWN": {
+              "support": 107,
+              "predicted": 115,
+              "tp": 59,
+              "precision": 0.513,
+              "recall": 0.5514,
+              "f1": 0.5315,
+              "mean_conf_correct": 0.4789,
+              "median_conf_correct": 0.4685
+            }
+          },
+          "confusion_matrix": {
+            "labels_rows_true_cols_pred": [
+              "LEFT",
+              "STRAIGHT",
+              "RIGHT",
+              "UNKNOWN"
+            ],
+            "matrix": [
+              [
+                9,
+                31,
+                0,
+                30
+              ],
+              [
+                2,
+                67,
+                0,
+                26
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                48,
+                0,
+                59
+              ]
+            ]
+          }
+        }
+      },
+      "strength_1.0": {
+        "deployed": {
+          "scored_queries": 272,
+          "labels": {
+            "STRAIGHT": 95,
+            "LEFT": 70,
+            "UNKNOWN": 107
+          },
+          "coverage": {
+            "num": 146,
+            "den": 272,
+            "value": 0.5368
+          },
+          "accuracy_at_coverage": {
+            "num": 80,
+            "den": 146,
+            "value": 0.5479
+          },
+          "accuracy_over_all_queries_abstention_counts_wrong": {
+            "num": 152,
+            "den": 272,
+            "value": 0.5588
+          },
+          "known_movement_coverage": {
+            "num": 111,
+            "den": 165,
+            "value": 0.6727
+          },
+          "known_movement_accuracy_at_coverage": {
+            "num": 80,
+            "den": 111,
+            "value": 0.7207
+          },
+          "ambiguous_abstention_rate": {
+            "num": 72,
+            "den": 107,
+            "value": 0.6729
+          },
+          "ece_top_label": 0.1409,
+          "mean_top_confidence": 0.5659,
+          "per_class": {
+            "LEFT": {
+              "support": 70,
+              "predicted": 15,
+              "tp": 12,
+              "precision": 0.8,
+              "recall": 0.1714,
+              "f1": 0.2824,
+              "mean_conf_correct": 0.5294,
+              "median_conf_correct": 0.5121
+            },
+            "STRAIGHT": {
+              "support": 95,
+              "predicted": 131,
+              "tp": 68,
+              "precision": 0.5191,
+              "recall": 0.7158,
+              "f1": 0.6018,
+              "mean_conf_correct": 0.6679,
+              "median_conf_correct": 0.6162
+            },
+            "RIGHT": {
+              "support": 0,
+              "predicted": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "mean_conf_correct": null,
+              "median_conf_correct": null
+            },
+            "UNKNOWN": {
+              "support": 107,
+              "predicted": 126,
+              "tp": 72,
+              "precision": 0.5714,
+              "recall": 0.6729,
+              "f1": 0.618,
+              "mean_conf_correct": 0.4827,
+              "median_conf_correct": 0.468
+            }
+          },
+          "confusion_matrix": {
+            "labels_rows_true_cols_pred": [
+              "LEFT",
+              "STRAIGHT",
+              "RIGHT",
+              "UNKNOWN"
+            ],
+            "matrix": [
+              [
+                12,
+                28,
+                0,
+                30
+              ],
+              [
+                3,
+                68,
+                0,
+                24
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                35,
+                0,
+                72
+              ]
+            ]
+          }
+        },
+        "single_frame": {
+          "scored_queries": 272,
+          "labels": {
+            "STRAIGHT": 95,
+            "LEFT": 70,
+            "UNKNOWN": 107
+          },
+          "coverage": {
+            "num": 139,
+            "den": 272,
+            "value": 0.511
+          },
+          "accuracy_at_coverage": {
+            "num": 74,
+            "den": 139,
+            "value": 0.5324
+          },
+          "accuracy_over_all_queries_abstention_counts_wrong": {
+            "num": 151,
+            "den": 272,
+            "value": 0.5551
+          },
+          "known_movement_coverage": {
+            "num": 109,
+            "den": 165,
+            "value": 0.6606
+          },
+          "known_movement_accuracy_at_coverage": {
+            "num": 74,
+            "den": 109,
+            "value": 0.6789
+          },
+          "ambiguous_abstention_rate": {
+            "num": 77,
+            "den": 107,
+            "value": 0.7196
+          },
+          "ece_top_label": 0.1015,
+          "mean_top_confidence": 0.5807,
+          "per_class": {
+            "LEFT": {
+              "support": 70,
+              "predicted": 14,
+              "tp": 11,
+              "precision": 0.7857,
+              "recall": 0.1571,
+              "f1": 0.2619,
+              "mean_conf_correct": 0.5669,
+              "median_conf_correct": 0.5049
+            },
+            "STRAIGHT": {
+              "support": 95,
+              "predicted": 124,
+              "tp": 63,
+              "precision": 0.5081,
+              "recall": 0.6632,
+              "f1": 0.5753,
+              "mean_conf_correct": 0.6865,
+              "median_conf_correct": 0.6659
+            },
+            "RIGHT": {
+              "support": 0,
+              "predicted": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "mean_conf_correct": null,
+              "median_conf_correct": null
+            },
+            "UNKNOWN": {
+              "support": 107,
+              "predicted": 133,
+              "tp": 77,
+              "precision": 0.5789,
+              "recall": 0.7196,
+              "f1": 0.6417,
+              "mean_conf_correct": 0.491,
+              "median_conf_correct": 0.4864
+            }
+          },
+          "confusion_matrix": {
+            "labels_rows_true_cols_pred": [
+              "LEFT",
+              "STRAIGHT",
+              "RIGHT",
+              "UNKNOWN"
+            ],
+            "matrix": [
+              [
+                11,
+                31,
+                0,
+                28
+              ],
+              [
+                3,
+                63,
+                1,
+                28
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                30,
+                0,
+                77
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "real_night_lisa_nightClip5": {
+      "detection_tiled_upper": {
+        "gt": 864,
+        "tp": 762,
+        "fp": 264,
+        "fn": 102,
+        "precision": 0.7427,
+        "recall": 0.8819,
+        "f1": 0.8063,
+        "ap50": 0.8531
+      },
+      "detection_full_frame": {
+        "gt": 864,
+        "tp": 714,
+        "fp": 266,
+        "fn": 150,
+        "precision": 0.7286,
+        "recall": 0.8264,
+        "f1": 0.7744,
+        "ap50": 0.7887
+      },
+      "classification_gt_crops": {
+        "crops": 864,
+        "color_confusion": {
+          "rows_gt": [
+            "RED",
+            "YELLOW",
+            "GREEN",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "cols_pred": [
+            "RED",
+            "YELLOW",
+            "GREEN",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "matrix": [
+            [
+              418,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              73,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              373,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "tracking": {
+        "frames": 454,
+        "gt_lights": 864,
+        "gt_tracks_len_ge_10": 12,
+        "pred_tracks": 22,
+        "pred_track_length_mean": 46.6,
+        "id_switches": 3,
+        "rematches_after_detector_miss": 24,
+        "matched_frames_over_gt_track_frames": "736/835",
+        "dominant_id_frames_over_matched": "733/736",
+        "gt_colour_transitions": 2,
+        "transitions_detected_within_15_frames": "1/2",
+        "transition_latency_frames": {
+          "median": 0.0,
+          "max": 0
+        },
+        "colour_errors_raw_per_frame": "1/736",
+        "colour_errors_smoothed": "1/736",
+        "smoothed_colour_pending_frames": "5/736",
+        "colour_changes_raw_on_tracks": 41,
+        "colour_transitions_after_debounce": 9,
+        "frames_reported_flashing": "0/736"
       }
     }
   },
@@ -464,9 +1766,9 @@
     }
   },
   "limitations": [
-    "The frozen OpenLane-V2 train split contains only 95 LEFT-only queries across 4 location clusters (and val contains 0), which sharply limits cross-intersection LEFT-lane generalization from single front-camera frames without map priors.",
-    "OpenLane-V2 has no RIGHT-only ego-lane queries in the held-out split; right turns appear only inside shared lanes labelled UNKNOWN.",
+    "RIGHT-only ego lanes are scarce in public OpenLane-V2 subset_A train data (168 frames from 10 segments in the training pool), and the frozen held-out split has none; RIGHT is measured on the expanded slice only.",
     "A single front camera frame does not show the driver's intended movement in a shared lane; UNKNOWN is the correct output there.",
-    "Association uses the inferred movement with no map lane geometry, as in replay."
+    "Night results for ego-lane inference are synthetic; real-night numbers exist only for signal detection and classification (LISA nightClip5).",
+    "Association uses the inferred movement with no map lane geometry on the expanded slice."
   ]
 }
