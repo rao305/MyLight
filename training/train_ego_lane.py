@@ -6,9 +6,12 @@ front-camera frame plus the signal heads detected by the Phase 2/3 models
 ego lane permits, taken from OpenLane-V2 lane topology; UNKNOWN means the lane
 permits several movements or none is annotated.
 
-The classifier is fitted on the frozen `train` split only. The abstention
-confidence threshold is chosen on the frozen `val` split only. The held-out
-split is not touched here.
+The classifier is fitted on the frozen `train` split only, with balanced sample
+weights. Per-class confidence thresholds are chosen from location-clustered
+GroupKFold predictions on that same train split. The clusters are the 150 m
+location clusters in the frozen split manifest. The val split is reported only
+as a sanity check and is not used to fit or tune. The held-out split is not
+touched here.
 
 Usage:
     python training/train_ego_lane.py
@@ -27,18 +30,27 @@ from concurrent.futures import ProcessPoolExecutor
 import cv2
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.model_selection import GroupKFold
+from sklearn.utils.class_weight import compute_sample_weight
 from threadpoolctl import threadpool_limits
 
 from mylight.association.ego_lane import CLASSES, DEFAULT_ARTIFACT, extract_features
 
 RECORDS = "/workspace/mylight-data/p4/association_records.pkl"
+SPLIT = "data/manifests/openlane_v2_subset_a_val_split.json"
+MOVEMENTS = ("LEFT", "STRAIGHT", "RIGHT")
 
 
 def _one(rec: dict) -> np.ndarray:
     cv2.setNumThreads(1)
     img = cv2.imread(rec["image"])
     signals = [
-        {"box": d["box"], "shape": d["pred"]["shape"], "direction": d["pred"]["direction"]}
+        {
+            "box": d["box"],
+            "shape": d["pred"]["shape"],
+            "direction": d["pred"]["direction"],
+            "color": d["pred"]["color"],
+        }
         for d in rec["det"]
     ]
     feats, _ = extract_features(img, signals)
@@ -60,44 +72,118 @@ def build_features(records: list[dict], cache: str | None, workers: int) -> np.n
     return x
 
 
-def apply_threshold(probs: np.ndarray, classes: np.ndarray, thr: float) -> np.ndarray:
-    raw = classes[probs.argmax(1)]
-    conf = probs.max(1)
-    out = raw.astype(object)
-    out[(raw != "UNKNOWN") & (conf < thr)] = "UNKNOWN"
+def make_model() -> HistGradientBoostingClassifier:
+    return HistGradientBoostingClassifier(
+        max_iter=300,
+        learning_rate=0.06,
+        max_leaf_nodes=15,
+        l2_regularization=1.0,
+        random_state=0,
+    )
+
+
+def decide_batch(
+    probs: np.ndarray,
+    classes: list[str],
+    thresholds: dict[str, float],
+    left_override: np.ndarray | None = None,
+) -> np.ndarray:
+    """Per-class thresholds. A movement is eligible when its probability reaches
+    its threshold. Among eligible movements the largest probability / threshold
+    wins. If the raw argmax is UNKNOWN, the lane is treated as shared and the
+    output stays UNKNOWN unless the left-pocket override fires.
+    """
+    col = {c: i for i, c in enumerate(classes)}
+    raw = np.array(classes)[probs.argmax(1)]
+    out = np.array(["UNKNOWN"] * len(probs), dtype=object)
+    for i in range(len(probs)):
+        if left_override is not None and left_override[i]:
+            out[i] = "LEFT"
+            continue
+        if raw[i] == "UNKNOWN":
+            continue
+        best, best_score = None, -1.0
+        for c in MOVEMENTS:
+            if c not in col:
+                continue
+            p = float(probs[i, col[c]])
+            t = float(thresholds.get(c, 0.5))
+            if p >= t:
+                score = p / max(t, 1e-6)
+                if score > best_score:
+                    best, best_score = c, score
+        if best is not None:
+            out[i] = best
     return out
 
 
-def tune_threshold(probs: np.ndarray, classes: np.ndarray, y: np.ndarray) -> tuple[float, list]:
-    """Pick the threshold on val. Objective: share of val queries whose answered
-    movement is correct, minus wrong answers (an abstention counts as neither).
-    Ties go to the lower threshold (higher coverage)."""
-    table = []
-    best = (None, -1e9)
-    for thr in np.round(np.arange(0.0, 0.96, 0.05), 2):
-        pred = apply_threshold(probs, classes, thr)
-        answered = pred != "UNKNOWN"
-        correct = int(((pred == y) & answered).sum())
-        wrong = int(((pred != y) & answered).sum())
-        score = (correct - wrong) / len(y)
-        table.append(
-            {
-                "threshold": float(thr),
-                "coverage": round(float(answered.mean()), 4),
-                "accuracy_at_coverage": round(correct / max(1, int(answered.sum())), 4),
-                "objective": round(score, 4),
-            }
-        )
-        if score > best[1] + 1e-12:
-            best = (float(thr), score)
-    return best[0], table
+def macro_f1(y: np.ndarray, pred: np.ndarray) -> float:
+    scores = []
+    for c in ("LEFT", "STRAIGHT", "UNKNOWN"):
+        tp = int(((pred == c) & (y == c)).sum())
+        fp = int(((pred == c) & (y != c)).sum())
+        fn = int(((pred != c) & (y == c)).sum())
+        p = tp / (tp + fp) if tp + fp else 0.0
+        r = tp / (tp + fn) if tp + fn else 0.0
+        scores.append(0.0 if p + r == 0 else 2 * p * r / (p + r))
+    return float(np.mean(scores))
+
+
+def class_stats(y: np.ndarray, pred: np.ndarray, c: str) -> dict:
+    tp = int(((pred == c) & (y == c)).sum())
+    fp = int(((pred == c) & (y != c)).sum())
+    fn = int(((pred != c) & (y == c)).sum())
+    return {
+        "support": int((y == c).sum()),
+        "predicted": int((pred == c).sum()),
+        "precision": round(tp / (tp + fp), 4) if tp + fp else None,
+        "recall": round(tp / (tp + fn), 4) if tp + fn else None,
+        "f1": round(2 * tp / (2 * tp + fp + fn), 4) if (2 * tp + fp + fn) else None,
+    }
+
+
+def tune_thresholds(
+    probs: np.ndarray, classes: list[str], y: np.ndarray
+) -> tuple[dict[str, float], dict]:
+    """Choose per-class thresholds on train GroupKFold predictions.
+
+    Objective: macro-F1 over LEFT, STRAIGHT and UNKNOWN. Among settings within
+    0.01 of the best macro-F1, prefer the one with higher LEFT recall, then
+    higher LEFT precision.
+    """
+    grid = [round(float(t), 2) for t in np.arange(0.15, 0.86, 0.05)]
+    rows = []
+    for tl in grid:
+        for ts in grid:
+            thr = {"LEFT": tl, "STRAIGHT": ts, "RIGHT": 0.5}
+            pred = decide_batch(probs, classes, thr)
+            left = class_stats(y, pred, "LEFT")
+            rows.append(
+                {
+                    "thresholds": thr,
+                    "macro_f1": macro_f1(y, pred),
+                    "left_recall": left["recall"] or 0.0,
+                    "left_precision": left["precision"] or 0.0,
+                }
+            )
+    best_f1 = max(r["macro_f1"] for r in rows)
+    close = [r for r in rows if r["macro_f1"] >= best_f1 - 0.01]
+    close.sort(key=lambda r: (r["left_recall"], r["left_precision"], r["macro_f1"]), reverse=True)
+    chosen = close[0]
+    return chosen["thresholds"], {
+        "best_macro_f1": round(best_f1, 4),
+        "chosen_macro_f1": round(chosen["macro_f1"], 4),
+        "chosen_left_recall": round(chosen["left_recall"], 4),
+        "chosen_left_precision": round(chosen["left_precision"], 4),
+    }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--records", default=RECORDS)
+    ap.add_argument("--split", default=SPLIT)
     ap.add_argument("--out", default=DEFAULT_ARTIFACT)
-    ap.add_argument("--cache", default="/workspace/mylight-data/ego_lane/features.npz")
+    ap.add_argument("--cache", default="/workspace/mylight-data/ego_lane/features_v2.npz")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 
@@ -106,39 +192,59 @@ def main() -> None:
     x = build_features(records, args.cache, args.workers)
     y = np.array([r["movement"] for r in records])
     split = np.array([r["split"] for r in records])
-    tr, va = split == "train", split == "val"
+    manifest = json.load(open(args.split))
+    seg2c = {str(s["segment_id"]): s["location_cluster"] for s in manifest["segments"]}
+    groups = np.array([seg2c[r["segment_id"]] for r in records])
 
-    model = HistGradientBoostingClassifier(
-        max_iter=300,
-        learning_rate=0.06,
-        max_leaf_nodes=15,
-        l2_regularization=1.0,
-        random_state=0,
-    )
+    tr, va = split == "train", split == "val"
+    xt, yt, gt = x[tr], y[tr], groups[tr]
+
+    classes = sorted(set(yt.tolist()))
+    oof = np.zeros((len(yt), len(classes)), dtype=np.float64)
+    for a, b in GroupKFold(5).split(xt, yt, gt):
+        model = make_model()
+        with threadpool_limits(2):
+            model.fit(xt[a], yt[a], sample_weight=compute_sample_weight("balanced", yt[a]))
+            p = model.predict_proba(xt[b])
+        for j, c in enumerate(model.classes_):
+            oof[b, classes.index(str(c))] = p[:, j]
+    thresholds, tune_info = tune_thresholds(oof, classes, yt)
+    oof_pred = decide_batch(oof, classes, thresholds)
+
+    model = make_model()
     with threadpool_limits(2):
-        model.fit(x[tr], y[tr])
-        probs = model.predict_proba(x[va])
-    thr, table = tune_threshold(probs, model.classes_, y[va])
-    pred = apply_threshold(probs, model.classes_, thr)
-    answered = pred != "UNKNOWN"
-    known = y[va] != "UNKNOWN"
+        model.fit(xt, yt, sample_weight=compute_sample_weight("balanced", yt))
+        val_probs_raw = model.predict_proba(x[va])
+    val_classes = [str(c) for c in model.classes_]
+    val_pred = decide_batch(val_probs_raw, val_classes, thresholds)
+
+    cm_labels = list(CLASSES)
+    cv_cm = [
+        [int(((yt == a) & (oof_pred == b)).sum()) for b in cm_labels] for a in cm_labels
+    ]
     summary = {
         "model": "HistGradientBoostingClassifier",
-        "params": model.get_params(),
+        "class_weight": "balanced sample weights",
         "features": int(x.shape[1]),
         "uses_detected_signals": True,
         "train_queries": int(tr.sum()),
         "val_queries": int(va.sum()),
-        "train_labels": dict(Counter(y[tr].tolist())),
+        "train_labels": dict(Counter(yt.tolist())),
         "val_labels": dict(Counter(y[va].tolist())),
-        "min_confidence": thr,
-        "val_raw_accuracy": round(float((model.classes_[probs.argmax(1)] == y[va]).mean()), 4),
-        "val_coverage": round(float(answered.mean()), 4),
-        "val_accuracy_at_coverage": round(
-            float(((pred == y[va]) & answered).sum() / max(1, answered.sum())), 4
-        ),
-        "val_known_abstention_rate": round(float((~answered & known).sum() / known.sum()), 4),
-        "threshold_table": table,
+        "train_location_clusters": int(len(set(gt.tolist()))),
+        "cv": "GroupKFold(5) grouped by 150 m location cluster, train split only",
+        "class_thresholds": thresholds,
+        "threshold_selection": tune_info,
+        "cv_macro_f1": round(macro_f1(yt, oof_pred), 4),
+        "cv_accuracy": round(float((oof_pred == yt).mean()), 4),
+        "cv_per_class": {c: class_stats(yt, oof_pred, c) for c in cm_labels},
+        "cv_confusion_matrix": {
+            "labels_rows_true_cols_pred": cm_labels,
+            "matrix": cv_cm,
+        },
+        "val_note": "val has no LEFT-only ego lanes; reported as a sanity check only",
+        "val_accuracy": round(float((val_pred == y[va]).mean()), 4),
+        "val_per_class": {c: class_stats(y[va], val_pred, c) for c in cm_labels},
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "wb") as f:
@@ -146,7 +252,8 @@ def main() -> None:
             {
                 "model": model,
                 "classes": [str(c) for c in model.classes_],
-                "min_confidence": thr,
+                "min_confidence": float(thresholds["STRAIGHT"]),
+                "class_thresholds": thresholds,
                 "feature_dim": int(x.shape[1]),
                 "classes_order": list(CLASSES),
             },
@@ -154,9 +261,7 @@ def main() -> None:
         )
     with open(os.path.join(os.path.dirname(args.out), "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
-    print(json.dumps({k: v for k, v in summary.items() if k != "threshold_table"}, indent=2))
-    for row in table:
-        print(row)
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":

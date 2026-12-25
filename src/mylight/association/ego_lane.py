@@ -200,12 +200,12 @@ def _signal_features(signals: list[dict] | None, width: float) -> list[float]:
     for s in signals:
         b = s["box"]
         xs.append(((b[0] + b[2]) / 2) / width)
-        shape, direction = s.get("shape", "UNKNOWN"), s.get("direction", "UNKNOWN")
+        shape, direction = str(s.get("shape", "UNKNOWN")), str(s.get("direction", "UNKNOWN"))
         if shape == "ARROW" and direction == "LEFT":
             left_arrow += 1
         elif shape == "ARROW" and direction == "RIGHT":
             right_arrow += 1
-        elif shape == "CIRCULAR":
+        elif shape in ("CIRCLE", "CIRCULAR"):
             circular += 1
     xa = np.asarray(xs)
     n = len(xs)
@@ -221,6 +221,124 @@ def _signal_features(signals: list[dict] | None, width: float) -> list[float]:
         right_arrow / n,
         circular / n,
     ]
+
+
+
+def pocket_features(
+    white: np.ndarray,
+    yellow: np.ndarray,
+    geo: dict,
+    signals: list[dict] | None,
+    width: float,
+) -> list[float]:
+    """Left-turn pocket cues from the lower-road paint masks and detected heads.
+
+    Works with or without detected signals. Signal colour is used only when the
+    caller supplies it.
+    """
+    h, w = white.shape
+    f: list[float] = []
+    lo = slice(int(h * 0.25), h)
+    for mask in (yellow, white):
+        m = mask[lo].astype(np.float32)
+        parts = [
+            float(m[:, : w // 3].mean()),
+            float(m[:, w // 3 : 2 * w // 3].mean()),
+            float(m[:, 2 * w // 3 :].mean()),
+        ]
+        f += parts + [parts[0] - parts[2], parts[0] - parts[1]]
+    bounds = geo["bounds"] or {}
+    ly = float(bounds.get("left_yellow") or 0.0)
+    ry = float(bounds.get("right_yellow") or 0.0)
+    f += [ly, ry, ly - ry]
+    if geo["left_pts"] and geo["right_pts"]:
+        lx = float(np.mean([p[1] for p in geo["left_pts"]]))
+        rx = float(np.mean([p[1] for p in geo["right_pts"]]))
+        f += [(lx + rx) / 2 - 0.5, rx - lx, 0.5 - lx, rx - 0.5]
+        x0, x1 = lx, rx
+    else:
+        f += [0.0, 0.0, 0.0, 0.0]
+        x0, x1 = 0.32, 0.68
+    n, lab, stats, cent = cv2.connectedComponentsWithStats(white, 8)
+    ego_n = ego_a = side_n = arrow_l = 0
+    for k in range(1, n):
+        x, y, ww, hh, area = stats[k]
+        if area < 18 or y + hh < h * 0.3:
+            continue
+        fill = area / (ww * hh + 1e-6)
+        aspect = ww / max(hh, 1)
+        compact = fill > 0.22 and 0.3 < aspect < 3.2 and ww >= 5 and hh >= 6 and area <= 1800
+        if not compact:
+            continue
+        cx = float(cent[k][0]) / w
+        if x0 - 0.03 <= cx <= x1 + 0.03:
+            ego_n += 1
+            ego_a += int(area)
+        else:
+            side_n += 1
+        comp = lab[y : y + hh, x : x + ww] == k
+        top = comp[: max(1, hh // 3)]
+        bot = comp[2 * hh // 3 :]
+        tc = np.where(top.any(0))[0]
+        bc = np.where(bot.any(0))[0]
+        if len(tc) and len(bc) and hh >= ww * 0.7:
+            left_ext = int(bc[0] - tc[0])
+            right_ext = int(tc[-1] - bc[-1])
+            if left_ext > right_ext + 1 and left_ext > 2 and x0 - 0.08 <= cx <= x1 + 0.08:
+                arrow_l += 1
+    f += [float(ego_n), ego_a / 500.0, float(side_n), float(arrow_l), float(ego_n - side_n)]
+    band = yellow[int(h * 0.45) :]
+    cols = np.where(band.sum(0) > 2)[0]
+    f += [float(cols.max() / w) if len(cols) else 0.0, float(len(cols) > 0)]
+
+    if not signals:
+        return f + [0.0] * 15
+    xs = []
+    left_arrow = ul_left = circ = 0
+    items = []
+    for sig in signals:
+        b = sig["box"]
+        cx = ((b[0] + b[2]) / 2) / width
+        xs.append(cx)
+        shape = str(sig.get("shape", "UNKNOWN"))
+        direction = str(sig.get("direction", "UNKNOWN"))
+        if shape == "ARROW" and direction == "LEFT":
+            left_arrow += 1
+            if cx < 0.5:
+                ul_left += 1
+        if shape in ("CIRCLE", "CIRCULAR"):
+            circ += 1
+        items.append((cx, str(sig.get("color", "UNKNOWN")), shape, direction))
+    xa = np.asarray(xs)
+    n_s = len(xs)
+    lm = items[int(np.argmin(xa))]
+    rest = [c[1] for c in items if c is not lm and c[1] in ("RED", "YELLOW", "GREEN")]
+    diff_color = float(
+        bool(rest)
+        and lm[1] in ("RED", "YELLOW", "GREEN")
+        and lm[1] != max(set(rest), key=rest.count)
+    )
+    diff_shape = float(
+        lm[2] == "ARROW" and any(c[2] in ("CIRCLE", "CIRCULAR") for c in items if c is not lm)
+    )
+    f += [
+        1.0,
+        min(n_s, 12) / 12,
+        float(xa.min()),
+        float(xa.max()),
+        float(xa.mean()),
+        float(xa.max() - xa.min()),
+        float(np.mean(xa < 0.5)),
+        left_arrow / n_s,
+        ul_left / n_s,
+        circ / n_s,
+        float(lm[2] == "ARROW"),
+        float(lm[3] == "LEFT"),
+        diff_color,
+        diff_shape,
+        0.5 - float(xa.min()),
+    ]
+    return f
 
 
 def extract_features(
@@ -292,6 +410,11 @@ def extract_features(
         hist /= n_lines
     feats += hist.tolist() + [min(n_lines, 60) / 60]
     feats += _signal_features(signals, float(image.shape[1]))
+    white = ((paint > 0) & (yellow == 0)).astype(np.uint8)
+    pocket = pocket_features(white, yellow, geo, signals, float(image.shape[1]))
+    feats += pocket
+    geo["pocket_left_arrow_marks"] = float(pocket[20])
+    geo["pocket_left_yellow"] = float(pocket[10])
     return np.asarray(feats, dtype=np.float32), geo
 
 
