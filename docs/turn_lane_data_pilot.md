@@ -117,3 +117,31 @@ fell from 89.4% to 45.2%. These clips are not fresh held-out locations and
 were not used to adapt the model. The BDD-only checkpoint is therefore
 **not a replacement** for the original detector. See
 [LISA regression](../benchmarks/results/lisa_adaptation_stage1_regression.json).
+
+The next detector experiment continued training from the first checkpoint
+on 4,000 official BDD training images, with 300 new development frames and
+300 new validation-partition evaluation frames (excluding the earlier pilot
+and inspected validation IDs/prefixes). On 1,290 boxes at fixed 0.4:
+
+| Metric | Stage 1 checkpoint | Stage 2 checkpoint |
+| --- | ---: | ---: |
+| Recall | 639/1290 (49.53%) | 766/1290 (59.38%) |
+| Night recall | 329/672 (48.96%) | 420/672 (62.50%) |
+| Precision | 67.91% | 68.21% |
+| AP50 | 52.38% | 57.93% |
+
+Both development-selected thresholds were 0.45; recall 41.86% to 51.40%
+and precision 74.18% to 75.34%. See
+[raw stage-two metrics](../benchmarks/results/bdd100k_adaptation_stage2.json).
+The stronger BDD-only result remains a domain-adaptation research checkpoint,
+not the default model. A mixed-domain run was queued to address forgetting.
+
+## Ego-lane label audit
+
+Every released development frame matched an original OpenLane-V2 annotation
+(4,604/4,604), and legacy reconstruction matched every historic label.
+853 STRAIGHT labels across 76 location clusters had no intersection connector
+evidence; strict label reconstruction now treats them as UNKNOWN.
+The revised class supports are 364 LEFT, 168 RIGHT, 1,549 STRAIGHT, 2,523 UNKNOWN.
+This diagnoses label quality, not proven new model performance.
+See [audit](../benchmarks/results/ego_lane_strict_label_audit.json).
