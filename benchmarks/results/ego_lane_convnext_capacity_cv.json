@@ -1,0 +1,491 @@
+{
+  "chosen": "small432",
+  "configs": [
+    {
+      "run": "tiny432",
+      "frames": 4604,
+      "temperature": 1.3079,
+      "ece_uncalibrated": 0.0928,
+      "argmax_accuracy": 0.5252,
+      "windows": {
+        "1": {
+          "objective_mean_f1": 0.3898,
+          "ece_calibrated": 0.042,
+          "class_thresholds": {
+            "LEFT": 0.4,
+            "STRAIGHT": 0.4,
+            "RIGHT": 0.4
+          },
+          "per_class": {
+            "LEFT": {
+              "support": 364,
+              "tp": 51,
+              "predicted": 318,
+              "precision": 0.1604,
+              "recall": 0.1401,
+              "f1": 0.1496,
+              "mean_conf_true_pred": 0.5399,
+              "median_conf_true_pred": 0.5267
+            },
+            "STRAIGHT": {
+              "support": 2402,
+              "tp": 1420,
+              "predicted": 2012,
+              "precision": 0.7058,
+              "recall": 0.5912,
+              "f1": 0.6434,
+              "mean_conf_true_pred": 0.6159,
+              "median_conf_true_pred": 0.6045
+            },
+            "RIGHT": {
+              "support": 168,
+              "tp": 30,
+              "predicted": 121,
+              "precision": 0.2479,
+              "recall": 0.1786,
+              "f1": 0.2076,
+              "mean_conf_true_pred": 0.5494,
+              "median_conf_true_pred": 0.5203
+            },
+            "UNKNOWN": {
+              "support": 1670,
+              "tp": 1068,
+              "predicted": 2153,
+              "precision": 0.4961,
+              "recall": 0.6395,
+              "f1": 0.5587,
+              "mean_conf_true_pred": 0.5287,
+              "median_conf_true_pred": 0.5085
+            }
+          },
+          "confusion": [
+            [
+              51,
+              82,
+              0,
+              231
+            ],
+            [
+              117,
+              1420,
+              64,
+              801
+            ],
+            [
+              8,
+              77,
+              30,
+              53
+            ],
+            [
+              142,
+              433,
+              27,
+              1068
+            ]
+          ]
+        },
+        "3": {
+          "objective_mean_f1": 0.3909,
+          "ece_calibrated": 0.0399,
+          "class_thresholds": {
+            "LEFT": 0.4,
+            "STRAIGHT": 0.4,
+            "RIGHT": 0.4
+          },
+          "per_class": {
+            "LEFT": {
+              "support": 364,
+              "tp": 50,
+              "predicted": 308,
+              "precision": 0.1623,
+              "recall": 0.1374,
+              "f1": 0.1488,
+              "mean_conf_true_pred": 0.5301,
+              "median_conf_true_pred": 0.5248
+            },
+            "STRAIGHT": {
+              "support": 2402,
+              "tp": 1467,
+              "predicted": 2089,
+              "precision": 0.7022,
+              "recall": 0.6107,
+              "f1": 0.6533,
+              "mean_conf_true_pred": 0.6107,
+              "median_conf_true_pred": 0.5997
+            },
+            "RIGHT": {
+              "support": 168,
+              "tp": 27,
+              "predicted": 97,
+              "precision": 0.2784,
+              "recall": 0.1607,
+              "f1": 0.2038,
+              "mean_conf_true_pred": 0.5497,
+              "median_conf_true_pred": 0.5245
+            },
+            "UNKNOWN": {
+              "support": 1670,
+              "tp": 1054,
+              "predicted": 2110,
+              "precision": 0.4995,
+              "recall": 0.6311,
+              "f1": 0.5577,
+              "mean_conf_true_pred": 0.5232,
+              "median_conf_true_pred": 0.5031
+            }
+          },
+          "confusion": [
+            [
+              50,
+              83,
+              0,
+              231
+            ],
+            [
+              112,
+              1467,
+              52,
+              771
+            ],
+            [
+              7,
+              80,
+              27,
+              54
+            ],
+            [
+              139,
+              459,
+              18,
+              1054
+            ]
+          ]
+        },
+        "5": {
+          "objective_mean_f1": 0.3863,
+          "ece_calibrated": 0.0396,
+          "class_thresholds": {
+            "LEFT": 0.45,
+            "STRAIGHT": 0.4,
+            "RIGHT": 0.4
+          },
+          "per_class": {
+            "LEFT": {
+              "support": 364,
+              "tp": 44,
+              "predicted": 240,
+              "precision": 0.1833,
+              "recall": 0.1209,
+              "f1": 0.1457,
+              "mean_conf_true_pred": 0.5353,
+              "median_conf_true_pred": 0.5358
+            },
+            "STRAIGHT": {
+              "support": 2402,
+              "tp": 1490,
+              "predicted": 2150,
+              "precision": 0.693,
+              "recall": 0.6203,
+              "f1": 0.6547,
+              "mean_conf_true_pred": 0.6089,
+              "median_conf_true_pred": 0.5979
+            },
+            "RIGHT": {
+              "support": 168,
+              "tp": 24,
+              "predicted": 90,
+              "precision": 0.2667,
+              "recall": 0.1429,
+              "f1": 0.186,
+              "mean_conf_true_pred": 0.551,
+              "median_conf_true_pred": 0.5305
+            },
+            "UNKNOWN": {
+              "support": 1670,
+              "tp": 1060,
+              "predicted": 2124,
+              "precision": 0.4991,
+              "recall": 0.6347,
+              "f1": 0.5588,
+              "mean_conf_true_pred": 0.5173,
+              "median_conf_true_pred": 0.4996
+            }
+          },
+          "confusion": [
+            [
+              44,
+              87,
+              0,
+              233
+            ],
+            [
+              79,
+              1490,
+              53,
+              780
+            ],
+            [
+              6,
+              87,
+              24,
+              51
+            ],
+            [
+              111,
+              486,
+              13,
+              1060
+            ]
+          ]
+        }
+      },
+      "best_window": 3,
+      "best_objective": 0.3909,
+      "single_frame_objective": 0.3898
+    },
+    {
+      "run": "small432",
+      "frames": 4604,
+      "temperature": 1.529,
+      "ece_uncalibrated": 0.0783,
+      "argmax_accuracy": 0.5693,
+      "windows": {
+        "1": {
+          "objective_mean_f1": 0.3973,
+          "ece_calibrated": 0.0444,
+          "class_thresholds": {
+            "LEFT": 0.3,
+            "STRAIGHT": 0.3,
+            "RIGHT": 0.5
+          },
+          "per_class": {
+            "LEFT": {
+              "support": 364,
+              "tp": 63,
+              "predicted": 324,
+              "precision": 0.1944,
+              "recall": 0.1731,
+              "f1": 0.1831,
+              "mean_conf_true_pred": 0.5334,
+              "median_conf_true_pred": 0.5245
+            },
+            "STRAIGHT": {
+              "support": 2402,
+              "tp": 1492,
+              "predicted": 2102,
+              "precision": 0.7098,
+              "recall": 0.6211,
+              "f1": 0.6625,
+              "mean_conf_true_pred": 0.5674,
+              "median_conf_true_pred": 0.557
+            },
+            "RIGHT": {
+              "support": 168,
+              "tp": 18,
+              "predicted": 47,
+              "precision": 0.383,
+              "recall": 0.1071,
+              "f1": 0.1674,
+              "mean_conf_true_pred": 0.6323,
+              "median_conf_true_pred": 0.6597
+            },
+            "UNKNOWN": {
+              "support": 1670,
+              "tp": 1095,
+              "predicted": 2131,
+              "precision": 0.5138,
+              "recall": 0.6557,
+              "f1": 0.5762,
+              "mean_conf_true_pred": 0.5563,
+              "median_conf_true_pred": 0.5478
+            }
+          },
+          "confusion": [
+            [
+              63,
+              101,
+              0,
+              200
+            ],
+            [
+              108,
+              1492,
+              19,
+              783
+            ],
+            [
+              6,
+              91,
+              18,
+              53
+            ],
+            [
+              147,
+              418,
+              10,
+              1095
+            ]
+          ]
+        },
+        "3": {
+          "objective_mean_f1": 0.4079,
+          "ece_calibrated": 0.0521,
+          "class_thresholds": {
+            "LEFT": 0.3,
+            "STRAIGHT": 0.3,
+            "RIGHT": 0.4
+          },
+          "per_class": {
+            "LEFT": {
+              "support": 364,
+              "tp": 69,
+              "predicted": 305,
+              "precision": 0.2262,
+              "recall": 0.1896,
+              "f1": 0.2063,
+              "mean_conf_true_pred": 0.5032,
+              "median_conf_true_pred": 0.4729
+            },
+            "STRAIGHT": {
+              "support": 2402,
+              "tp": 1546,
+              "predicted": 2189,
+              "precision": 0.7063,
+              "recall": 0.6436,
+              "f1": 0.6735,
+              "mean_conf_true_pred": 0.5617,
+              "median_conf_true_pred": 0.5504
+            },
+            "RIGHT": {
+              "support": 168,
+              "tp": 26,
+              "predicted": 116,
+              "precision": 0.2241,
+              "recall": 0.1548,
+              "f1": 0.1831,
+              "mean_conf_true_pred": 0.5539,
+              "median_conf_true_pred": 0.5517
+            },
+            "UNKNOWN": {
+              "support": 1670,
+              "tp": 1042,
+              "predicted": 1994,
+              "precision": 0.5226,
+              "recall": 0.624,
+              "f1": 0.5688,
+              "mean_conf_true_pred": 0.5551,
+              "median_conf_true_pred": 0.5469
+            }
+          },
+          "confusion": [
+            [
+              69,
+              103,
+              0,
+              192
+            ],
+            [
+              94,
+              1546,
+              49,
+              713
+            ],
+            [
+              3,
+              92,
+              26,
+              47
+            ],
+            [
+              139,
+              448,
+              41,
+              1042
+            ]
+          ]
+        },
+        "5": {
+          "objective_mean_f1": 0.4101,
+          "ece_calibrated": 0.0547,
+          "class_thresholds": {
+            "LEFT": 0.3,
+            "STRAIGHT": 0.3,
+            "RIGHT": 0.45
+          },
+          "per_class": {
+            "LEFT": {
+              "support": 364,
+              "tp": 72,
+              "predicted": 295,
+              "precision": 0.2441,
+              "recall": 0.1978,
+              "f1": 0.2185,
+              "mean_conf_true_pred": 0.4881,
+              "median_conf_true_pred": 0.452
+            },
+            "STRAIGHT": {
+              "support": 2402,
+              "tp": 1580,
+              "predicted": 2266,
+              "precision": 0.6973,
+              "recall": 0.6578,
+              "f1": 0.6769,
+              "mean_conf_true_pred": 0.5584,
+              "median_conf_true_pred": 0.546
+            },
+            "RIGHT": {
+              "support": 168,
+              "tp": 19,
+              "predicted": 51,
+              "precision": 0.3725,
+              "recall": 0.1131,
+              "f1": 0.1735,
+              "mean_conf_true_pred": 0.5866,
+              "median_conf_true_pred": 0.6355
+            },
+            "UNKNOWN": {
+              "support": 1670,
+              "tp": 1046,
+              "predicted": 1992,
+              "precision": 0.5251,
+              "recall": 0.6263,
+              "f1": 0.5713,
+              "mean_conf_true_pred": 0.5478,
+              "median_conf_true_pred": 0.5413
+            }
+          },
+          "confusion": [
+            [
+              72,
+              113,
+              0,
+              179
+            ],
+            [
+              90,
+              1580,
+              18,
+              714
+            ],
+            [
+              1,
+              95,
+              19,
+              53
+            ],
+            [
+              132,
+              478,
+              14,
+              1046
+            ]
+          ]
+        }
+      },
+      "best_window": 5,
+      "best_objective": 0.4101,
+      "single_frame_objective": 0.3973
+    }
+  ]
+}
