@@ -41,8 +41,7 @@ import numpy as np
 from mylight.association.ego_lane_model import INPUT_H, INPUT_W, resize_frame
 from mylight.association.ego_query import build_ego_query
 
-DATA = "/workspace/mylight-data"
-EGO = f"{DATA}/ego_lane"
+DEFAULT_DATA = "/workspace/mylight-data"
 S3 = "https://s3.amazonaws.com/argoverse/datasets/av2/sensor/train"
 MIN_DIST_M = 150.0
 
@@ -71,13 +70,31 @@ def fetch(job):
     return "fail:" + err
 
 
+def write_pack_image(row: dict, output: str, size: tuple[int, int]) -> str:
+    """Always regenerate a crop from its source; never reuse positional JPEGs.
+
+    When the manifest changes, row 00001 can refer to another intersection.
+    Reusing an earlier output silently attaches new labels to old pixels.
+    """
+    img = cv2.imread(row["image"])
+    if img is None:
+        raise ValueError(f"unreadable source image: {row['image']}")
+    if not cv2.imwrite(output, resize_frame(img, size), [cv2.IMWRITE_JPEG_QUALITY, 95]):
+        raise OSError(f"cannot write image {output}")
+    return output
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--new-segments", type=int, default=90)
-    ap.add_argument("--out", default=f"{DATA}/ego_lane_cnn")
+    ap.add_argument("--data-root", default=DEFAULT_DATA)
+    ap.add_argument("--out", default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--size", type=int, nargs=2, default=[INPUT_W, INPUT_H], metavar=("W", "H"))
     args = ap.parse_args()
+    DATA = args.data_root
+    EGO = f"{DATA}/ego_lane"
+    args.out = args.out or f"{DATA}/ego_lane_cnn"
 
     manifest = json.load(open("data/manifests/openlane_v2_subset_a_val_split.json"))
     split_of = {str(s["segment_id"]): s["split"] for s in manifest["segments"]}
@@ -241,20 +258,13 @@ def main() -> None:
     def write(i_r):
         i, r = i_r
         dst = f"{args.out}/images/{i:05d}.jpg"
-        if not os.path.exists(dst):
-            img = cv2.imread(r["image"])
-            if img is None:
-                return None
-            cv2.imwrite(dst, resize_frame(img, tuple(args.size)), [cv2.IMWRITE_JPEG_QUALITY, 95])
-        return dst
+        return write_pack_image(r, dst, tuple(args.size))
 
     cv2.setNumThreads(1)
     with ThreadPoolExecutor(8) as ex:
-        dsts = list(ex.map(write, enumerate(rows)))
+        list(ex.map(write, enumerate(rows)))
     pack = []
-    for i, (r, dst) in enumerate(zip(rows, dsts, strict=True)):
-        if dst is None:
-            continue
+    for i, r in enumerate(rows):
         pack.append(
             {
                 "file": f"images/{i:05d}.jpg",
@@ -285,7 +295,8 @@ def main() -> None:
     json.dump({"summary": summary, "rows": pack}, open(f"{args.out}/pack.json", "w"))
     with tarfile.open(f"{args.out}.tar", "w") as tf:
         tf.add(f"{args.out}/pack.json", arcname="pack/pack.json")
-        tf.add(f"{args.out}/images", arcname="pack/images")
+        for row in pack:
+            tf.add(f"{args.out}/{row['file']}", arcname=f"pack/{row['file']}")
     print(json.dumps(summary, indent=2))
 
 

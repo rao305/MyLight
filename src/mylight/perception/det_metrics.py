@@ -46,6 +46,40 @@ def match_by_score(
     return out
 
 
+def missed_box_diagnostic(
+    gt_box: np.ndarray,
+    pred: np.ndarray,
+    scores: np.ndarray,
+    threshold: float,
+    iou_thr: float = 0.5,
+) -> dict:
+    """Explain an unmatched box using available post-NMS predictions.
+
+    These categories describe observed candidates, not hidden pre-NMS causes.
+    """
+    pred = np.asarray(pred).reshape(-1, 4)
+    scores = np.asarray(scores)
+    overlaps = iou_matrix(pred, np.asarray(gt_box).reshape(1, 4)).reshape(-1)
+    best_iou = float(overlaps.max()) if len(overlaps) else 0.0
+    active = scores >= threshold
+    best_active = float(overlaps[active].max()) if active.any() else 0.0
+    if best_active >= iou_thr:
+        reason = "matching_contention"
+    elif best_iou >= iou_thr:
+        reason = "below_score_threshold"
+    elif best_iou >= 0.1:
+        reason = "poor_localization"
+    else:
+        reason = "no_nearby_candidate"
+    best_score = float(scores[int(overlaps.argmax())]) if len(overlaps) else None
+    return {
+        "reason": reason,
+        "best_iou": round(best_iou, 3),
+        "best_active_iou": round(best_active, 3),
+        "best_overlap_score": best_score,
+    }
+
+
 def average_precision(scores: np.ndarray, is_tp: np.ndarray, n_gt: int) -> float:
     """All-point interpolated AP (VOC 2010+ style)."""
     if n_gt == 0:

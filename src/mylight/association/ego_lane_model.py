@@ -173,6 +173,9 @@ def build_torch_model(backbone: str, pretrained: bool = True):
     elif backbone == "convnext_tiny":
         net = tvm.convnext_tiny(weights="IMAGENET1K_V1" if pretrained else None)
         net.classifier[-1] = nn.Linear(net.classifier[-1].in_features, n)
+    elif backbone == "convnext_small":
+        net = tvm.convnext_small(weights="IMAGENET1K_V1" if pretrained else None)
+        net.classifier[-1] = nn.Linear(net.classifier[-1].in_features, n)
     elif backbone == "efficientnet_v2_s":
         net = tvm.efficientnet_v2_s(weights="IMAGENET1K_V1" if pretrained else None)
         net.classifier[-1] = nn.Linear(net.classifier[-1].in_features, n)
