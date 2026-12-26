@@ -86,7 +86,7 @@ def main():
             # Official COCO sparse category ID 10 = traffic light. Confirm via class metadata.
             names = det.data.get("class_name")
             keep = (
-                np.array([str(x).lower() == "traffic light" for x in names])
+                np.array([str(x).lower() == "traffic light" for x in names], dtype=bool)
                 if names is not None
                 else det.class_id == 10
             )
