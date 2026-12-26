@@ -180,3 +180,40 @@ automatic lane promotion has been performed.
 
 [Replay smoke report](../benchmarks/results/mixed_detector_replay_smoke.json).
 The experimental detector is kept separate from the original artifact path.
+
+## Stronger pretrained detector reference
+
+Tested RF-DETR Large (rfdetr 1.8.3, published COCO weights) in full-frame and
+640-pixel overlapping tile inference on the exact previous 500 development
+frames. Neither mode met the development precision floor (65% on both BDD
+and LISA). The full-frame variant had the better equal-domain mean F1.
+
+On the previously evaluated 500-frame diagnostic set, at RF-DETR's
+development-selected threshold of 0.30, BDD recall was 45.6% at 54.3%
+precision; historical LISA recall was 49.2% at 49.5% precision. At a fixed
+0.40 threshold, RF-DETR BDD recall was 35.1%, precision 65.4%; mixed MyLight
+49.0%, precision 62.0%. RF-DETR's AP50 was 0.4249 on BDD and 0.4753 on LISA
+versus mixed MyLight's 0.4820 and 0.8405. This does not establish an
+advantage for the larger pretrained model.
+
+Of RF-DETR's 650 missed BDD boxes at its selected threshold, 321 had a
+nearby but poorly localized post-NMS prediction, 309 had a matching
+candidate below the score threshold and 20 had no nearby candidate.
+This diagnosis concerns the larger model's observed predictions; it does
+not by itself prove the smaller detector has exactly the same error mix.
+The model loading log warned about one missing keypoint mask and
+query-layout metadata; treat this as an exploratory pretrained reference,
+not an official RF-DETR performance claim.
+
+The next mixed-model experiment starts from the previously selected mixed
+checkpoint, increases official BDD training sample target to 6,000 frames,
+keeps LISA train sequences and domain/time weights, uses 6,000 optimization
+steps and BDD crop magnifications 0.85–1.8, versus previous 0.7–1.5, with
+learning rate 8e-5. Development/evaluation exclude prior inspected BDD
+IDs and prefixes, including the 48-frame pilot; LISA remains a historical
+sequence regression check. This bundles training-data scale and crop-scale
+changes, so the experiment can assess the combined recipe but not
+attribute any improvement to zoom alone. The new evaluation does not
+establish geographic independence.
+
+[RF-DETR raw diagnostic](../benchmarks/results/rfdetr_large_diagnostic.json).
