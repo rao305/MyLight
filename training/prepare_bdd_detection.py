@@ -87,11 +87,16 @@ def main() -> None:
     a = p.parse_args()
     old = json.loads(a.exclude.read_text())["selected"]
     excluded = {Path(r["path"]).stem for r in old}
+    excluded_prefixes = {r["image_id"].split("-")[0] for r in old if "image_id" in r}
     # Only metadata is read for sampling; read image row groups for selected IDs.
     rows = []
     for path in sorted(a.parquet):
         tab = pq.read_table(path, columns=COLUMNS)
-        rows.extend({**r, "shard": path.name} for r in tab.to_pylist())
+        rows.extend(
+            {**r, "shard": path.name}
+            for r in tab.to_pylist()
+            if r["split"] == "train" or r["image_id"].split("-")[0] not in excluded_prefixes
+        )
     selected = pick(
         rows,
         excluded,
