@@ -262,3 +262,36 @@ The queue cannot be used for training until evidence and real location
 independence are established. Shared/ambiguous lanes remain unknown.
 
 [Raw Qwen audit](../benchmarks/results/qwen_lane_visual_audit.json).
+
+### Stage four: targeted crop and mixed-data warm start
+
+The new run used 6,000 official BDD training images and 1,801 LISA training
+images, 300 new BDD development and 300 new BDD evaluation images, plus the
+historical LISA sequence regression set. 1,648 prior BDD inspected IDs and
+their prefixes were excluded from evaluation. The 3,000-step checkpoint
+won on mean-domain development AP50 (0.6562, previous mixed checkpoint
+0.65425; 6,000-step checkpoint 0.64675).
+
+At fixed confidence 0.40, IoU 0.50:
+
+| Metric | Previous mixed | Stage four |
+| --- | ---: | ---: |
+| BDD recall | 647/1324 (48.9%) | 688/1324 (52.0%) |
+| BDD precision | 62.9% | 63.9% |
+| BDD night recall | 47.7% | 50.8% |
+| BDD day recall | 50.1% | 53.1% |
+| BDD AP50 | 0.4942 | 0.5105 |
+| LISA recall | 337/384 (87.8%) | 343/384 (89.3%) |
+| LISA precision | 82.4% | 82.1% |
+| LISA night recall | 89.9% | 91.5% |
+| LISA AP50 | 0.8405 | 0.8588 |
+
+The development-selected operating points were 0.45 (previous) and 0.40
+(candidate); BDD recall 40.3% to 52.0% and precision 70.8% to 63.9% on the
+new evaluation. In particular, the candidate did not sustain the 65% BDD
+precision floor on that evaluation, so a more aggressive threshold is not
+unconditionally better. The paired fixed-threshold gains are modest and
+the new BDD recall remains far below the project's high-recall ambition.
+No model is promoted as a driving-relevant system.
+
+[Full stage-four report](../benchmarks/results/mixed_detector_stage4.json).
