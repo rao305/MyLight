@@ -1,0 +1,580 @@
+{
+ "dataset": "OpenLane-V2 subset_A val split (Argoverse 2 ring_front_center images)",
+ "split": "heldout (frozen, location-cluster disjoint)",
+ "heldout_frames": 960,
+ "detector": {
+  "model": "ssdlite320_mobilenet_v3_large_coco",
+  "weights": "https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+  "score_threshold": 0.2,
+  "score_threshold_selection": "best F1 on the val split",
+  "iou_threshold": 0.5,
+  "heldout": {
+   "tp": 83,
+   "fp": 1067,
+   "fn": 1988,
+   "precision": 0.0722,
+   "recall": 0.0401,
+   "f1": 0.0515
+  },
+  "heldout_recall_by_gt_size": {
+   "shorter_side<16": {
+    "gt": 685,
+    "tp": 0,
+    "recall": 0.0
+   },
+   "16-32": {
+    "gt": 806,
+    "tp": 6,
+    "recall": 0.0074
+   },
+   ">=32": {
+    "gt": 580,
+    "tp": 77,
+    "recall": 0.1328
+   }
+  },
+  "val_threshold_sweep": [
+   {
+    "score_threshold": 0.05,
+    "tp": 327,
+    "fp": 121102,
+    "fn": 2016,
+    "precision": 0.0027,
+    "recall": 0.1396,
+    "f1": 0.0053
+   },
+   {
+    "score_threshold": 0.1,
+    "tp": 287,
+    "fp": 65657,
+    "fn": 2056,
+    "precision": 0.0044,
+    "recall": 0.1225,
+    "f1": 0.0084
+   },
+   {
+    "score_threshold": 0.15,
+    "tp": 203,
+    "fp": 12854,
+    "fn": 2140,
+    "precision": 0.0155,
+    "recall": 0.0866,
+    "f1": 0.0264
+   },
+   {
+    "score_threshold": 0.2,
+    "tp": 116,
+    "fp": 1534,
+    "fn": 2227,
+    "precision": 0.0703,
+    "recall": 0.0495,
+    "f1": 0.0581
+   },
+   {
+    "score_threshold": 0.25,
+    "tp": 56,
+    "fp": 101,
+    "fn": 2287,
+    "precision": 0.3567,
+    "recall": 0.0239,
+    "f1": 0.0448
+   },
+   {
+    "score_threshold": 0.3,
+    "tp": 27,
+    "fp": 22,
+    "fn": 2316,
+    "precision": 0.551,
+    "recall": 0.0115,
+    "f1": 0.0226
+   },
+   {
+    "score_threshold": 0.35,
+    "tp": 12,
+    "fp": 6,
+    "fn": 2331,
+    "precision": 0.6667,
+    "recall": 0.0051,
+    "f1": 0.0102
+   },
+   {
+    "score_threshold": 0.4,
+    "tp": 5,
+    "fp": 2,
+    "fn": 2338,
+    "precision": 0.7143,
+    "recall": 0.0021,
+    "f1": 0.0043
+   },
+   {
+    "score_threshold": 0.5,
+    "tp": 1,
+    "fp": 1,
+    "fn": 2342,
+    "precision": 0.5,
+    "recall": 0.0004,
+    "f1": 0.0009
+   },
+   {
+    "score_threshold": 0.6,
+    "tp": 0,
+    "fp": 0,
+    "fn": 2343,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  ]
+ },
+ "color_baseline": {
+  "method": "HSV hue votes in the brightest third of the crop",
+  "ground_truth_crops": {
+   "scored": 1060,
+   "correct": 731,
+   "accuracy": 0.6896,
+   "macro_f1": 0.5329,
+   "per_class": {
+    "RED": {
+     "support": 276,
+     "tp": 119,
+     "fp": 60,
+     "fn": 157,
+     "precision": 0.6648,
+     "recall": 0.4312,
+     "f1": 0.5231
+    },
+    "YELLOW": {
+     "support": 78,
+     "tp": 19,
+     "fp": 119,
+     "fn": 59,
+     "precision": 0.1377,
+     "recall": 0.2436,
+     "f1": 0.1759
+    },
+    "GREEN": {
+     "support": 706,
+     "tp": 593,
+     "fp": 19,
+     "fn": 113,
+     "precision": 0.969,
+     "recall": 0.8399,
+     "f1": 0.8998
+    }
+   },
+   "predicted_unknown_or_off": 131,
+   "confusion_gt_to_pred": {
+    "GREEN->GREEN": 593,
+    "GREEN->OFF": 23,
+    "GREEN->RED": 15,
+    "GREEN->UNKNOWN": 60,
+    "GREEN->YELLOW": 15,
+    "RED->GREEN": 19,
+    "RED->OFF": 17,
+    "RED->RED": 119,
+    "RED->UNKNOWN": 17,
+    "RED->YELLOW": 104,
+    "YELLOW->RED": 45,
+    "YELLOW->UNKNOWN": 14,
+    "YELLOW->YELLOW": 19
+   }
+  },
+  "matched_detection_crops": {
+   "scored": 61,
+   "correct": 50,
+   "accuracy": 0.8197,
+   "macro_f1": 0.5686,
+   "per_class": {
+    "RED": {
+     "support": 3,
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.6667,
+     "f1": 0.8
+    },
+    "YELLOW": {
+     "support": 0,
+     "tp": 0,
+     "fp": 11,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "GREEN": {
+     "support": 58,
+     "tp": 48,
+     "fp": 0,
+     "fn": 10,
+     "precision": 1.0,
+     "recall": 0.8276,
+     "f1": 0.9057
+    }
+   },
+   "predicted_unknown_or_off": 0,
+   "confusion_gt_to_pred": {
+    "GREEN->GREEN": 48,
+    "GREEN->YELLOW": 10,
+    "RED->RED": 2,
+    "RED->YELLOW": 1
+   }
+  },
+  "note": "ground-truth colour UNKNOWN (unlit, occluded or unclear in OpenLane-V2) is excluded from scoring"
+ },
+ "association": {
+  "query": "ego-lane query: traffic lights linked to the ego lane through topology_lste; intended movement inferred from the ego lane's intersection connectors (UNKNOWN when the lane permits more than one movement)",
+  "query_stats": {
+   "frames": 960,
+   "frames_with_ego_lane_query": 289,
+   "queries_scored": 272,
+   "movement_STRAIGHT": 95,
+   "frames_without_ego_lane_query": 671,
+   "movement_LEFT": 70,
+   "queries_gt_unknown_or_conflicting": 17,
+   "movement_UNKNOWN": 107
+  },
+  "oracle_inputs": {
+   "generic_any_green": {
+    "queries": 272,
+    "answered": 272,
+    "abstained": 0,
+    "coverage": 1.0,
+    "abstention_rate": 0.0,
+    "color_correct_over_answered": "254/272",
+    "accuracy_over_answered": 0.9338,
+    "color_correct_over_all_queries": "254/272",
+    "green_predictions": 192,
+    "green_predictions_correct": 174,
+    "wrong_lane_green_events": 18,
+    "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+    "queries_gt_not_green": 98,
+    "queries_gt_not_green_and_other_lane_green": 18,
+    "wrong_lane_green_events_on_conflict_queries": 18,
+    "selected_signal_is_governing": "227/272",
+    "by_gt_color": {
+     "GREEN": {
+      "n": 174,
+      "answered": 174,
+      "correct": 174
+     },
+     "RED": {
+      "n": 84,
+      "answered": 84,
+      "correct": 66
+     },
+     "YELLOW": {
+      "n": 14,
+      "answered": 14,
+      "correct": 14
+     }
+    }
+   },
+   "nearest_plausible_heuristic": {
+    "queries": 272,
+    "answered": 165,
+    "abstained": 107,
+    "coverage": 0.6066,
+    "abstention_rate": 0.3934,
+    "color_correct_over_answered": "160/165",
+    "accuracy_over_answered": 0.9697,
+    "color_correct_over_all_queries": "160/272",
+    "green_predictions": 120,
+    "green_predictions_correct": 120,
+    "wrong_lane_green_events": 0,
+    "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+    "queries_gt_not_green": 98,
+    "queries_gt_not_green_and_other_lane_green": 18,
+    "wrong_lane_green_events_on_conflict_queries": 0,
+    "selected_signal_is_governing": "140/165",
+    "by_gt_color": {
+     "GREEN": {
+      "n": 174,
+      "answered": 125,
+      "correct": 120,
+      "abstained": 49
+     },
+     "RED": {
+      "n": 84,
+      "answered": 39,
+      "correct": 39,
+      "abstained": 45
+     },
+     "YELLOW": {
+      "n": 14,
+      "answered": 1,
+      "correct": 1,
+      "abstained": 13
+     }
+    }
+   }
+  },
+  "pipeline_inputs": {
+   "generic_any_green": {
+    "queries": 272,
+    "answered": 73,
+    "abstained": 199,
+    "coverage": 0.2684,
+    "abstention_rate": 0.7316,
+    "color_correct_over_answered": "59/73",
+    "accuracy_over_answered": 0.8082,
+    "color_correct_over_all_queries": "59/272",
+    "green_predictions": 64,
+    "green_predictions_correct": 56,
+    "wrong_lane_green_events": 8,
+    "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+    "queries_gt_not_green": 98,
+    "queries_gt_not_green_and_other_lane_green": 18,
+    "wrong_lane_green_events_on_conflict_queries": 0,
+    "selected_signal_is_governing": "8/73",
+    "by_gt_color": {
+     "GREEN": {
+      "n": 174,
+      "answered": 62,
+      "correct": 56,
+      "abstained": 112
+     },
+     "RED": {
+      "n": 84,
+      "abstained": 75,
+      "answered": 9,
+      "correct": 1
+     },
+     "YELLOW": {
+      "n": 14,
+      "abstained": 12,
+      "answered": 2,
+      "correct": 2
+     }
+    }
+   },
+   "nearest_plausible_heuristic": {
+    "queries": 272,
+    "answered": 46,
+    "abstained": 226,
+    "coverage": 0.1691,
+    "abstention_rate": 0.8309,
+    "color_correct_over_answered": "20/46",
+    "accuracy_over_answered": 0.4348,
+    "color_correct_over_all_queries": "20/272",
+    "green_predictions": 23,
+    "green_predictions_correct": 19,
+    "wrong_lane_green_events": 4,
+    "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+    "queries_gt_not_green": 98,
+    "queries_gt_not_green_and_other_lane_green": 18,
+    "wrong_lane_green_events_on_conflict_queries": 0,
+    "selected_signal_is_governing": "1/46",
+    "by_gt_color": {
+     "GREEN": {
+      "n": 174,
+      "answered": 41,
+      "correct": 19,
+      "abstained": 133
+     },
+     "RED": {
+      "n": 84,
+      "abstained": 79,
+      "answered": 5,
+      "correct": 1
+     },
+     "YELLOW": {
+      "n": 14,
+      "abstained": 14
+     }
+    }
+   }
+  },
+  "known_movement_only": {
+   "note": "queries whose ego lane permits exactly one movement; Baseline B abstains on every UNKNOWN-movement query, so this subset compares both baselines without that abstention",
+   "oracle_inputs": {
+    "generic_any_green": {
+     "queries": 165,
+     "answered": 165,
+     "abstained": 0,
+     "coverage": 1.0,
+     "abstention_rate": 0.0,
+     "color_correct_over_answered": "147/165",
+     "accuracy_over_answered": 0.8909,
+     "color_correct_over_all_queries": "147/165",
+     "green_predictions": 143,
+     "green_predictions_correct": 125,
+     "wrong_lane_green_events": 18,
+     "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+     "queries_gt_not_green": 40,
+     "queries_gt_not_green_and_other_lane_green": 18,
+     "wrong_lane_green_events_on_conflict_queries": 18,
+     "selected_signal_is_governing": "134/165",
+     "by_gt_color": {
+      "GREEN": {
+       "n": 125,
+       "answered": 125,
+       "correct": 125
+      },
+      "RED": {
+       "n": 39,
+       "answered": 39,
+       "correct": 21
+      },
+      "YELLOW": {
+       "n": 1,
+       "answered": 1,
+       "correct": 1
+      }
+     }
+    },
+    "nearest_plausible_heuristic": {
+     "queries": 165,
+     "answered": 165,
+     "abstained": 0,
+     "coverage": 1.0,
+     "abstention_rate": 0.0,
+     "color_correct_over_answered": "160/165",
+     "accuracy_over_answered": 0.9697,
+     "color_correct_over_all_queries": "160/165",
+     "green_predictions": 120,
+     "green_predictions_correct": 120,
+     "wrong_lane_green_events": 0,
+     "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+     "queries_gt_not_green": 40,
+     "queries_gt_not_green_and_other_lane_green": 18,
+     "wrong_lane_green_events_on_conflict_queries": 0,
+     "selected_signal_is_governing": "140/165",
+     "by_gt_color": {
+      "GREEN": {
+       "n": 125,
+       "answered": 125,
+       "correct": 120
+      },
+      "RED": {
+       "n": 39,
+       "answered": 39,
+       "correct": 39
+      },
+      "YELLOW": {
+       "n": 1,
+       "answered": 1,
+       "correct": 1
+      }
+     }
+    }
+   },
+   "pipeline_inputs": {
+    "generic_any_green": {
+     "queries": 165,
+     "answered": 46,
+     "abstained": 119,
+     "coverage": 0.2788,
+     "abstention_rate": 0.7212,
+     "color_correct_over_answered": "36/46",
+     "accuracy_over_answered": 0.7826,
+     "color_correct_over_all_queries": "36/165",
+     "green_predictions": 41,
+     "green_predictions_correct": 36,
+     "wrong_lane_green_events": 5,
+     "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+     "queries_gt_not_green": 40,
+     "queries_gt_not_green_and_other_lane_green": 18,
+     "wrong_lane_green_events_on_conflict_queries": 0,
+     "selected_signal_is_governing": "2/46",
+     "by_gt_color": {
+      "GREEN": {
+       "n": 125,
+       "answered": 41,
+       "correct": 36,
+       "abstained": 84
+      },
+      "RED": {
+       "n": 39,
+       "abstained": 34,
+       "answered": 5
+      },
+      "YELLOW": {
+       "n": 1,
+       "abstained": 1
+      }
+     }
+    },
+    "nearest_plausible_heuristic": {
+     "queries": 165,
+     "answered": 46,
+     "abstained": 119,
+     "coverage": 0.2788,
+     "abstention_rate": 0.7212,
+     "color_correct_over_answered": "20/46",
+     "accuracy_over_answered": 0.4348,
+     "color_correct_over_all_queries": "20/165",
+     "green_predictions": 23,
+     "green_predictions_correct": 19,
+     "wrong_lane_green_events": 4,
+     "wrong_lane_green_definition": "baseline answered GREEN for the ego lane while the governing lights were not green",
+     "queries_gt_not_green": 40,
+     "queries_gt_not_green_and_other_lane_green": 18,
+     "wrong_lane_green_events_on_conflict_queries": 0,
+     "selected_signal_is_governing": "1/46",
+     "by_gt_color": {
+      "GREEN": {
+       "n": 125,
+       "answered": 41,
+       "correct": 19,
+       "abstained": 84
+      },
+      "RED": {
+       "n": 39,
+       "abstained": 34,
+       "answered": 5,
+       "correct": 1
+      },
+      "YELLOW": {
+       "n": 1,
+       "abstained": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "latency_cpu": {
+  "detector_full_frame": {
+   "n": 960,
+   "p50_ms": 94.28,
+   "p95_ms": 111.98,
+   "mean_ms": 95.29
+  },
+  "color_on_detection_crops_per_frame": {
+   "n": 960,
+   "p50_ms": 0.01,
+   "p95_ms": 1.39,
+   "mean_ms": 0.22
+  },
+  "baseline_a_association": {
+   "n": 960,
+   "p50_ms": 0.01,
+   "p95_ms": 0.02,
+   "mean_ms": 0.01
+  },
+  "baseline_b_association": {
+   "n": 960,
+   "p50_ms": 0.01,
+   "p95_ms": 0.02,
+   "mean_ms": 0.01
+  },
+  "pipeline_baseline_a_total": {
+   "n": 960,
+   "p50_ms": 94.48,
+   "p95_ms": 112.56,
+   "mean_ms": 95.52
+  },
+  "pipeline_baseline_b_total": {
+   "n": 960,
+   "p50_ms": 94.48,
+   "p95_ms": 112.55,
+   "mean_ms": 95.52
+  },
+  "threads": 4,
+  "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+  "processor": "x86_64",
+  "note": "desktop Linux CPU measurements; no Raspberry Pi hardware was used"
+ }
+}

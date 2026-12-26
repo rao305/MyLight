@@ -1,0 +1,773 @@
+{
+ "openlane_v2_subset_a_val": {
+  "splits": {
+   "train": {
+    "segments": 90,
+    "location_clusters": 59,
+    "frames": 2886,
+    "traffic_lights": 10743,
+    "traffic_light_attributes": {
+     "green": 2677,
+     "red": 2198,
+     "unknown": 5694,
+     "yellow": 174
+    },
+    "box_sizes": {
+     "width_px": {
+      "count": 10743,
+      "p10": 10.14,
+      "p25": 13.89,
+      "p50": 20.3,
+      "p75": 32.88,
+      "p90": 52.99,
+      "min": 4.37,
+      "max": 348.74
+     },
+     "height_px": {
+      "count": 10743,
+      "p10": 15.89,
+      "p25": 23.3,
+      "p50": 34.47,
+      "p75": 57.44,
+      "p90": 97.13,
+      "min": 3.15,
+      "max": 431.96
+     },
+     "area_px2": {
+      "count": 10743,
+      "p10": 201.13,
+      "p25": 339.0,
+      "p50": 714.72,
+      "p75": 1728.77,
+      "p90": 4527.4,
+      "min": 33.09,
+      "max": 50357.07
+     },
+     "shorter_side_px": {
+      "count": 10743,
+      "p10": 9.65,
+      "p25": 12.89,
+      "p50": 18.63,
+      "p75": 29.27,
+      "p90": 45.71,
+      "min": 3.15,
+      "max": 183.59
+     }
+    }
+   },
+   "val": {
+    "segments": 30,
+    "location_clusters": 20,
+    "frames": 960,
+    "traffic_lights": 2343,
+    "traffic_light_attributes": {
+     "green": 734,
+     "red": 368,
+     "unknown": 1241
+    },
+    "box_sizes": {
+     "width_px": {
+      "count": 2343,
+      "p10": 10.52,
+      "p25": 15.14,
+      "p50": 22.27,
+      "p75": 34.14,
+      "p90": 53.57,
+      "min": 4.53,
+      "max": 283.33
+     },
+     "height_px": {
+      "count": 2343,
+      "p10": 17.53,
+      "p25": 24.96,
+      "p50": 39.09,
+      "p75": 59.52,
+      "p90": 94.85,
+      "min": 6.76,
+      "max": 301.72
+     },
+     "area_px2": {
+      "count": 2343,
+      "p10": 212.69,
+      "p25": 412.06,
+      "p50": 852.48,
+      "p75": 1912.02,
+      "p90": 4643.26,
+      "min": 43.39,
+      "max": 60601.87
+     },
+     "shorter_side_px": {
+      "count": 2343,
+      "p10": 10.15,
+      "p25": 13.73,
+      "p50": 20.81,
+      "p75": 31.15,
+      "p90": 47.26,
+      "min": 4.53,
+      "max": 213.89
+     }
+    }
+   },
+   "heldout": {
+    "segments": 30,
+    "location_clusters": 20,
+    "frames": 960,
+    "traffic_lights": 2071,
+    "traffic_light_attributes": {
+     "green": 706,
+     "red": 276,
+     "unknown": 1011,
+     "yellow": 78
+    },
+    "box_sizes": {
+     "width_px": {
+      "count": 2071,
+      "p10": 10.31,
+      "p25": 15.41,
+      "p50": 24.69,
+      "p75": 37.43,
+      "p90": 61.56,
+      "min": 3.54,
+      "max": 427.02
+     },
+     "height_px": {
+      "count": 2071,
+      "p10": 15.92,
+      "p25": 24.92,
+      "p50": 42.21,
+      "p75": 59.71,
+      "p90": 87.12,
+      "min": 7.16,
+      "max": 302.17
+     },
+     "area_px2": {
+      "count": 2071,
+      "p10": 201.93,
+      "p25": 427.86,
+      "p50": 980.26,
+      "p75": 2282.9,
+      "p90": 4878.91,
+      "min": 40.5,
+      "max": 52099.21
+     },
+     "shorter_side_px": {
+      "count": 2071,
+      "p10": 9.65,
+      "p25": 14.0,
+      "p50": 22.09,
+      "p75": 33.41,
+      "p90": 49.78,
+      "min": 3.54,
+      "max": 149.83
+     }
+    }
+   }
+  },
+  "all": {
+   "frames": 4806,
+   "frames_with_traffic_light": 2585,
+   "traffic_elements_by_category": {
+    "traffic_light": 15157,
+    "road_sign": 2575
+   },
+   "traffic_light_attributes": {
+    "green": 4117,
+    "red": 2842,
+    "unknown": 7946,
+    "yellow": 252
+   },
+   "box_sizes": {
+    "width_px": {
+     "count": 15157,
+     "p10": 10.29,
+     "p25": 14.21,
+     "p50": 21.24,
+     "p75": 33.76,
+     "p90": 54.94,
+     "min": 3.54,
+     "max": 427.02
+    },
+    "height_px": {
+     "count": 15157,
+     "p10": 16.05,
+     "p25": 23.69,
+     "p50": 36.42,
+     "p75": 58.25,
+     "p90": 96.37,
+     "min": 3.15,
+     "max": 431.96
+    },
+    "area_px2": {
+     "count": 15157,
+     "p10": 201.93,
+     "p25": 356.15,
+     "p50": 768.45,
+     "p75": 1847.29,
+     "p90": 4583.74,
+     "min": 33.09,
+     "max": 60601.87
+    },
+    "shorter_side_px": {
+     "count": 15157,
+     "p10": 9.73,
+     "p25": 13.21,
+     "p50": 19.37,
+     "p75": 30.1,
+     "p90": 47.16,
+     "min": 3.15,
+     "max": 213.89
+    }
+   },
+   "height_over_width_ratio": {
+    "count": 15157,
+    "p10": 0.71,
+    "p25": 1.3,
+    "p50": 2.08,
+    "p75": 2.52,
+    "p90": 2.86,
+    "min": 0.19,
+    "max": 7.67
+   },
+   "lane_to_traffic_light_topology_links": 20984,
+   "arrow_direction_labels": "none (attributes encode unknown, red, green, yellow)",
+   "flashing_labels": "none"
+  }
+ },
+ "bosch_small_traffic_lights": {
+  "train": {
+   "frames": 5093,
+   "frames_without_labels": 1940,
+   "boxes": 10756,
+   "labels": {
+    "Green": 5207,
+    "Red": 3057,
+    "RedLeft": 1092,
+    "off": 726,
+    "Yellow": 444,
+    "GreenLeft": 178,
+    "GreenStraight": 20,
+    "GreenRight": 13,
+    "RedStraight": 9,
+    "RedRight": 5,
+    "GreenStraightRight": 3,
+    "RedStraightLeft": 1,
+    "GreenStraightLeft": 1
+   },
+   "occluded_boxes": 170,
+   "recording_dirs": {
+    "./rgb/train/2017-02-03-11-44-56_los_altos_mountain_view_traffic_lights_bag": 518,
+    "./rgb/train/2015-05-29-15-29-39_arastradero_traffic_light_loop_bag": 347,
+    "./rgb/train/2015-10-05-10-52-01_bag": 68,
+    "./rgb/train/2015-10-05-10-55-33_bag": 540,
+    "./rgb/train/2015-10-05-11-26-32_bag": 651,
+    "./rgb/train/2015-10-05-14-40-46_bag": 1546,
+    "./rgb/train/2015-10-05-16-02-30_bag": 1423
+   },
+   "box_sizes_by_shape": {
+    "circular": {
+     "width_px": {
+      "count": 8708,
+      "p10": 4.48,
+      "p25": 5.8,
+      "p50": 8.15,
+      "p75": 12.85,
+      "p90": 21.04,
+      "min": 1.12,
+      "max": 94.12
+     },
+     "height_px": {
+      "count": 8708,
+      "p10": 8.96,
+      "p25": 12.13,
+      "p50": 18.0,
+      "p75": 28.77,
+      "p90": 45.53,
+      "min": 0.25,
+      "max": 154.01
+     },
+     "area_px2": {
+      "count": 8708,
+      "p10": 41.17,
+      "p25": 70.12,
+      "p50": 143.23,
+      "p75": 366.04,
+      "p90": 946.04,
+      "min": 0.28,
+      "max": 11270.91
+     },
+     "shorter_side_px": {
+      "count": 8708,
+      "p10": 4.47,
+      "p25": 5.78,
+      "p50": 8.14,
+      "p75": 12.84,
+      "p90": 21.02,
+      "min": 0.25,
+      "max": 73.27
+     }
+    },
+    "arrow": {
+     "width_px": {
+      "count": 1322,
+      "p10": 6.12,
+      "p25": 8.67,
+      "p50": 12.54,
+      "p75": 18.78,
+      "p90": 25.13,
+      "min": 2.62,
+      "max": 98.0
+     },
+     "height_px": {
+      "count": 1322,
+      "p10": 13.26,
+      "p25": 19.38,
+      "p50": 28.48,
+      "p75": 41.35,
+      "p90": 56.64,
+      "min": 5.47,
+      "max": 207.0
+     },
+     "area_px2": {
+      "count": 1322,
+      "p10": 83.41,
+      "p25": 167.02,
+      "p50": 355.79,
+      "p75": 782.06,
+      "p90": 1409.95,
+      "min": 16.41,
+      "max": 20286.0
+     },
+     "shorter_side_px": {
+      "count": 1322,
+      "p10": 6.12,
+      "p25": 8.67,
+      "p50": 12.54,
+      "p75": 18.78,
+      "p90": 25.13,
+      "min": 2.62,
+      "max": 98.0
+     }
+    },
+    "off": {
+     "width_px": {
+      "count": 726,
+      "p10": 3.63,
+      "p25": 4.74,
+      "p50": 6.98,
+      "p75": 12.05,
+      "p90": 20.83,
+      "min": 1.85,
+      "max": 64.79
+     },
+     "height_px": {
+      "count": 726,
+      "p10": 7.68,
+      "p25": 9.91,
+      "p50": 15.58,
+      "p75": 27.1,
+      "p90": 47.34,
+      "min": 3.13,
+      "max": 106.06
+     },
+     "area_px2": {
+      "count": 726,
+      "p10": 28.26,
+      "p25": 46.23,
+      "p50": 110.14,
+      "p75": 328.71,
+      "p90": 961.38,
+      "min": 5.77,
+      "max": 6418.72
+     },
+     "shorter_side_px": {
+      "count": 726,
+      "p10": 3.63,
+      "p25": 4.74,
+      "p50": 6.98,
+      "p75": 12.05,
+      "p90": 20.83,
+      "min": 1.85,
+      "max": 64.79
+     }
+    }
+   },
+   "image_resolutions": {
+    "1280x720": 5093
+   },
+   "images_missing": 0
+  },
+  "test": {
+   "frames": 8334,
+   "frames_without_labels": 1187,
+   "boxes": 13486,
+   "labels": {
+    "Green": 7569,
+    "Red": 5321,
+    "off": 442,
+    "Yellow": 154
+   },
+   "occluded_boxes": 2088,
+   "recording_dirs": {
+    "./rgb/test": 8334
+   },
+   "box_sizes_by_shape": {
+    "circular": {
+     "width_px": {
+      "count": 13044,
+      "p10": 4.5,
+      "p25": 6.12,
+      "p50": 8.62,
+      "p75": 12.0,
+      "p90": 16.38,
+      "min": 1.88,
+      "max": 41.25
+     },
+     "height_px": {
+      "count": 13044,
+      "p10": 12.12,
+      "p25": 16.62,
+      "p50": 24.62,
+      "p75": 35.5,
+      "p90": 43.88,
+      "min": 6.25,
+      "max": 104.5
+     },
+     "area_px2": {
+      "count": 13044,
+      "p10": 52.31,
+      "p25": 101.56,
+      "p50": 213.28,
+      "p75": 413.12,
+      "p90": 710.09,
+      "min": 11.72,
+      "max": 3854.0
+     },
+     "shorter_side_px": {
+      "count": 13044,
+      "p10": 4.5,
+      "p25": 6.12,
+      "p50": 8.62,
+      "p75": 12.0,
+      "p90": 16.38,
+      "min": 1.88,
+      "max": 41.25
+     }
+    },
+    "arrow": {
+     "width_px": {
+      "count": 0
+     },
+     "height_px": {
+      "count": 0
+     },
+     "area_px2": {
+      "count": 0
+     },
+     "shorter_side_px": {
+      "count": 0
+     }
+    },
+    "off": {
+     "width_px": {
+      "count": 442,
+      "p10": 3.38,
+      "p25": 3.88,
+      "p50": 4.75,
+      "p75": 6.62,
+      "p90": 11.25,
+      "min": 2.25,
+      "max": 48.38
+     },
+     "height_px": {
+      "count": 442,
+      "p10": 9.12,
+      "p25": 11.66,
+      "p50": 14.38,
+      "p75": 20.56,
+      "p90": 34.0,
+      "min": 7.12,
+      "max": 98.62
+     },
+     "area_px2": {
+      "count": 442,
+      "p10": 30.38,
+      "p25": 46.04,
+      "p50": 68.02,
+      "p75": 127.07,
+      "p90": 382.5,
+      "min": 16.92,
+      "max": 4734.0
+     },
+     "shorter_side_px": {
+      "count": 442,
+      "p10": 3.38,
+      "p25": 3.88,
+      "p50": 4.75,
+      "p75": 6.62,
+      "p90": 11.25,
+      "min": 2.25,
+      "max": 48.38
+     }
+    }
+   },
+   "image_resolutions": {},
+   "images_missing": 8334
+  },
+  "additional_train": {
+   "frames": 215,
+   "frames_without_labels": 104,
+   "boxes": 321,
+   "labels": {
+    "Green": 171,
+    "Red": 88,
+    "RedLeft": 22,
+    "off": 21,
+    "Yellow": 15,
+    "GreenLeft": 3,
+    "GreenStraight": 1
+   },
+   "occluded_boxes": 7,
+   "recording_dirs": {
+    "./rgb/additional/2015-10-05-10-52-01_bag": 3,
+    "./rgb/additional/2015-10-05-10-55-33_bag": 45,
+    "./rgb/additional/2015-10-05-11-26-32_bag": 3,
+    "./rgb/additional/2015-10-05-14-40-46_bag": 13,
+    "./rgb/additional/2015-10-05-16-02-30_bag": 151
+   },
+   "box_sizes_by_shape": {
+    "circular": {
+     "width_px": {
+      "count": 274,
+      "p10": 5.3,
+      "p25": 6.47,
+      "p50": 8.51,
+      "p75": 12.55,
+      "p90": 18.38,
+      "min": 2.97,
+      "max": 36.96
+     },
+     "height_px": {
+      "count": 274,
+      "p10": 9.79,
+      "p25": 13.24,
+      "p50": 18.69,
+      "p75": 29.0,
+      "p90": 41.56,
+      "min": 3.38,
+      "max": 82.21
+     },
+     "area_px2": {
+      "count": 274,
+      "p10": 54.88,
+      "p25": 82.04,
+      "p50": 164.67,
+      "p75": 349.74,
+      "p90": 783.18,
+      "min": 15.35,
+      "max": 2715.58
+     },
+     "shorter_side_px": {
+      "count": 274,
+      "p10": 5.26,
+      "p25": 6.47,
+      "p50": 8.44,
+      "p75": 12.55,
+      "p90": 18.38,
+      "min": 2.97,
+      "max": 36.96
+     }
+    },
+    "arrow": {
+     "width_px": {
+      "count": 26,
+      "p10": 5.4,
+      "p25": 7.47,
+      "p50": 10.02,
+      "p75": 15.27,
+      "p90": 23.02,
+      "min": 2.68,
+      "max": 50.55
+     },
+     "height_px": {
+      "count": 26,
+      "p10": 13.58,
+      "p25": 16.75,
+      "p50": 23.37,
+      "p75": 32.81,
+      "p90": 51.84,
+      "min": 4.55,
+      "max": 113.96
+     },
+     "area_px2": {
+      "count": 26,
+      "p10": 74.96,
+      "p25": 130.61,
+      "p50": 253.73,
+      "p75": 461.18,
+      "p90": 1182.98,
+      "min": 12.2,
+      "max": 5760.81
+     },
+     "shorter_side_px": {
+      "count": 26,
+      "p10": 5.4,
+      "p25": 7.47,
+      "p50": 10.02,
+      "p75": 15.27,
+      "p90": 23.02,
+      "min": 2.68,
+      "max": 50.55
+     }
+    },
+    "off": {
+     "width_px": {
+      "count": 21,
+      "p10": 4.48,
+      "p25": 5.43,
+      "p50": 6.7,
+      "p75": 12.41,
+      "p90": 17.84,
+      "min": 4.09,
+      "max": 24.69
+     },
+     "height_px": {
+      "count": 21,
+      "p10": 8.62,
+      "p25": 10.75,
+      "p50": 13.66,
+      "p75": 29.64,
+      "p90": 36.14,
+      "min": 7.1,
+      "max": 51.12
+     },
+     "area_px2": {
+      "count": 21,
+      "p10": 44.22,
+      "p25": 55.74,
+      "p50": 95.25,
+      "p75": 392.33,
+      "p90": 644.71,
+      "min": 35.08,
+      "max": 1126.48
+     },
+     "shorter_side_px": {
+      "count": 21,
+      "p10": 4.48,
+      "p25": 5.43,
+      "p50": 6.7,
+      "p75": 12.41,
+      "p90": 17.84,
+      "min": 4.09,
+      "max": 24.69
+     }
+    }
+   },
+   "image_resolutions": {},
+   "images_missing": 215
+  }
+ },
+ "lisa_traffic_light": {
+  "subset": "validation split, unofficial YOLO box export on Hugging Face",
+  "frames": 1454,
+  "sequences": {
+   "dayClip8": 1000,
+   "nightClip5": 454
+  },
+  "image_resolutions": {
+   "1280x960": 1454
+  },
+  "labels": {
+   "stop": 1203,
+   "go": 813,
+   "stopLeft": 530,
+   "goLeft": 208,
+   "warning": 73
+  },
+  "box_sizes_by_shape": {
+   "circular_or_unspecified": {
+    "width_px": {
+     "count": 2089,
+     "p10": 10.0,
+     "p25": 13.0,
+     "p50": 23.0,
+     "p75": 39.0,
+     "p90": 39.0,
+     "min": 6.0,
+     "max": 87.0
+    },
+    "height_px": {
+     "count": 2089,
+     "p10": 18.0,
+     "p25": 25.0,
+     "p50": 36.0,
+     "p75": 54.0,
+     "p90": 63.0,
+     "min": 10.0,
+     "max": 95.0
+    },
+    "area_px2": {
+     "count": 2089,
+     "p10": 189.01,
+     "p25": 324.0,
+     "p50": 768.0,
+     "p75": 2106.02,
+     "p90": 2457.02,
+     "min": 60.0,
+     "max": 6960.0
+    },
+    "shorter_side_px": {
+     "count": 2089,
+     "p10": 10.0,
+     "p25": 13.0,
+     "p50": 23.0,
+     "p75": 39.0,
+     "p90": 39.0,
+     "min": 6.0,
+     "max": 80.0
+    }
+   },
+   "left_arrow": {
+    "width_px": {
+     "count": 738,
+     "p10": 30.0,
+     "p25": 39.0,
+     "p50": 45.0,
+     "p75": 48.0,
+     "p90": 54.0,
+     "min": 12.0,
+     "max": 87.0
+    },
+    "height_px": {
+     "count": 738,
+     "p10": 45.0,
+     "p25": 54.0,
+     "p50": 63.0,
+     "p75": 75.0,
+     "p90": 85.0,
+     "min": 18.0,
+     "max": 130.0
+    },
+    "area_px2": {
+     "count": 738,
+     "p10": 1350.03,
+     "p25": 2219.26,
+     "p50": 2814.06,
+     "p75": 3417.04,
+     "p90": 4374.05,
+     "min": 216.0,
+     "max": 9476.96
+    },
+    "shorter_side_px": {
+     "count": 738,
+     "p10": 30.0,
+     "p25": 39.0,
+     "p50": 45.0,
+     "p75": 48.0,
+     "p90": 54.0,
+     "min": 12.0,
+     "max": 87.0
+    }
+   }
+  }
+ }
+}
