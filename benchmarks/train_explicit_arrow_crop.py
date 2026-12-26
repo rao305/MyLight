@@ -22,6 +22,7 @@ import cv2
 import numpy as np
 import torch
 from PIL import Image
+from sklearn.linear_model import RidgeClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -139,6 +140,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--archives", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--ridge-only", action="store_true", help="Fast linear head for frozen features")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     train_zip, test_zip = (a.archives / f"{s}.zip" for s in ("train", "test"))
@@ -188,25 +190,38 @@ def main():
             for k, v in packs.items()
         },
     }
-    for name, feature in (("HOG_SVM", hog_features), ("ResNet50_SVM", resnet_features)):
+    candidates_to_run = (
+        (("ResNet50_Ridge", resnet_features),)
+        if a.ridge_only
+        else (("HOG_SVM", hog_features), ("ResNet50_SVM", resnet_features))
+    )
+    for name, feature in candidates_to_run:
         x = {k: feature(v[0]) for k, v in packs.items()}
         candidates = []
-        for c in (0.01, 0.1, 1.0):
-            model = make_pipeline(
-                StandardScaler(),
-                LinearSVC(
+        for c in (1.0, 10.0, 100.0) if a.ridge_only else (0.01, 0.1, 1.0):
+            head = (
+                RidgeClassifier(
+                    alpha=c, class_weight="balanced", solver="lsqr", max_iter=300, tol=1e-3
+                )
+                if a.ridge_only
+                else LinearSVC(
                     C=c, class_weight="balanced", dual="auto", max_iter=3000, random_state=305
-                ),
+                )
             )
+            model = make_pipeline(StandardScaler(), head)
             model.fit(x["train"], packs["train"][1])
             val = score(packs["validation"][1], model.predict(x["validation"]))
             candidates.append((val["macro_f1"], c, model, val))
         _, c, model, val = max(candidates, key=lambda p: (p[0], -p[1]))
         test = score(packs["test"][1], model.predict(x["test"]))
-        report["models"][name] = {"C": c, "validation": val, "test": test}
+        report["models"][name] = {
+            "alpha" if a.ridge_only else "C": c,
+            "validation": val,
+            "test": test,
+        }
         print(name, "val", val["macro_f1"], "test", test["macro_f1"], flush=True)
         (a.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-        if name == "ResNet50_SVM":
+        if name.startswith("ResNet50"):
             import joblib
 
             joblib.dump(model, a.out / "arrow_classifier.joblib")
