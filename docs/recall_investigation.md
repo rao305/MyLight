@@ -122,3 +122,45 @@ predictor. Do not promote this model or reuse development CV as a held-out
 claim. Independent, human-verified turn-lane locations remain a prerequisite.
 
 [Full paired metrics and confusion matrices](../benchmarks/results/ego_lane_strict_paired_cv.json).
+
+## Mixed-domain detector: recovery of original-domain recall
+
+The first BDD-only adaptation improved detection on BDD100K but lost 44 points
+of night recall on historical LISA evaluation clips. The follow-up started from
+the **original** checkpoint and sampled equal weights per domain and day/night
+group (4,000 BDD train images and 1,801 LISA train images). The training run
+used 4,000 steps; selection used only 300 BDD and 200 LISA development images,
+with the best mean domain AP50 checkpoint at step 2,000. The evaluation uses
+300 fresh BDD official-validation frames and 200 historical LISA test frames.
+The BDD IDs/groups exclude previous pilot, development and evaluation groups;
+this is not a verified geographic holdout. LISA is a two-clip regression check,
+not a new independent test.
+
+At the same 0.40 detection threshold and 0.50 IoU:
+
+| Metric | Original | Mixed |
+| --- | ---: | ---: |
+| BDD recall | 194/1195 (16.2%) | 586/1195 (49.0%) |
+| BDD precision | 57.7% | 62.0% |
+| BDD AP50 | 0.1983 | 0.4820 |
+| BDD daytime recall | 27.5% | 52.5% |
+| BDD daytime precision | 78.9% | 65.2% |
+| BDD nighttime recall | 4.9% | 45.5% |
+| BDD nighttime precision | 22.8% | 58.7% |
+| LISA recall | 337/384 (87.8%) | 337/384 (87.8%) |
+| LISA precision | 76.9% | 82.4% |
+| LISA AP50 | 0.8365 | 0.8405 |
+| LISA nighttime recall | 89.4% | 89.9% |
+| LISA nighttime precision | 72.4% | 81.6% |
+| Pooled recall (micro, descriptive) | 531/1579 (33.6%) | 923/1579 (58.5%) |
+
+Both development-selected thresholds were 0.45. At that threshold BDD recall
+was 12.6% vs 39.7%, precision 61.0% vs 68.9%; LISA recall 87.2% vs 85.4%,
+precision 81.5% vs 85.6%. Equal-weight mean domain development AP50 improved
+from 0.4657 to 0.63265. These are detector-only metrics, not movement or signal
+association accuracy. The new BDD evaluation includes different frames from
+the first two experiments, so their recall numbers cannot be directly ranked.
+The mixed model is an offline candidate, not an on-road replacement. BDD
+daytime precision falls and BDD recall remains too low for driving reliance.
+
+[Complete benchmark results](../benchmarks/results/mixed_domain_detector.json).
