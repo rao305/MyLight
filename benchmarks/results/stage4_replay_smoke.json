@@ -1,0 +1,38 @@
+{
+  "scope": "Functional recorded-frame replay; manual LEFT, no verified frame-level governing-signal labels; not accuracy or controlled latency benchmark",
+  "frames": 32,
+  "answers": {
+    "ABSTAIN": 8,
+    "GREEN": 24
+  },
+  "go_true": 0,
+  "latency_ms": {
+    "preprocess": {
+      "p50": 12.48,
+      "p95": 16.47
+    },
+    "detection": {
+      "p50": 149.72,
+      "p95": 194.35
+    },
+    "classification": {
+      "p50": 3.64,
+      "p95": 5.04
+    },
+    "temporal": {
+      "p50": 1.05,
+      "p95": 1.5
+    },
+    "association": {
+      "p50": 4.33,
+      "p95": 5.82
+    },
+    "total": {
+      "p50": 171.63,
+      "p95": 216.14
+    }
+  },
+  "architecture": "x86_64",
+  "onnx_threads": 4,
+  "candidate_onnx_sha256": "633c47c4580a587b6ad7a13a48a2bfa00fcf54c9fd57f19931a47b7c3f3bd657"
+}

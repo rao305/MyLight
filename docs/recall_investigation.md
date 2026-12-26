@@ -295,3 +295,13 @@ the new BDD recall remains far below the project's high-recall ambition.
 No model is promoted as a driving-relevant system.
 
 [Full stage-four report](../benchmarks/results/mixed_detector_stage4.json).
+
+The stage-four checkpoint exported to static FP32 ONNX and completed the same
+32-frame manual-LEFT offline replay: 24 GREEN observations and 8 abstentions,
+`go=false` on all 32. The prior mixed candidate had 31 GREEN and 1 abstention
+on that sample. Without verified frame-level governing-signal truth this
+change cannot be called an improvement in association quality. The detector
+candidate remains isolated from the default artifacts. All 148 tests and
+the repository lint check passed.
+
+[Functional stage-four replay](../benchmarks/results/stage4_replay_smoke.json).
