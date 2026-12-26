@@ -1,0 +1,138 @@
+{
+  "scope": "Paired development OOF, corrected labels, same location folds; not holdout",
+  "frames": 4604,
+  "baseline_original_model_rescored": {
+    "accuracy": 0.4448305821025195,
+    "per_class": {
+      "LEFT": {
+        "tp": 63,
+        "support": 364,
+        "predicted": 324,
+        "recall": 0.17307692307692307,
+        "precision": 0.19444444444444445
+      },
+      "STRAIGHT": {
+        "tp": 805,
+        "support": 1549,
+        "predicted": 2104,
+        "recall": 0.5196901226597805,
+        "precision": 0.3826045627376426
+      },
+      "RIGHT": {
+        "tp": 27,
+        "support": 168,
+        "predicted": 189,
+        "recall": 0.16071428571428573,
+        "precision": 0.14285714285714285
+      },
+      "UNKNOWN": {
+        "tp": 1153,
+        "support": 2523,
+        "predicted": 1987,
+        "recall": 0.456995640110979,
+        "precision": 0.5802717664821339
+      }
+    },
+    "confusion": [
+      [
+        63,
+        101,
+        2,
+        198
+      ],
+      [
+        81,
+        805,
+        71,
+        592
+      ],
+      [
+        6,
+        91,
+        27,
+        44
+      ],
+      [
+        174,
+        1107,
+        89,
+        1153
+      ]
+    ]
+  },
+  "strict_model": {
+    "accuracy": 0.4582971329278888,
+    "per_class": {
+      "LEFT": {
+        "tp": 89,
+        "support": 364,
+        "predicted": 481,
+        "recall": 0.2445054945054945,
+        "precision": 0.18503118503118504
+      },
+      "STRAIGHT": {
+        "tp": 742,
+        "support": 1549,
+        "predicted": 1851,
+        "recall": 0.4790187217559716,
+        "precision": 0.40086439762290654
+      },
+      "RIGHT": {
+        "tp": 21,
+        "support": 168,
+        "predicted": 187,
+        "recall": 0.125,
+        "precision": 0.11229946524064172
+      },
+      "UNKNOWN": {
+        "tp": 1258,
+        "support": 2523,
+        "predicted": 2085,
+        "recall": 0.49861276258422516,
+        "precision": 0.6033573141486811
+      }
+    },
+    "confusion": [
+      [
+        89,
+        70,
+        0,
+        205
+      ],
+      [
+        144,
+        742,
+        70,
+        593
+      ],
+      [
+        21,
+        97,
+        21,
+        29
+      ],
+      [
+        227,
+        942,
+        96,
+        1258
+      ]
+    ]
+  },
+  "turn_recall_uncertainty": {
+    "LEFT": {
+      "locations": 19,
+      "delta_recall_ci95": [
+        -0.01466793489518037,
+        0.15159895451210564
+      ]
+    },
+    "RIGHT": {
+      "locations": 8,
+      "delta_recall_ci95": [
+        -0.18627866400797607,
+        0.026455902449279926
+      ]
+    }
+  }
+}

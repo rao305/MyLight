@@ -96,3 +96,29 @@ as mean F1; never choose a threshold by the new test set. A target such as
 75% per-class dedicated-turn recall is a research target, not a guarantee.
 The existing 69% detector recall and 12–34% turn recall are not sufficient to
 support real driving use.
+
+## Corrected-label experiment (development CV)
+
+The [label audit](../benchmarks/results/ego_lane_strict_label_audit.json)
+changed 853 unsupported straight labels to UNKNOWN. Both models were evaluated
+on the same 4,604 frames, corrected labels and five frozen location folds.
+The new ConvNeXt-Small was trained on corrected labels; the previous model's
+out-of-fold logits were rescored without retraining. Raw argmax results:
+
+| Metric | Original, rescored | Corrected training |
+|---|---:|---:|
+| LEFT recall | 63/364 (17.3%) | 89/364 (24.5%) |
+| LEFT precision | 19.4% | 18.5% |
+| RIGHT recall | 27/168 (16.1%) | 21/168 (12.5%) |
+| RIGHT precision | 14.3% | 11.2% |
+| UNKNOWN recall | 45.7% | 49.9% |
+| Overall accuracy | 44.5% | 45.8% |
+
+The paired location bootstrap intervals for changes in LEFT and RIGHT recall
+both include zero (LEFT: −1.5 to +15.2 percentage points; RIGHT: −18.6 to
++2.6 points). There are only 19 LEFT and 8 RIGHT locations. Correcting labels
+is necessary for data integrity but does not establish a reliable turn
+predictor. Do not promote this model or reuse development CV as a held-out
+claim. Independent, human-verified turn-lane locations remain a prerequisite.
+
+[Full paired metrics and confusion matrices](../benchmarks/results/ego_lane_strict_paired_cv.json).
