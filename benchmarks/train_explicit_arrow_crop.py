@@ -162,7 +162,10 @@ def main():
         ),
         "classes": CLASSES,
         "excluded_overlap_filename_groups": sorted(overlap),
-        "split_rule": "Official test; exclude shared numeric stems from training; group validation by numeric stem",
+        "split_rule": (
+            "Official test; exclude shared numeric stems from training; "
+            "group validation by numeric stem"
+        ),
         "split_image_counts": {
             "train": len(train_names),
             "validation": len(val_names),
