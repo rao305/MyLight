@@ -1,0 +1,460 @@
+{
+  "cpu": {
+    "machine": "x86_64",
+    "processor": "unknown",
+    "logical_cpus": 8,
+    "onnxruntime": "1.32.0",
+    "threads": 4
+  },
+  "raspberry_pi_5": "not measured: no Pi hardware attached; use deploy/pi/",
+  "quantisation": {
+    "static": "ONNX Runtime quantize_static, QDQ, uint8 activations / int8 per-channel weights; MinMax calibration (static) or 99.99th percentile (static_pct)",
+    "detector_calibration": "64 upper-frame tiles from 16 val frames (static); first 8 tiles from 2 val frames (static_pct, memory bound)",
+    "classifier_calibration": "168 val ground-truth crops",
+    "dynamic": "ONNX Runtime quantize_dynamic, int8 weights",
+    "model_size_mb": {
+      "det_fp32": 11.45,
+      "cls_fp32": 4.32,
+      "det_static": 3.36,
+      "det_static_pct": 3.36,
+      "det_dynamic": 3.09,
+      "cls_static": 1.42,
+      "cls_static_pct": 1.42,
+      "cls_dynamic": 1.25,
+      "mlp_fp32": 0.03,
+      "mlp_dynamic": 0.01
+    }
+  },
+  "parity_pytorch_vs_onnx_fp32": {
+    "detector": {
+      "frames": 16,
+      "max_abs_diff_peaks": 0.003008216619491577,
+      "max_abs_diff_reg": 0.00016182661056518555,
+      "detections_matched_iou_0.99": "15/15"
+    },
+    "classifier": {
+      "crops": 2071,
+      "max_abs_prob_diff": 1.4424324035644531e-05,
+      "argmax_agreement": {
+        "color": 1.0,
+        "shape": 1.0,
+        "direction": 1.0
+      }
+    }
+  },
+  "classifier_heldout_gt_crops": {
+    "fp32": {
+      "known_colour_crops": 1060,
+      "coverage": "1003/1060",
+      "accuracy_at_coverage": "971/1003",
+      "accuracy_value": 0.9681,
+      "red_read_as_green": 1
+    },
+    "cls_static": {
+      "known_colour_crops": 1060,
+      "coverage": "763/1060",
+      "accuracy_at_coverage": "684/763",
+      "accuracy_value": 0.8965,
+      "red_read_as_green": 1,
+      "argmax_agreement_vs_fp32": {
+        "color": 0.68662,
+        "shape": 0.64268,
+        "direction": 0.72477
+      },
+      "max_abs_prob_diff_vs_fp32": 1.0
+    },
+    "cls_static_pct": {
+      "known_colour_crops": 1060,
+      "coverage": "886/1060",
+      "accuracy_at_coverage": "846/886",
+      "accuracy_value": 0.9549,
+      "red_read_as_green": 0,
+      "argmax_agreement_vs_fp32": {
+        "color": 0.78513,
+        "shape": 0.65765,
+        "direction": 0.73684
+      },
+      "max_abs_prob_diff_vs_fp32": 1.0
+    },
+    "cls_dynamic": {
+      "known_colour_crops": 1060,
+      "coverage": "845/1060",
+      "accuracy_at_coverage": "90/845",
+      "accuracy_value": 0.1065,
+      "red_read_as_green": 0,
+      "argmax_agreement_vs_fp32": {
+        "color": 0.05553,
+        "shape": 0.65669,
+        "direction": 0.74264
+      },
+      "max_abs_prob_diff_vs_fp32": 1.0
+    }
+  },
+  "detector_heldout": {
+    "fp32": {
+      "frames": 960,
+      "score_threshold": 0.4,
+      "overall": {
+        "gt": 2071,
+        "tp": 1430,
+        "fp": 457,
+        "fn": 641,
+        "precision": 0.7578,
+        "recall": 0.6905,
+        "f1": 0.7226,
+        "ap50": 0.723
+      },
+      "width <16": {
+        "gt": 574,
+        "tp": 345,
+        "fp": 170,
+        "fn": 229,
+        "precision": 0.6699,
+        "recall": 0.601,
+        "f1": 0.6336,
+        "ap50": 0.6298
+      },
+      "width 16-32": {
+        "gt": 775,
+        "tp": 560,
+        "fp": 209,
+        "fn": 215,
+        "precision": 0.7282,
+        "recall": 0.7226,
+        "f1": 0.7254,
+        "ap50": 0.7322
+      },
+      "width >=32": {
+        "gt": 722,
+        "tp": 525,
+        "fp": 78,
+        "fn": 197,
+        "precision": 0.8706,
+        "recall": 0.7271,
+        "f1": 0.7925,
+        "ap50": 0.7877
+      },
+      "latency_ms_per_frame": {
+        "p50": 115.67,
+        "p95": 144.74
+      }
+    },
+    "det_static": {
+      "frames": 960,
+      "score_threshold": 0.4,
+      "overall": {
+        "gt": 2071,
+        "tp": 1167,
+        "fp": 296,
+        "fn": 904,
+        "precision": 0.7977,
+        "recall": 0.5635,
+        "f1": 0.6604,
+        "ap50": 0.6597
+      },
+      "width <16": {
+        "gt": 574,
+        "tp": 277,
+        "fp": 117,
+        "fn": 297,
+        "precision": 0.703,
+        "recall": 0.4826,
+        "f1": 0.5723,
+        "ap50": 0.5639
+      },
+      "width 16-32": {
+        "gt": 775,
+        "tp": 459,
+        "fp": 124,
+        "fn": 316,
+        "precision": 0.7873,
+        "recall": 0.5923,
+        "f1": 0.676,
+        "ap50": 0.6865
+      },
+      "width >=32": {
+        "gt": 722,
+        "tp": 431,
+        "fp": 55,
+        "fn": 291,
+        "precision": 0.8868,
+        "recall": 0.597,
+        "f1": 0.7136,
+        "ap50": 0.7106
+      },
+      "latency_ms_per_frame": {
+        "p50": 137.81,
+        "p95": 157.25
+      }
+    },
+    "det_static_pct": {
+      "frames": 960,
+      "score_threshold": 0.4,
+      "overall": {
+        "gt": 2071,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2071,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap50": 0.0
+      },
+      "width <16": {
+        "gt": 574,
+        "tp": 0,
+        "fp": 0,
+        "fn": 574,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap50": 0.0
+      },
+      "width 16-32": {
+        "gt": 775,
+        "tp": 0,
+        "fp": 0,
+        "fn": 775,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap50": 0.0
+      },
+      "width >=32": {
+        "gt": 722,
+        "tp": 0,
+        "fp": 0,
+        "fn": 722,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap50": 0.0
+      },
+      "latency_ms_per_frame": {
+        "p50": 137.13,
+        "p95": 155.44
+      }
+    },
+    "det_dynamic": {
+      "frames": 960,
+      "score_threshold": 0.4,
+      "overall": {
+        "gt": 2071,
+        "tp": 1366,
+        "fp": 467,
+        "fn": 705,
+        "precision": 0.7452,
+        "recall": 0.6596,
+        "f1": 0.6998,
+        "ap50": 0.6952
+      },
+      "width <16": {
+        "gt": 574,
+        "tp": 339,
+        "fp": 181,
+        "fn": 235,
+        "precision": 0.6519,
+        "recall": 0.5906,
+        "f1": 0.6197,
+        "ap50": 0.6171
+      },
+      "width 16-32": {
+        "gt": 775,
+        "tp": 537,
+        "fp": 208,
+        "fn": 238,
+        "precision": 0.7208,
+        "recall": 0.6929,
+        "f1": 0.7066,
+        "ap50": 0.705
+      },
+      "width >=32": {
+        "gt": 722,
+        "tp": 490,
+        "fp": 78,
+        "fn": 232,
+        "precision": 0.8627,
+        "recall": 0.6787,
+        "f1": 0.7597,
+        "ap50": 0.7472
+      },
+      "latency_ms_per_frame": {
+        "p50": 1527.02,
+        "p95": 1743.21
+      }
+    }
+  },
+  "association_mlp": {
+    "pairs": 1461,
+    "max_abs_prob_diff_onnx_fp32_vs_numpy": 1.4901161193847656e-06,
+    "max_abs_prob_diff_onnx_int8_vs_numpy": 0.9993890750993444,
+    "end_to_end_query_metrics": {
+      "numpy": {
+        "coverage": {
+          "num": 250,
+          "den": 272,
+          "value": 0.9191
+        },
+        "accuracy_at_coverage": {
+          "num": 232,
+          "den": 250,
+          "value": 0.928
+        },
+        "wrong_lane_green_events": 18
+      },
+      "onnx_fp32": {
+        "coverage": {
+          "num": 250,
+          "den": 272,
+          "value": 0.9191
+        },
+        "accuracy_at_coverage": {
+          "num": 232,
+          "den": 250,
+          "value": 0.928
+        },
+        "wrong_lane_green_events": 18
+      },
+      "onnx_int8_dynamic": {
+        "coverage": {
+          "num": 250,
+          "den": 272,
+          "value": 0.9191
+        },
+        "accuracy_at_coverage": {
+          "num": 232,
+          "den": 250,
+          "value": 0.928
+        },
+        "wrong_lane_green_events": 18
+      }
+    },
+    "note": "the HGB scorer chosen on val runs through scikit-learn; the MLP is the exportable alternative"
+  },
+  "model_latency_ms": {
+    "detector_batch4_tiles": {
+      "fp32": {
+        "p50": 82.05,
+        "p95": 91.2
+      },
+      "det_static": {
+        "p50": 103.34,
+        "p95": 108.95
+      },
+      "det_static_pct": {
+        "p50": 105.17,
+        "p95": 109.68
+      },
+      "det_dynamic": {
+        "p50": 1466.69,
+        "p95": 1528.21
+      }
+    },
+    "classifier_batch8": {
+      "fp32": {
+        "p50": 1.47,
+        "p95": 1.6
+      },
+      "cls_static": {
+        "p50": 2.2,
+        "p95": 2.25
+      },
+      "cls_static_pct": {
+        "p50": 2.26,
+        "p95": 2.57
+      },
+      "cls_dynamic": {
+        "p50": 33.12,
+        "p95": 34.42
+      }
+    }
+  },
+  "int8_pipeline": {
+    "detector": "fp32 (best INT8 variant lost too much accuracy)",
+    "classifier": "fp32 (best INT8 variant lost too much accuracy)",
+    "rule": "most accurate INT8 variant, used only if held-out AP@0.5 (detector) or colour accuracy (classifier) drops by at most 0.01",
+    "detector_ap50": {
+      "fp32": 0.723,
+      "det_static": 0.6597,
+      "det_static_pct": 0.0,
+      "det_dynamic": 0.6952
+    },
+    "classifier_colour_accuracy": {
+      "fp32": 0.9681,
+      "cls_static": 0.8965,
+      "cls_static_pct": 0.9549,
+      "cls_dynamic": 0.1065
+    }
+  },
+  "pipeline": {
+    "fp32": {
+      "backend": "onnx-cpu",
+      "precision": "fp32",
+      "frames": 145,
+      "latency_ms": {
+        "preprocess": {
+          "p50": 23.66,
+          "p95": 26.89
+        },
+        "detection": {
+          "p50": 85.6,
+          "p95": 97.72
+        },
+        "classification": {
+          "p50": 0.0,
+          "p95": 2.73
+        },
+        "temporal": {
+          "p50": 0.03,
+          "p95": 2.9
+        },
+        "association": {
+          "p50": 0.04,
+          "p95": 4.62
+        },
+        "total": {
+          "p50": 112.69,
+          "p95": 131.85
+        }
+      },
+      "fps": 8.7,
+      "peak_rss_mb": 7658.4,
+      "measured_at": "2026-12-24 12:56:07"
+    },
+    "int8": {
+      "backend": "onnx-cpu",
+      "precision": "int8",
+      "frames": 145,
+      "latency_ms": {
+        "preprocess": {
+          "p50": 23.81,
+          "p95": 25.62
+        },
+        "detection": {
+          "p50": 88.15,
+          "p95": 103.07
+        },
+        "classification": {
+          "p50": 0.0,
+          "p95": 3.85
+        },
+        "temporal": {
+          "p50": 0.03,
+          "p95": 2.82
+        },
+        "association": {
+          "p50": 0.04,
+          "p95": 4.59
+        },
+        "total": {
+          "p50": 118.21,
+          "p95": 136.18
+        }
+      },
+      "fps": 8.4,
+      "peak_rss_mb": 7658.4,
+      "measured_at": "2026-12-24 12:56:28"
+    },
+    "frames_source": "first 150 OpenLane-V2 held-out frames (1550x2048), image decode excluded, 5 warm-up frames"
+  }
+}

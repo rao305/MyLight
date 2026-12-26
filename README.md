@@ -1,54 +1,90 @@
 # MyLight
 
-Offline lane-aware traffic signal recognition research prototype.
+Offline lane-aware traffic signal recognition (research prototype).
 
-MyLight studies whether a vision system can identify the traffic signal that governs a
-specific lane and intended movement, instead of reacting to any green light in view. The
-motivating case is a dedicated left-turn arrow that stays red while the adjacent through
-lanes turn green.
+A driver in a left-turn lane can face a red arrow while the through lanes beside it
+have a green light. A recognizer that reacts to any green in view gets this wrong.
+MyLight asks which signal head governs the ego lane and its intended movement, what
+state that head is in, and whether there is enough evidence to answer at all.
 
-MyLight is a research prototype. It does not control a vehicle and must not be used to
-decide whether to proceed through an intersection.
+MyLight does not control a vehicle and must not be used to decide whether to proceed
+through an intersection.
 
-## Status
+![Baseline any-green vs MyLight on a held-out left-turn conflict](docs/figures/demo_side_by_side.gif)
 
-Phase 1 (data feasibility and baseline) is complete. Details are in
-`docs/phase1_feasibility.md` and `docs/data_and_licenses.md`.
+## How it works
 
-Held-out results on OpenLane-V2 subset A (272 scored ego-lane queries):
+```mermaid
+flowchart LR
+    A[Front camera frame] --> B[Tiled upper-frame detector]
+    B --> C[Signal tracker]
+    C --> D[Colour / shape / direction classifier]
+    D --> E[Temporal state: steady, flashing, transition]
+    F[Ego lane and intended movement] --> G[Lane-to-signal pair scorer]
+    E --> G
+    G --> H{Enough evidence?}
+    H -->|yes| I[Governing signal state]
+    H -->|no| J[Abstain: UNKNOWN]
+```
 
-| Baseline (oracle boxes and colours) | Coverage | Correct / answered | Wrong-lane green |
+## Results
+
+Held-out OpenLane-V2 subset A split, location-disjoint, 272 scored ego-lane queries,
+end to end (detector + classifier + association):
+
+| Method | Coverage | Correct / answered | Wrong-lane green |
 | --- | --- | --- | --- |
-| A: generic any-green | 272/272 | 254/272 | 18 |
-| B: nearest/plausible heuristic | 165/272 | 160/165 | 0 |
+| A: generic any-green | 270/272 | 250/270 | 18 |
+| B: nearest/plausible heuristic | 162/272 | 150/162 | 3 |
+| MyLight learned association | 246/272 | 242/246 | 3 |
+| MyLight at B's coverage (val-tuned) | 208/272 | 208/208 | 0 |
 
-The pretrained SSDLite detector finds few small traffic lights at full-frame 320 input
-(recall 83/2,071 at IoU 0.5), so the end-to-end pipeline results are limited by detection.
-Arrow direction is readable in native images only for heads wider than roughly 15 px.
+All 18 conflict queries come from one intersection, and the decision rule was revised
+after inspecting held-out failures, so treat these numbers as optimistic. See
+[docs/report.md](docs/report.md).
 
-## Setup
+| Perception (held-out) | Result |
+| --- | --- |
+| Detector, tiled upper frame | P 1430/1887, R 1430/2071, AP@0.5 0.723 |
+| Classifier colour, ground-truth crops | 971/1003 at coverage, 1 red read as green |
+
+| ONNX Runtime CPU, x86-64 desktop | FP32 | "INT8" |
+| --- | --- | --- |
+| Pipeline total p50 / p95 (ms) | 112.7 / 131.9 | 118.2 / 136.2 |
+| FPS | 8.7 | 8.4 |
+
+Every INT8 variant lost more than 1 point of accuracy (best detector AP@0.5 0.695 vs
+0.723; best classifier colour 0.955 vs 0.968), so the INT8 pipeline keeps the FP32
+models. PyTorch and ONNX FP32 agree (classifier argmax agreement 1.0). Raspberry Pi 5
+latency has not been measured; [deploy/pi](deploy/pi/README.md) is ready to run on a Pi.
+
+![Benchmark summary](docs/figures/benchmark_summary.png)
+
+## Quickstart
 
 ```bash
 uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python -e ".[dev,models]"
 .venv/bin/pytest -q
+
+mylight inspect --input clip_or_frames/
+mylight replay --input clip_or_frames/ --movement left --output-dir replay_out/
+mylight evaluate --records association_records.pkl
+mylight benchmark --input frames/ --precision fp32
 ```
 
-## Reproducing Phase 1
+Trained weights and datasets are not included. `replay`, `evaluate` and `benchmark`
+need the exported models under `training/artifacts/`.
 
-Datasets are not included. After downloading them (see `docs/data_and_licenses.md`):
+## Documentation
 
-```bash
-python training/build_split.py --olv2-root <olv2_info_ls> --av2-root <av2/val>
-python training/audit_datasets.py
-python benchmarks/run_phase1_baseline.py --olv2-root <olv2_info_ls> --av2-root <av2/val>
-```
+- [Technical report](docs/report.md)
+- [Data sources and licences](docs/data_and_licenses.md)
+- [Phase 1 feasibility](docs/phase1_feasibility.md)
+- [Detector and classifier model cards](docs/phase2_3_models.md)
 
-Development and inference run on CPU. Model training in later phases targets a CUDA GPU,
-with CPU fallback for local tests, and edge inference uses ONNX Runtime on CPU and
-Raspberry Pi 5.
+## Licences and attribution
 
-## License
-
-Code is released under the MIT License. Datasets used for evaluation keep their own
-licenses; see `docs/data_and_licenses.md`.
+Code is MIT licensed. OpenLane-V2, Argoverse 2 sensor data and LISA Traffic Light are
+CC BY-NC-SA 4.0; Bosch Small Traffic Lights is non-commercial. The MobileNetV3
+backbones come from torchvision (BSD-3-Clause). ONNX Runtime is MIT licensed.

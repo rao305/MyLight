@@ -1,0 +1,538 @@
+{
+  "estimator": {
+    "window_s": 3.5,
+    "confirm_obs": 2,
+    "min_steady_s": 1.2,
+    "min_phase_s": 0.2,
+    "flash_period_s": [
+      0.6,
+      1.7
+    ],
+    "min_flash_cycles": 3,
+    "max_median_dt_s": 0.2,
+    "dark_after_s": 2.0,
+    "flash_hold_s": 1.0,
+    "min_confidence": 0.0,
+    "off_brightness_ratio": 0.5,
+    "min_phase_obs": 2
+  },
+  "tracker": {
+    "max_age_frames": 5,
+    "cost": "IoU + centre distance + size + colour probs"
+  },
+  "controlled_sequences": {
+    "protocol": "controlled sequences from real LISA held-out crops; 10 fps, 8 s, 1.0 Hz flash with 50% duty, warm-up 3 s excluded from frame accuracy",
+    "crop_pools": {
+      "GREEN_CIRCLE": 40,
+      "GREEN_ARROW": 40,
+      "RED_CIRCLE": 40,
+      "RED_ARROW": 40,
+      "YELLOW_CIRCLE": 11
+    },
+    "classifier_on_lit_crops": {
+      "GREEN->GREEN": 20,
+      "RED->RED": 20,
+      "YELLOW->YELLOW": 11
+    },
+    "classifier_on_dimmed_crops": {
+      "GREEN": 20,
+      "RED": 31
+    },
+    "lamp_brightness_mean": {
+      "on": 237.8,
+      "off": 74.4,
+      "glare": 250.3
+    },
+    "classifier_on_glare_crops": {
+      "GREEN": 3,
+      "UNKNOWN": 21,
+      "RED": 16,
+      "YELLOW": 11
+    },
+    "results": {
+      "STEADY_GREEN": {
+        "clean": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 1000,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 1000,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "1000/1000"
+        },
+        "drop_15": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 859,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 859,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "859/859"
+        },
+        "drop_30": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 707,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 707,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "707/707"
+        },
+        "occlusion": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 907,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 907,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "907/907"
+        },
+        "glare_flicker": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 1000,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 1000,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "1000/1000"
+        },
+        "combined": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 719,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 719,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "719/719"
+        }
+      },
+      "STEADY_RED": {
+        "clean": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 1000,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 1000,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "1000/1000"
+        },
+        "drop_15": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 826,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 826,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "826/826"
+        },
+        "drop_30": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 711,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 711,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "711/711"
+        },
+        "occlusion": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 897,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 897,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "897/897"
+        },
+        "glare_flicker": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 1000,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 1000,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "1000/1000"
+        },
+        "combined": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 697,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 697,
+          "false_transitions": 0,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "697/697"
+        }
+      },
+      "STEADY_YELLOW": {
+        "clean": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 550,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 550,
+          "false_transitions": 0,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "550/550"
+        },
+        "drop_15": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 464,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 464,
+          "false_transitions": 0,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "464/464"
+        },
+        "drop_30": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 377,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 377,
+          "false_transitions": 0,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "377/377"
+        },
+        "occlusion": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 492,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 492,
+          "false_transitions": 0,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "492/492"
+        },
+        "glare_flicker": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 550,
+          "unknown_frames": 25,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 525,
+          "false_transitions": 0,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "525/550"
+        },
+        "combined": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 387,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 387,
+          "false_transitions": 0,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "387/387"
+        }
+      },
+      "FLASHING_YELLOW": {
+        "clean": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 550,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 550,
+          "flashing_detected": 11,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "550/550",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 2.2
+          }
+        },
+        "drop_15": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 461,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 461,
+          "flashing_detected": 11,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "461/461",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 2.4
+          }
+        },
+        "drop_30": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 386,
+          "unknown_frames": 80,
+          "sequences": 11,
+          "final_state_correct": 9,
+          "frames_correct_after_warmup": 306,
+          "flashing_detected": 11,
+          "final_state_accuracy": "9/11",
+          "frame_accuracy_after_warmup": "306/386",
+          "flash_detect_latency_s": {
+            "median": 3.2,
+            "max": 5.2
+          }
+        },
+        "occlusion": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 498,
+          "unknown_frames": 57,
+          "sequences": 11,
+          "final_state_correct": 9,
+          "frames_correct_after_warmup": 441,
+          "flashing_detected": 11,
+          "final_state_accuracy": "9/11",
+          "frame_accuracy_after_warmup": "441/498",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 5.4
+          }
+        },
+        "glare_flicker": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 550,
+          "unknown_frames": 0,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 550,
+          "flashing_detected": 11,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "550/550",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 2.2
+          }
+        },
+        "combined": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 382,
+          "unknown_frames": 64,
+          "sequences": 11,
+          "final_state_correct": 11,
+          "frames_correct_after_warmup": 318,
+          "flashing_detected": 11,
+          "final_state_accuracy": "11/11",
+          "frame_accuracy_after_warmup": "318/382",
+          "flash_detect_latency_s": {
+            "median": 2.3,
+            "max": 4.9
+          }
+        }
+      },
+      "FLASHING_RED": {
+        "clean": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 1000,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 19,
+          "frames_correct_after_warmup": 950,
+          "flashing_detected": 19,
+          "final_state_accuracy": "19/20",
+          "frame_accuracy_after_warmup": "950/1000",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 2.2
+          }
+        },
+        "drop_15": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 851,
+          "unknown_frames": 7,
+          "sequences": 20,
+          "final_state_correct": 19,
+          "frames_correct_after_warmup": 801,
+          "flashing_detected": 19,
+          "final_state_accuracy": "19/20",
+          "frame_accuracy_after_warmup": "801/851",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 3.9
+          }
+        },
+        "drop_30": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 706,
+          "unknown_frames": 50,
+          "sequences": 20,
+          "final_state_correct": 18,
+          "frames_correct_after_warmup": 616,
+          "flashing_detected": 18,
+          "final_state_accuracy": "18/20",
+          "frame_accuracy_after_warmup": "616/706",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 5.7
+          }
+        },
+        "occlusion": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 910,
+          "unknown_frames": 33,
+          "sequences": 20,
+          "final_state_correct": 18,
+          "frames_correct_after_warmup": 833,
+          "flashing_detected": 19,
+          "final_state_accuracy": "18/20",
+          "frame_accuracy_after_warmup": "833/910",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 4.6
+          }
+        },
+        "glare_flicker": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 1000,
+          "unknown_frames": 0,
+          "sequences": 20,
+          "final_state_correct": 20,
+          "frames_correct_after_warmup": 1000,
+          "flashing_detected": 20,
+          "final_state_accuracy": "20/20",
+          "frame_accuracy_after_warmup": "1000/1000",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 2.3
+          }
+        },
+        "combined": {
+          "false_flashing_frames": 0,
+          "flashing_reported_as_steady_green": 0,
+          "frames_after_warmup": 716,
+          "unknown_frames": 134,
+          "sequences": 20,
+          "final_state_correct": 17,
+          "frames_correct_after_warmup": 549,
+          "flashing_detected": 19,
+          "final_state_accuracy": "17/20",
+          "frame_accuracy_after_warmup": "549/716",
+          "flash_detect_latency_s": {
+            "median": 2.2,
+            "max": 4.8
+          }
+        }
+      }
+    }
+  },
+  "lisa_real_sequences": {
+    "nominal_fps_assumed": 15.0,
+    "note": "LISA annotation files carry no timestamps; estimator timing uses a nominal frame rate and latencies are reported in frames.",
+    "clips": {
+      "dayClip8": {
+        "frames": 1000,
+        "gt_lights": 1963,
+        "gt_tracks_len_ge_10": 26,
+        "pred_tracks": 14,
+        "pred_track_length_mean": 145.0,
+        "id_switches": 0,
+        "rematches_after_detector_miss": 100,
+        "matched_frames_over_gt_track_frames": "1661/1834",
+        "dominant_id_frames_over_matched": "1661/1661",
+        "gt_colour_transitions": 0,
+        "transitions_detected_within_15_frames": "0/0",
+        "transition_latency_frames": {
+          "median": null,
+          "max": null
+        },
+        "colour_errors_raw_per_frame": "0/1661",
+        "colour_errors_smoothed": "0/1661",
+        "smoothed_colour_pending_frames": "3/1661",
+        "colour_changes_raw_on_tracks": 4,
+        "colour_transitions_after_debounce": 2,
+        "frames_reported_flashing": "0/1661"
+      },
+      "nightClip5": {
+        "frames": 454,
+        "gt_lights": 864,
+        "gt_tracks_len_ge_10": 12,
+        "pred_tracks": 22,
+        "pred_track_length_mean": 46.6,
+        "id_switches": 3,
+        "rematches_after_detector_miss": 24,
+        "matched_frames_over_gt_track_frames": "736/835",
+        "dominant_id_frames_over_matched": "733/736",
+        "gt_colour_transitions": 2,
+        "transitions_detected_within_15_frames": "1/2",
+        "transition_latency_frames": {
+          "median": 0.0,
+          "max": 0
+        },
+        "colour_errors_raw_per_frame": "1/736",
+        "colour_errors_smoothed": "1/736",
+        "smoothed_colour_pending_frames": "5/736",
+        "colour_changes_raw_on_tracks": 41,
+        "colour_transitions_after_debounce": 9,
+        "frames_reported_flashing": "0/736"
+      }
+    }
+  },
+  "openlane_v2_heldout_sequences": {
+    "segments": 30,
+    "frame_rate_hz": 2,
+    "detections": 1887,
+    "tracks": 298,
+    "track_length_mean_frames": 6.33,
+    "detections_in_tracks_len_ge_3": "1701/1887",
+    "estimator_flashing_check_counts": {
+      "insufficient_history": 298,
+      "insufficient_rate": 1589
+    },
+    "note": "No ground-truth identities at 2 Hz; the estimator correctly refuses to verify steady vs flashing at this frame rate (insufficient_rate)."
+  }
+}

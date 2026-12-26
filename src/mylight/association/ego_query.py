@@ -29,6 +29,11 @@ class EgoQuery:
     movements: list[str]
     movement: str
     other_group_colors: list[str] = field(default_factory=list)
+    # Map geometry in the ego frame (metres): the end of the ego lane at the stop line,
+    # the lane's unit direction there, and the far end of each intersection connector.
+    stop_point: list[float] | None = None
+    lane_direction: list[float] | None = None
+    connector_ends: dict[str, list[float]] = field(default_factory=dict)
 
 
 def _point_polyline_distance(p: np.ndarray, cl: np.ndarray) -> float:
@@ -103,19 +108,32 @@ def build_ego_query(annotation: dict, max_lane_distance: float = 3.0) -> EgoQuer
     gt = known.pop() if len(known) == 1 else None
 
     movements: set[str] = set()
+    stop_point: list[float] | None = None
+    lane_direction: list[float] | None = None
+    connector_ends: dict[str, list[float]] = {}
     for k in chain:
-        base = _heading(np.asarray(lanes[k]["centerline"], dtype=float)[:, :2])
+        cl_k = np.asarray(lanes[k]["centerline"], dtype=float)
+        base = _heading(cl_k[:, :2])
         for q in np.where(succ[k] > 0)[0]:
             if not lanes[q]["is_intersection_or_connector"]:
                 continue
-            h = _heading(np.asarray(lanes[q]["centerline"], dtype=float)[:, :2])
+            cl_q = np.asarray(lanes[q]["centerline"], dtype=float)
+            h = _heading(cl_q[:, :2])
             deg = np.degrees(_wrap(h - base))
             if deg > 30:
-                movements.add("LEFT")
+                label = "LEFT"
             elif deg < -30:
-                movements.add("RIGHT")
+                label = "RIGHT"
             else:
-                movements.add("STRAIGHT")
+                label = "STRAIGHT"
+            movements.add(label)
+            connector_ends.setdefault(label, [float(v) for v in cl_q[-1]])
+            if stop_point is None:
+                stop_point = [float(v) for v in cl_k[-1]]
+                seg = cl_k[-1, :2] - cl_k[max(0, len(cl_k) - 3), :2]
+                norm = float(np.linalg.norm(seg))
+                if norm > 1e-6:
+                    lane_direction = [float(seg[0] / norm), float(seg[1] / norm)]
     ordered = [m for m in ("LEFT", "STRAIGHT", "RIGHT") if m in movements]
     if len(ordered) == 1:
         movement = ordered[0]
@@ -142,4 +160,7 @@ def build_ego_query(annotation: dict, max_lane_distance: float = 3.0) -> EgoQuer
         movements=ordered,
         movement=movement,
         other_group_colors=sorted(others),
+        stop_point=stop_point,
+        lane_direction=lane_direction,
+        connector_ends=connector_ends,
     )

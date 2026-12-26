@@ -12,9 +12,13 @@ requires-python = ">=3.11"
 authors = [{ name = "Rohit Rao" }]
 dependencies = [
     "numpy",
+    "onnxruntime",
     "opencv-python-headless",
     "pillow",
     "pyyaml",
+    "scikit-learn",
+    "scipy",
+    "threadpoolctl",
 ]
 
 [project.optional-dependencies]
@@ -23,12 +27,18 @@ dev = [
     "ruff",
     "pandas",
     "matplotlib",
-    "scikit-learn",
+    "fastapi",
+    "httpx",
+    "uvicorn",
+]
+app = [
+    "fastapi",
+    "uvicorn",
 ]
 models = [
     "torch",
     "torchvision",
-    "onnxruntime",
+    "onnx",
 ]
 
 [project.scripts]
@@ -40,12 +50,12 @@ packages = ["src/mylight"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests", "benchmarks", "training"]
+src = ["src", "tests", "benchmarks", "training", "app"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 addopts = "-ra"
