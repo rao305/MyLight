@@ -227,7 +227,10 @@ def test_turn_safety_never_goes_on_red():
     flash_yellow = turn_safety("YELLOW", "LEFT", "FLASHING_YELLOW")
     assert flash_yellow["go"] is False and flash_yellow["caution"] == "flashing_yellow_caution"
     green = turn_safety("GREEN", "STRAIGHT")
-    assert green["go"] is True and green["caution"] is None
+    assert green["go"] is False and green["observed_green"] is True
+    assert green["caution"] is None
+    assert not turn_safety("GREEN", "UNKNOWN")["observed_green"]
+    assert not turn_safety("GREEN", "LEFT", "FLASHING_YELLOW")["observed_green"]
 
 
 def test_right_threshold_does_not_emit_right_below_threshold():
