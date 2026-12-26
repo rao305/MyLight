@@ -1,4 +1,5 @@
 """Zero-shot offline visual-label diagnostic, not a model-generated truth set."""
+
 from __future__ import annotations
 
 import argparse
@@ -36,28 +37,64 @@ def main():
     sample = []
     for label in ("LEFT", "RIGHT", "STRAIGHT", "UNKNOWN"):
         eligible = sorted(k for k in groups if k[0] == label)
-        for k in eligible[:20 if label in ("LEFT", "RIGHT") else 10]:
+        for k in eligible[: 20 if label in ("LEFT", "RIGHT") else 10]:
             values = sorted(groups[k], key=lambda r: r["file"])
-            sample.append(values[len(values)//2])
+            sample.append(values[len(values) // 2])
     proc = AutoProcessor.from_pretrained(MODEL, revision=a.revision)
-    model = AutoModelForImageTextToText.from_pretrained(MODEL, revision=a.revision, dtype=torch.bfloat16, device_map="cuda", trust_remote_code=False).eval()
+    model = AutoModelForImageTextToText.from_pretrained(
+        MODEL, revision=a.revision, dtype=torch.bfloat16, device_map="cuda", trust_remote_code=False
+    ).eval()
     a.out.parent.mkdir(parents=True, exist_ok=True)
     output = []
     for i, row in enumerate(sample):
         im = Image.open(a.images_root / row["file"]).convert("RGB")
-        msgs = [{"role": "user", "content":[{"type":"image","image":im},{"type":"text","text":PROMPT}]}]
-        inp = proc.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt", enable_thinking=False).to(model.device)
+        msgs = [
+            {
+                "role": "user",
+                "content": [{"type": "image", "image": im}, {"type": "text", "text": PROMPT}],
+            }
+        ]
+        inp = proc.apply_chat_template(
+            msgs,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_dict=True,
+            return_tensors="pt",
+            enable_thinking=False,
+        ).to(model.device)
         start = time.monotonic()
         with torch.inference_mode():
-            tokens=model.generate(**inp,max_new_tokens=90,do_sample=False)
-        gen=proc.batch_decode(tokens[:,inp["input_ids"].shape[1]:],skip_special_tokens=True)[0]
-        match=re.search(r"LABEL:\s*(LEFT|RIGHT|STRAIGHT|MULTIPLE|UNKNOWN)\b",gen,re.I)
-        pred=match.group(1).upper() if match else "UNPARSEABLE"
-        output.append({"file":row["file"],"cluster":row["cluster"],"movement":row["movement"],"prediction":pred,"response":gen,"seconds":time.monotonic()-start})
-        a.out.write_text(json.dumps({"scope":"one frame per class/location from corrected development set; topology and visible-marking labels may disagree; not ground truth","model":MODEL,"revision":a.revision,"prompt":PROMPT,"rows":output,"counts":dict(Counter(x["prediction"] for x in output))},indent=2))
-        print(i+1,len(sample),row["movement"],pred,gen[:140],flush=True)
-    print("VLM AUDIT COMPLETE",flush=True)
+            tokens = model.generate(**inp, max_new_tokens=90, do_sample=False)
+        gen = proc.batch_decode(tokens[:, inp["input_ids"].shape[1] :], skip_special_tokens=True)[0]
+        match = re.search(r"LABEL:\s*(LEFT|RIGHT|STRAIGHT|MULTIPLE|UNKNOWN)\b", gen, re.I)
+        pred = match.group(1).upper() if match else "UNPARSEABLE"
+        output.append(
+            {
+                "file": row["file"],
+                "cluster": row["cluster"],
+                "movement": row["movement"],
+                "prediction": pred,
+                "response": gen,
+                "seconds": time.monotonic() - start,
+            }
+        )
+        a.out.write_text(
+            json.dumps(
+                {
+                    "scope": ("one frame per class/location from corrected development set; "
+                              "topology and visible-marking labels may disagree; not ground truth"),
+                    "model": MODEL,
+                    "revision": a.revision,
+                    "prompt": PROMPT,
+                    "rows": output,
+                    "counts": dict(Counter(x["prediction"] for x in output)),
+                },
+                indent=2,
+            )
+        )
+        print(i + 1, len(sample), row["movement"], pred, gen[:140], flush=True)
+    print("VLM AUDIT COMPLETE", flush=True)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

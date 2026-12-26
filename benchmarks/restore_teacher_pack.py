@@ -1,4 +1,5 @@
 """Restore exactly the prior mixed-domain evaluation frames from verified sources."""
+
 from __future__ import annotations
 
 import argparse
@@ -24,7 +25,9 @@ def main():
         f = pq.ParquetFile(path)
         for i in range(f.num_row_groups):
             ids = f.read_row_group(i, columns=["image_id"])["image_id"].to_pylist()
-            need = {j: bdd[x] for j, x in enumerate(ids) if x in bdd and bdd[x]["shard"] == path.name}
+            need = {
+                j: bdd[x] for j, x in enumerate(ids) if x in bdd and bdd[x]["shard"] == path.name
+            }
             if not need:
                 continue
             data = f.read_row_group(i, columns=["image_bytes"])
