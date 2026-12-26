@@ -1,0 +1,2102 @@
+{
+ "model": "torchvision mobilenet_v3_small (ImageNet weights) + 3 linear heads, 96x96 letterboxed crops",
+ "params_m": 1.078,
+ "thresholds": {
+  "color": 0.63,
+  "shape": 0.3,
+  "direction": 0.47,
+  "min_readable_width_px": 15.0,
+  "calibration_on_val": {
+   "color": {
+    "threshold": 0.63,
+    "val_coverage": 0.996,
+    "val_accuracy_at_coverage": 0.98,
+    "target_accuracy": 0.98,
+    "n": 4222
+   },
+   "shape": {
+    "threshold": 0.3,
+    "val_coverage": 1.0,
+    "val_accuracy_at_coverage": 0.9957,
+    "target_accuracy": 0.97,
+    "n": 1636
+   },
+   "direction": {
+    "threshold": 0.47,
+    "val_coverage": 0.9836,
+    "val_accuracy_at_coverage": 0.95,
+    "target_accuracy": 0.95,
+    "n": 61
+   },
+   "rule": "smallest threshold reaching the target val accuracy with >= 50% coverage"
+  }
+ },
+ "onnx_parity": {
+  "crops": 547,
+  "max_abs_prob_diff": 8.791685104370117e-06,
+  "argmax_agreement": {
+   "color": 1.0,
+   "shape": 1.0,
+   "direction": 1.0
+  }
+ },
+ "onnx_latency_batch8_ms": {
+  "p50": 1.48,
+  "p95": 1.59
+ },
+ "gt_crops": {
+  "openlane_v2_heldout": {
+   "crops": 2071,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       264,
+       0,
+       1,
+       0,
+       11
+      ],
+      [
+       27,
+       51,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       0,
+       656,
+       0,
+       46
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       27,
+       0,
+       29,
+       3,
+       952
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 264,
+      "predicted": 295,
+      "support": 276,
+      "precision": 0.8949,
+      "recall": 0.9565,
+      "f1": 0.9247
+     },
+     "YELLOW": {
+      "tp": 51,
+      "predicted": 51,
+      "support": 78,
+      "precision": 1.0,
+      "recall": 0.6538,
+      "f1": 0.7907
+     },
+     "GREEN": {
+      "tp": 656,
+      "predicted": 657,
+      "support": 706,
+      "precision": 0.9985,
+      "recall": 0.9292,
+      "f1": 0.9626
+     },
+     "OFF": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "known_gt_crops": 1060,
+    "answered": 1003,
+    "abstained": 57,
+    "abstention_rate": 0.0538,
+    "accuracy_at_coverage": "971/1003",
+    "accuracy_at_coverage_value": 0.9681,
+    "argmax_accuracy_no_abstention": "971/1060",
+    "red_as_green": 1,
+    "green_as_red": 4,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {
+     "UNKNOWN": 952,
+     "GREEN": 29,
+     "OFF": 3,
+     "RED": 27
+    },
+    "by_width": {
+     "<15": {
+      "crops": 308,
+      "answered": 302,
+      "correct": 296,
+      "red_as_green": 0
+     },
+     "15-30": {
+      "crops": 325,
+      "answered": 312,
+      "correct": 311,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 427,
+      "answered": 389,
+      "correct": 364,
+      "red_as_green": 1
+     }
+    }
+   }
+  },
+  "bosch_test": {
+   "crops": 1079,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       454,
+       55,
+       1,
+       35,
+       27
+      ],
+      [
+       0,
+       14,
+       0,
+       4,
+       0
+      ],
+      [
+       0,
+       0,
+       427,
+       24,
+       1
+      ],
+      [
+       3,
+       0,
+       9,
+       25,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 454,
+      "predicted": 457,
+      "support": 572,
+      "precision": 0.9934,
+      "recall": 0.7937,
+      "f1": 0.8824
+     },
+     "YELLOW": {
+      "tp": 14,
+      "predicted": 69,
+      "support": 18,
+      "precision": 0.2029,
+      "recall": 0.7778,
+      "f1": 0.3218
+     },
+     "GREEN": {
+      "tp": 427,
+      "predicted": 437,
+      "support": 452,
+      "precision": 0.9771,
+      "recall": 0.9447,
+      "f1": 0.9606
+     },
+     "OFF": {
+      "tp": 25,
+      "predicted": 88,
+      "support": 37,
+      "precision": 0.2841,
+      "recall": 0.6757,
+      "f1": 0.4
+     }
+    },
+    "known_gt_crops": 1079,
+    "answered": 1051,
+    "abstained": 28,
+    "abstention_rate": 0.0259,
+    "accuracy_at_coverage": "920/1051",
+    "accuracy_at_coverage_value": 0.8754,
+    "argmax_accuracy_no_abstention": "936/1079",
+    "red_as_green": 1,
+    "green_as_red": 0,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {},
+    "by_width": {
+     "<15": {
+      "crops": 777,
+      "answered": 751,
+      "correct": 639,
+      "red_as_green": 1
+     },
+     "15-30": {
+      "crops": 237,
+      "answered": 236,
+      "correct": 223,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 65,
+      "answered": 64,
+      "correct": 58,
+      "red_as_green": 0
+     }
+    }
+   },
+   "shape": {
+    "confusion": {
+     "rows_gt": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       163,
+       8,
+       0,
+       642
+      ],
+      [
+       6,
+       101,
+       0,
+       122
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "CIRCLE": {
+      "tp": 163,
+      "predicted": 169,
+      "support": 813,
+      "precision": 0.9645,
+      "recall": 0.2005,
+      "f1": 0.332
+     },
+     "ARROW": {
+      "tp": 101,
+      "predicted": 109,
+      "support": 229,
+      "precision": 0.9266,
+      "recall": 0.441,
+      "f1": 0.5976
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "abstained": 764,
+    "abstention_rate": 0.7332,
+    "accuracy_at_coverage": "264/278",
+    "abstain_reasons": {
+     "too_small": 764
+    }
+   },
+   "direction_on_gt_arrows": {
+    "confusion": {
+     "rows_gt": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       99,
+       0,
+       0,
+       0,
+       0,
+       130
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "LEFT": {
+      "tp": 99,
+      "predicted": 99,
+      "support": 229,
+      "precision": 1.0,
+      "recall": 0.4323,
+      "f1": 0.6037
+     },
+     "RIGHT": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "STRAIGHT": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "U_TURN": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "gt_arrows": 229,
+    "answered": 99,
+    "abstention_rate": 0.5677,
+    "not_answered_reasons": {
+     "too_small": 122,
+     "shape predicted ARROW": 2,
+     "shape predicted CIRCLE": 6
+    },
+    "accuracy_at_coverage": "99/99",
+    "wrong_direction": 0,
+    "by_width": {
+     "<15": {
+      "arrows": 122,
+      "answered": 0,
+      "correct": 0
+     },
+     "15-30": {
+      "arrows": 83,
+      "answered": 78,
+      "correct": 78
+     },
+     ">=30": {
+      "arrows": 24,
+      "answered": 21,
+      "correct": 21
+     }
+    }
+   },
+   "circles_given_a_direction": 6
+  },
+  "lisa_test": {
+   "crops": 2827,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       1732,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       73,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1019,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 1732,
+      "predicted": 1732,
+      "support": 1733,
+      "precision": 1.0,
+      "recall": 0.9994,
+      "f1": 0.9997
+     },
+     "YELLOW": {
+      "tp": 73,
+      "predicted": 73,
+      "support": 73,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "GREEN": {
+      "tp": 1019,
+      "predicted": 1019,
+      "support": 1021,
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.999
+     },
+     "OFF": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "known_gt_crops": 2827,
+    "answered": 2824,
+    "abstained": 3,
+    "abstention_rate": 0.0011,
+    "accuracy_at_coverage": "2824/2824",
+    "accuracy_at_coverage_value": 1.0,
+    "argmax_accuracy_no_abstention": "2824/2827",
+    "red_as_green": 0,
+    "green_as_red": 0,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {},
+    "by_width": {
+     "<15": {
+      "crops": 588,
+      "answered": 588,
+      "correct": 588,
+      "red_as_green": 0
+     },
+     "15-30": {
+      "crops": 675,
+      "answered": 673,
+      "correct": 673,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 1564,
+      "answered": 1563,
+      "correct": 1563,
+      "red_as_green": 0
+     }
+    }
+   },
+   "shape": {
+    "confusion": {
+     "rows_gt": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       1507,
+       0,
+       0,
+       582
+      ],
+      [
+       5,
+       727,
+       0,
+       6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "CIRCLE": {
+      "tp": 1507,
+      "predicted": 1512,
+      "support": 2089,
+      "precision": 0.9967,
+      "recall": 0.7214,
+      "f1": 0.837
+     },
+     "ARROW": {
+      "tp": 727,
+      "predicted": 727,
+      "support": 738,
+      "precision": 1.0,
+      "recall": 0.9851,
+      "f1": 0.9925
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "abstained": 588,
+    "abstention_rate": 0.208,
+    "accuracy_at_coverage": "2234/2239",
+    "abstain_reasons": {
+     "too_small": 588
+    }
+   },
+   "direction_on_gt_arrows": {
+    "confusion": {
+     "rows_gt": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       722,
+       1,
+       0,
+       0,
+       0,
+       15
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "LEFT": {
+      "tp": 722,
+      "predicted": 722,
+      "support": 738,
+      "precision": 1.0,
+      "recall": 0.9783,
+      "f1": 0.989
+     },
+     "RIGHT": {
+      "tp": 0,
+      "predicted": 1,
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "STRAIGHT": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "U_TURN": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "gt_arrows": 738,
+    "answered": 723,
+    "abstention_rate": 0.0203,
+    "not_answered_reasons": {
+     "too_small": 6,
+     "shape predicted ARROW": 4,
+     "shape predicted CIRCLE": 5
+    },
+    "accuracy_at_coverage": "722/723",
+    "wrong_direction": 1,
+    "by_width": {
+     "<15": {
+      "arrows": 6,
+      "answered": 0,
+      "correct": 0
+     },
+     "15-30": {
+      "arrows": 59,
+      "answered": 59,
+      "correct": 58
+     },
+     ">=30": {
+      "arrows": 673,
+      "answered": 664,
+      "correct": 664
+     }
+    }
+   },
+   "circles_given_a_direction": 0
+  },
+  "lisa_test dayClip8": {
+   "crops": 1963,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       1314,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       646,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 1314,
+      "predicted": 1314,
+      "support": 1315,
+      "precision": 1.0,
+      "recall": 0.9992,
+      "f1": 0.9996
+     },
+     "YELLOW": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "GREEN": {
+      "tp": 646,
+      "predicted": 646,
+      "support": 648,
+      "precision": 1.0,
+      "recall": 0.9969,
+      "f1": 0.9985
+     },
+     "OFF": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "known_gt_crops": 1963,
+    "answered": 1960,
+    "abstained": 3,
+    "abstention_rate": 0.0015,
+    "accuracy_at_coverage": "1960/1960",
+    "accuracy_at_coverage_value": 1.0,
+    "argmax_accuracy_no_abstention": "1960/1963",
+    "red_as_green": 0,
+    "green_as_red": 0,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {},
+    "by_width": {
+     "<15": {
+      "crops": 71,
+      "answered": 71,
+      "correct": 71,
+      "red_as_green": 0
+     },
+     "15-30": {
+      "crops": 392,
+      "answered": 390,
+      "correct": 390,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 1500,
+      "answered": 1499,
+      "correct": 1499,
+      "red_as_green": 0
+     }
+    }
+   },
+   "shape": {
+    "confusion": {
+     "rows_gt": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       1160,
+       0,
+       0,
+       65
+      ],
+      [
+       5,
+       727,
+       0,
+       6
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "CIRCLE": {
+      "tp": 1160,
+      "predicted": 1165,
+      "support": 1225,
+      "precision": 0.9957,
+      "recall": 0.9469,
+      "f1": 0.9707
+     },
+     "ARROW": {
+      "tp": 727,
+      "predicted": 727,
+      "support": 738,
+      "precision": 1.0,
+      "recall": 0.9851,
+      "f1": 0.9925
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "abstained": 71,
+    "abstention_rate": 0.0362,
+    "accuracy_at_coverage": "1887/1892",
+    "abstain_reasons": {
+     "too_small": 71
+    }
+   },
+   "direction_on_gt_arrows": {
+    "confusion": {
+     "rows_gt": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       722,
+       1,
+       0,
+       0,
+       0,
+       15
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "LEFT": {
+      "tp": 722,
+      "predicted": 722,
+      "support": 738,
+      "precision": 1.0,
+      "recall": 0.9783,
+      "f1": 0.989
+     },
+     "RIGHT": {
+      "tp": 0,
+      "predicted": 1,
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "STRAIGHT": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "U_TURN": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "gt_arrows": 738,
+    "answered": 723,
+    "abstention_rate": 0.0203,
+    "not_answered_reasons": {
+     "too_small": 6,
+     "shape predicted ARROW": 4,
+     "shape predicted CIRCLE": 5
+    },
+    "accuracy_at_coverage": "722/723",
+    "wrong_direction": 1,
+    "by_width": {
+     "<15": {
+      "arrows": 6,
+      "answered": 0,
+      "correct": 0
+     },
+     "15-30": {
+      "arrows": 59,
+      "answered": 59,
+      "correct": 58
+     },
+     ">=30": {
+      "arrows": 673,
+      "answered": 664,
+      "correct": 664
+     }
+    }
+   },
+   "circles_given_a_direction": 0
+  },
+  "lisa_test nightClip5": {
+   "crops": 864,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       418,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       73,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       373,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 418,
+      "predicted": 418,
+      "support": 418,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "YELLOW": {
+      "tp": 73,
+      "predicted": 73,
+      "support": 73,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "GREEN": {
+      "tp": 373,
+      "predicted": 373,
+      "support": 373,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "OFF": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "known_gt_crops": 864,
+    "answered": 864,
+    "abstained": 0,
+    "abstention_rate": 0.0,
+    "accuracy_at_coverage": "864/864",
+    "accuracy_at_coverage_value": 1.0,
+    "argmax_accuracy_no_abstention": "864/864",
+    "red_as_green": 0,
+    "green_as_red": 0,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {},
+    "by_width": {
+     "<15": {
+      "crops": 517,
+      "answered": 517,
+      "correct": 517,
+      "red_as_green": 0
+     },
+     "15-30": {
+      "crops": 283,
+      "answered": 283,
+      "correct": 283,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 64,
+      "answered": 64,
+      "correct": 64,
+      "red_as_green": 0
+     }
+    }
+   },
+   "shape": {
+    "confusion": {
+     "rows_gt": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       347,
+       0,
+       0,
+       517
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "CIRCLE": {
+      "tp": 347,
+      "predicted": 347,
+      "support": 864,
+      "precision": 1.0,
+      "recall": 0.4016,
+      "f1": 0.5731
+     },
+     "ARROW": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "abstained": 517,
+    "abstention_rate": 0.5984,
+    "accuracy_at_coverage": "347/347",
+    "abstain_reasons": {
+     "too_small": 517
+    }
+   }
+  }
+ },
+ "detector_crops": {
+  "openlane_v2_heldout": {
+   "crops": 1430,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       215,
+       0,
+       1,
+       0,
+       12
+      ],
+      [
+       16,
+       40,
+       0,
+       0,
+       1
+      ],
+      [
+       5,
+       0,
+       539,
+       0,
+       58
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       8,
+       0,
+       6,
+       1,
+       528
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 215,
+      "predicted": 236,
+      "support": 228,
+      "precision": 0.911,
+      "recall": 0.943,
+      "f1": 0.9267
+     },
+     "YELLOW": {
+      "tp": 40,
+      "predicted": 40,
+      "support": 57,
+      "precision": 1.0,
+      "recall": 0.7018,
+      "f1": 0.8247
+     },
+     "GREEN": {
+      "tp": 539,
+      "predicted": 540,
+      "support": 602,
+      "precision": 0.9981,
+      "recall": 0.8953,
+      "f1": 0.944
+     },
+     "OFF": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "known_gt_crops": 887,
+    "answered": 816,
+    "abstained": 71,
+    "abstention_rate": 0.08,
+    "accuracy_at_coverage": "794/816",
+    "accuracy_at_coverage_value": 0.973,
+    "argmax_accuracy_no_abstention": "794/887",
+    "red_as_green": 1,
+    "green_as_red": 5,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {
+     "UNKNOWN": 528,
+     "RED": 8,
+     "GREEN": 6,
+     "OFF": 1
+    },
+    "by_width": {
+     "<15": {
+      "crops": 207,
+      "answered": 195,
+      "correct": 194,
+      "red_as_green": 0
+     },
+     "15-30": {
+      "crops": 357,
+      "answered": 341,
+      "correct": 339,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 323,
+      "answered": 280,
+      "correct": 261,
+      "red_as_green": 1
+     }
+    }
+   }
+  },
+  "bosch_test": {
+   "crops": 800,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       394,
+       11,
+       1,
+       8,
+       15
+      ],
+      [
+       0,
+       10,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       344,
+       4,
+       0
+      ],
+      [
+       0,
+       0,
+       8,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 394,
+      "predicted": 394,
+      "support": 429,
+      "precision": 1.0,
+      "recall": 0.9184,
+      "f1": 0.9575
+     },
+     "YELLOW": {
+      "tp": 10,
+      "predicted": 21,
+      "support": 12,
+      "precision": 0.4762,
+      "recall": 0.8333,
+      "f1": 0.6061
+     },
+     "GREEN": {
+      "tp": 344,
+      "predicted": 353,
+      "support": 348,
+      "precision": 0.9745,
+      "recall": 0.9885,
+      "f1": 0.9815
+     },
+     "OFF": {
+      "tp": 2,
+      "predicted": 14,
+      "support": 11,
+      "precision": 0.1429,
+      "recall": 0.1818,
+      "f1": 0.16
+     }
+    },
+    "known_gt_crops": 800,
+    "answered": 782,
+    "abstained": 18,
+    "abstention_rate": 0.0225,
+    "accuracy_at_coverage": "750/782",
+    "accuracy_at_coverage_value": 0.9591,
+    "argmax_accuracy_no_abstention": "763/800",
+    "red_as_green": 1,
+    "green_as_red": 0,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {},
+    "by_width": {
+     "<15": {
+      "crops": 540,
+      "answered": 524,
+      "correct": 504,
+      "red_as_green": 1
+     },
+     "15-30": {
+      "crops": 215,
+      "answered": 214,
+      "correct": 207,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 45,
+      "answered": 44,
+      "correct": 39,
+      "red_as_green": 0
+     }
+    }
+   },
+   "shape": {
+    "confusion": {
+     "rows_gt": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       151,
+       4,
+       0,
+       434
+      ],
+      [
+       5,
+       91,
+       0,
+       104
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "CIRCLE": {
+      "tp": 151,
+      "predicted": 156,
+      "support": 589,
+      "precision": 0.9679,
+      "recall": 0.2564,
+      "f1": 0.4054
+     },
+     "ARROW": {
+      "tp": 91,
+      "predicted": 95,
+      "support": 200,
+      "precision": 0.9579,
+      "recall": 0.455,
+      "f1": 0.6169
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "abstained": 538,
+    "abstention_rate": 0.6819,
+    "accuracy_at_coverage": "242/251",
+    "abstain_reasons": {
+     "too_small": 538
+    }
+   },
+   "direction_on_gt_arrows": {
+    "confusion": {
+     "rows_gt": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       86,
+       2,
+       0,
+       0,
+       0,
+       112
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "LEFT": {
+      "tp": 86,
+      "predicted": 86,
+      "support": 200,
+      "precision": 1.0,
+      "recall": 0.43,
+      "f1": 0.6014
+     },
+     "RIGHT": {
+      "tp": 0,
+      "predicted": 2,
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "STRAIGHT": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "U_TURN": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "gt_arrows": 200,
+    "answered": 88,
+    "abstention_rate": 0.56,
+    "not_answered_reasons": {
+     "too_small": 104,
+     "shape predicted ARROW": 3,
+     "shape predicted CIRCLE": 5
+    },
+    "accuracy_at_coverage": "86/88",
+    "wrong_direction": 2,
+    "by_width": {
+     "<15": {
+      "arrows": 104,
+      "answered": 0,
+      "correct": 0
+     },
+     "15-30": {
+      "arrows": 77,
+      "answered": 71,
+      "correct": 71
+     },
+     ">=30": {
+      "arrows": 19,
+      "answered": 17,
+      "correct": 15
+     }
+    }
+   },
+   "circles_given_a_direction": 3
+  },
+  "lisa_test": {
+   "crops": 2511,
+   "color": {
+    "confusion": {
+     "rows_gt": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "cols_pred": [
+      "RED",
+      "YELLOW",
+      "GREEN",
+      "OFF",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       1579,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       61,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       870,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class_known_gt": {
+     "RED": {
+      "tp": 1579,
+      "predicted": 1580,
+      "support": 1579,
+      "precision": 0.9994,
+      "recall": 1.0,
+      "f1": 0.9997
+     },
+     "YELLOW": {
+      "tp": 61,
+      "predicted": 61,
+      "support": 62,
+      "precision": 1.0,
+      "recall": 0.9839,
+      "f1": 0.9919
+     },
+     "GREEN": {
+      "tp": 870,
+      "predicted": 870,
+      "support": 870,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "OFF": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "known_gt_crops": 2511,
+    "answered": 2511,
+    "abstained": 0,
+    "abstention_rate": 0.0,
+    "accuracy_at_coverage": "2510/2511",
+    "accuracy_at_coverage_value": 0.9996,
+    "argmax_accuracy_no_abstention": "2510/2511",
+    "red_as_green": 0,
+    "green_as_red": 0,
+    "yellow_as_green": 0,
+    "gt_unknown_predicted": {},
+    "by_width": {
+     "<15": {
+      "crops": 507,
+      "answered": 507,
+      "correct": 506,
+      "red_as_green": 0
+     },
+     "15-30": {
+      "crops": 580,
+      "answered": 580,
+      "correct": 580,
+      "red_as_green": 0
+     },
+     ">=30": {
+      "crops": 1424,
+      "answered": 1424,
+      "correct": 1424,
+      "red_as_green": 0
+     }
+    }
+   },
+   "shape": {
+    "confusion": {
+     "rows_gt": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "CIRCLE",
+      "ARROW",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       1324,
+       2,
+       0,
+       506
+      ],
+      [
+       4,
+       674,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "CIRCLE": {
+      "tp": 1324,
+      "predicted": 1328,
+      "support": 1832,
+      "precision": 0.997,
+      "recall": 0.7227,
+      "f1": 0.838
+     },
+     "ARROW": {
+      "tp": 674,
+      "predicted": 676,
+      "support": 679,
+      "precision": 0.997,
+      "recall": 0.9926,
+      "f1": 0.9948
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "abstained": 507,
+    "abstention_rate": 0.2019,
+    "accuracy_at_coverage": "1998/2004",
+    "abstain_reasons": {
+     "too_small": 507
+    }
+   },
+   "direction_on_gt_arrows": {
+    "confusion": {
+     "rows_gt": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER"
+     ],
+     "cols_pred": [
+      "LEFT",
+      "RIGHT",
+      "STRAIGHT",
+      "U_TURN",
+      "OTHER",
+      "UNKNOWN"
+     ],
+     "matrix": [
+      [
+       670,
+       0,
+       0,
+       0,
+       0,
+       9
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "per_class": {
+     "LEFT": {
+      "tp": 670,
+      "predicted": 670,
+      "support": 679,
+      "precision": 1.0,
+      "recall": 0.9867,
+      "f1": 0.9933
+     },
+     "RIGHT": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "STRAIGHT": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "U_TURN": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "OTHER": {
+      "tp": 0,
+      "predicted": 0,
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     }
+    },
+    "gt_arrows": 679,
+    "answered": 670,
+    "abstention_rate": 0.0133,
+    "not_answered_reasons": {
+     "too_small": 1,
+     "shape predicted ARROW": 4,
+     "shape predicted CIRCLE": 4
+    },
+    "accuracy_at_coverage": "670/670",
+    "wrong_direction": 0,
+    "by_width": {
+     "<15": {
+      "arrows": 1,
+      "answered": 0,
+      "correct": 0
+     },
+     "15-30": {
+      "arrows": 77,
+      "answered": 77,
+      "correct": 77
+     },
+     ">=30": {
+      "arrows": 601,
+      "answered": 593,
+      "correct": 593
+     }
+    }
+   },
+   "circles_given_a_direction": 2
+  }
+ }
+}

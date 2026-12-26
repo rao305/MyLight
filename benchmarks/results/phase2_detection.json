@@ -1,0 +1,1192 @@
+{
+ "detector": "MobileNetV3-Large FPN, stride-4 centre heatmap, 1 class (traffic_light)",
+ "params_m": 2.863,
+ "onnx": {
+  "tiled_upper": "detector_tiles4_736x832_fp32.onnx",
+  "full_frame": "detector_full_1024x800_fp32.onnx"
+ },
+ "protocol": "IoU 0.5 greedy one-to-one matching by score; AP all-point interpolated; score threshold per mode chosen by max F1 on the OpenLane-V2 val split",
+ "cpu": {
+  "machine": "x86_64",
+  "processor": "unknown",
+  "threads": 4,
+  "runtime": "onnxruntime CPUExecutionProvider"
+ },
+ "phase1_ssdlite_heldout_recall": {
+  "tp": 83,
+  "gt": 2071,
+  "recall": 0.04
+ },
+ "modes": {
+  "full_frame": {
+   "score_threshold_from_val": 0.35,
+   "val_sweep": [
+    {
+     "threshold": 0.05,
+     "precision": 0.113,
+     "recall": 0.7529,
+     "f1": 0.1966
+    },
+    {
+     "threshold": 0.1,
+     "precision": 0.232,
+     "recall": 0.7243,
+     "f1": 0.3514
+    },
+    {
+     "threshold": 0.15,
+     "precision": 0.3402,
+     "recall": 0.6914,
+     "f1": 0.456
+    },
+    {
+     "threshold": 0.2,
+     "precision": 0.4366,
+     "recall": 0.6667,
+     "f1": 0.5276
+    },
+    {
+     "threshold": 0.25,
+     "precision": 0.5199,
+     "recall": 0.6364,
+     "f1": 0.5723
+    },
+    {
+     "threshold": 0.3,
+     "precision": 0.5937,
+     "recall": 0.6112,
+     "f1": 0.6023
+    },
+    {
+     "threshold": 0.35,
+     "precision": 0.6589,
+     "recall": 0.583,
+     "f1": 0.6187
+    },
+    {
+     "threshold": 0.4,
+     "precision": 0.715,
+     "recall": 0.545,
+     "f1": 0.6186
+    },
+    {
+     "threshold": 0.45,
+     "precision": 0.7755,
+     "recall": 0.5058,
+     "f1": 0.6122
+    },
+    {
+     "threshold": 0.5,
+     "precision": 0.8345,
+     "recall": 0.4477,
+     "f1": 0.5828
+    },
+    {
+     "threshold": 0.55,
+     "precision": 0.8784,
+     "recall": 0.3824,
+     "f1": 0.5329
+    },
+    {
+     "threshold": 0.6,
+     "precision": 0.9125,
+     "recall": 0.2983,
+     "f1": 0.4497
+    },
+    {
+     "threshold": 0.65,
+     "precision": 0.9267,
+     "recall": 0.216,
+     "f1": 0.3503
+    },
+    {
+     "threshold": 0.7,
+     "precision": 0.9568,
+     "recall": 0.1417,
+     "f1": 0.2468
+    },
+    {
+     "threshold": 0.75,
+     "precision": 0.9512,
+     "recall": 0.0666,
+     "f1": 0.1245
+    },
+    {
+     "threshold": 0.8,
+     "precision": 0.9737,
+     "recall": 0.0158,
+     "f1": 0.0311
+    },
+    {
+     "threshold": 0.85,
+     "precision": 1.0,
+     "recall": 0.0013,
+     "f1": 0.0026
+    }
+   ],
+   "openlane_v2_heldout": {
+    "overall": {
+     "gt": 2071,
+     "tp": 1268,
+     "fp": 431,
+     "fn": 803,
+     "precision": 0.7463,
+     "recall": 0.6123,
+     "f1": 0.6727,
+     "ap50": 0.6466
+    },
+    "width <16": {
+     "gt": 574,
+     "tp": 270,
+     "fp": 203,
+     "fn": 304,
+     "precision": 0.5708,
+     "recall": 0.4704,
+     "f1": 0.5158,
+     "ap50": 0.4572
+    },
+    "width 16-32": {
+     "gt": 775,
+     "tp": 471,
+     "fp": 176,
+     "fn": 304,
+     "precision": 0.728,
+     "recall": 0.6077,
+     "f1": 0.6624,
+     "ap50": 0.6515
+    },
+    "width >=32": {
+     "gt": 722,
+     "tp": 527,
+     "fp": 52,
+     "fn": 195,
+     "precision": 0.9102,
+     "recall": 0.7299,
+     "f1": 0.8101,
+     "ap50": 0.8078
+    },
+    "recall_by_shorter_side (Phase 1 bins)": {
+     "<16": {
+      "tp": 308,
+      "gt": 685,
+      "recall": 0.4496
+     },
+     "16-32": {
+      "tp": 512,
+      "gt": 806,
+      "recall": 0.6352
+     },
+     ">=32": {
+      "tp": 448,
+      "gt": 580,
+      "recall": 0.7724
+     }
+    },
+    "subgroups": {
+     "bright (luma >= 80)": {
+      "gt": 2071,
+      "tp": 1268,
+      "fp": 431,
+      "fn": 803,
+      "precision": 0.7463,
+      "recall": 0.6123,
+      "f1": 0.6727,
+      "ap50": 0.6466
+     },
+     "dark (upper-frame mean luma < 80)": {
+      "gt": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ap50": null
+     },
+     "dense (>= 4 lights)": {
+      "gt": 1676,
+      "tp": 992,
+      "fp": 209,
+      "fn": 684,
+      "precision": 0.826,
+      "recall": 0.5919,
+      "f1": 0.6896,
+      "ap50": 0.6605
+     },
+     "sparse (1-3 lights)": {
+      "gt": 395,
+      "tp": 276,
+      "fp": 222,
+      "fn": 119,
+      "precision": 0.5542,
+      "recall": 0.6987,
+      "f1": 0.6181,
+      "ap50": 0.6661
+     }
+    },
+    "missed_examples": {
+     "count_listed": 400,
+     "width_p50": 13.6,
+     "with_nearby_box_iou_0.1_to_0.5": 164,
+     "examples": [
+      {
+       "frame": "olv2/10014_315974103449927215.jpg",
+       "box": [
+        733.3,
+        981.8,
+        736.9,
+        993.2
+       ],
+       "width": 3.5,
+       "best_iou": 0.164
+      },
+      {
+       "frame": "olv2/10066_315966762949927213.jpg",
+       "box": [
+        805.1,
+        946.0,
+        811.9,
+        961.4
+       ],
+       "width": 6.8,
+       "best_iou": 0.482
+      },
+      {
+       "frame": "olv2/10008_315969525849927212.jpg",
+       "box": [
+        955.2,
+        954.8,
+        963.6,
+        971.4
+       ],
+       "width": 8.5,
+       "best_iou": 0.0
+      },
+      {
+       "frame": "olv2/10008_315969533349927214.jpg",
+       "box": [
+        1011.2,
+        934.4,
+        1020.8,
+        954.3
+       ],
+       "width": 9.6,
+       "best_iou": 0.314
+      },
+      {
+       "frame": "olv2/10027_315969636449927221.jpg",
+       "box": [
+        626.5,
+        898.4,
+        637.9,
+        937.0
+       ],
+       "width": 11.3,
+       "best_iou": 0.147
+      },
+      {
+       "frame": "olv2/10047_315974249649927210.jpg",
+       "box": [
+        1261.0,
+        876.2,
+        1273.3,
+        897.9
+       ],
+       "width": 12.3,
+       "best_iou": 0.29
+      },
+      {
+       "frame": "olv2/10027_315969637949927223.jpg",
+       "box": [
+        604.9,
+        860.8,
+        618.4,
+        904.9
+       ],
+       "width": 13.5,
+       "best_iou": 0.066
+      },
+      {
+       "frame": "olv2/10047_315974249649927210.jpg",
+       "box": [
+        1360.0,
+        846.5,
+        1375.4,
+        873.6
+       ],
+       "width": 15.4,
+       "best_iou": 0.556
+      },
+      {
+       "frame": "olv2/10036_315971023349927215.jpg",
+       "box": [
+        651.1,
+        821.8,
+        668.9,
+        869.7
+       ],
+       "width": 17.8,
+       "best_iou": 0.086
+      },
+      {
+       "frame": "olv2/10067_315974834749927210.jpg",
+       "box": [
+        1441.8,
+        819.5,
+        1462.5,
+        848.7
+       ],
+       "width": 20.7,
+       "best_iou": 0.396
+      },
+      {
+       "frame": "olv2/10027_315969626449927211.jpg",
+       "box": [
+        1153.9,
+        971.7,
+        1178.0,
+        998.0
+       ],
+       "width": 24.1,
+       "best_iou": 0.481
+      },
+      {
+       "frame": "olv2/10008_315969527349927218.jpg",
+       "box": [
+        242.1,
+        748.1,
+        274.8,
+        824.3
+       ],
+       "width": 32.6,
+       "best_iou": 0.634
+      }
+     ]
+    }
+   },
+   "latency": {
+    "frames": 957,
+    "p50_ms": 40.7,
+    "p95_ms": 76.0,
+    "mean_ms": 45.0
+   },
+   "bosch_test": {
+    "overall": {
+     "gt": 1149,
+     "tp": 571,
+     "fp": 368,
+     "fn": 578,
+     "precision": 0.6081,
+     "recall": 0.497,
+     "f1": 0.5469,
+     "ap50": 0.4632
+    },
+    "width <16": {
+     "gt": 877,
+     "tp": 378,
+     "fp": 339,
+     "fn": 499,
+     "precision": 0.5272,
+     "recall": 0.431,
+     "f1": 0.4743,
+     "ap50": 0.3739
+    },
+    "width 16-32": {
+     "gt": 226,
+     "tp": 162,
+     "fp": 25,
+     "fn": 64,
+     "precision": 0.8663,
+     "recall": 0.7168,
+     "f1": 0.7845,
+     "ap50": 0.7488
+    },
+    "width >=32": {
+     "gt": 46,
+     "tp": 31,
+     "fp": 4,
+     "fn": 15,
+     "precision": 0.8857,
+     "recall": 0.6739,
+     "f1": 0.7654,
+     "ap50": 0.7337
+    },
+    "recall_by_shorter_side (Phase 1 bins)": {
+     "<16": {
+      "tp": 378,
+      "gt": 877,
+      "recall": 0.431
+     },
+     "16-32": {
+      "tp": 162,
+      "gt": 228,
+      "recall": 0.7105
+     },
+     ">=32": {
+      "tp": 31,
+      "gt": 44,
+      "recall": 0.7045
+     }
+    },
+    "subgroups": {
+     "bright (luma >= 80)": {
+      "gt": 895,
+      "tp": 489,
+      "fp": 296,
+      "fn": 406,
+      "precision": 0.6229,
+      "recall": 0.5464,
+      "f1": 0.5821,
+      "ap50": 0.5165
+     },
+     "dark (upper-frame mean luma < 80)": {
+      "gt": 254,
+      "tp": 82,
+      "fp": 72,
+      "fn": 172,
+      "precision": 0.5325,
+      "recall": 0.3228,
+      "f1": 0.402,
+      "ap50": 0.2849
+     },
+     "dense (>= 4 lights)": {
+      "gt": 855,
+      "tp": 471,
+      "fp": 265,
+      "fn": 384,
+      "precision": 0.6399,
+      "recall": 0.5509,
+      "f1": 0.5921,
+      "ap50": 0.5234
+     },
+     "group 2017-02-03-11-44-56_los_altos_mountain_view_traffic_lights_bag": {
+      "gt": 1149,
+      "tp": 571,
+      "fp": 368,
+      "fn": 578,
+      "precision": 0.6081,
+      "recall": 0.497,
+      "f1": 0.5469,
+      "ap50": 0.4632
+     },
+     "sparse (1-3 lights)": {
+      "gt": 294,
+      "tp": 100,
+      "fp": 103,
+      "fn": 194,
+      "precision": 0.4926,
+      "recall": 0.3401,
+      "f1": 0.4024,
+      "ap50": 0.2973
+     }
+    }
+   },
+   "lisa_test": {
+    "overall": {
+     "gt": 2827,
+     "tp": 2430,
+     "fp": 557,
+     "fn": 397,
+     "precision": 0.8135,
+     "recall": 0.8596,
+     "f1": 0.8359,
+     "ap50": 0.8224
+    },
+    "width <16": {
+     "gt": 747,
+     "tp": 551,
+     "fp": 309,
+     "fn": 196,
+     "precision": 0.6407,
+     "recall": 0.7376,
+     "f1": 0.6857,
+     "ap50": 0.634
+    },
+    "width 16-32": {
+     "gt": 624,
+     "tp": 525,
+     "fp": 152,
+     "fn": 99,
+     "precision": 0.7755,
+     "recall": 0.8413,
+     "f1": 0.8071,
+     "ap50": 0.7975
+    },
+    "width >=32": {
+     "gt": 1456,
+     "tp": 1354,
+     "fp": 96,
+     "fn": 102,
+     "precision": 0.9338,
+     "recall": 0.9299,
+     "f1": 0.9319,
+     "ap50": 0.901
+    },
+    "recall_by_shorter_side (Phase 1 bins)": {
+     "<16": {
+      "tp": 551,
+      "gt": 747,
+      "recall": 0.7376
+     },
+     "16-32": {
+      "tp": 525,
+      "gt": 628,
+      "recall": 0.836
+     },
+     ">=32": {
+      "tp": 1354,
+      "gt": 1452,
+      "recall": 0.9325
+     }
+    },
+    "subgroups": {
+     "bright (luma >= 80)": {
+      "gt": 1963,
+      "tp": 1716,
+      "fp": 291,
+      "fn": 247,
+      "precision": 0.855,
+      "recall": 0.8742,
+      "f1": 0.8645,
+      "ap50": 0.8321
+     },
+     "dark (upper-frame mean luma < 80)": {
+      "gt": 864,
+      "tp": 714,
+      "fp": 266,
+      "fn": 150,
+      "precision": 0.7286,
+      "recall": 0.8264,
+      "f1": 0.7744,
+      "ap50": 0.7887
+     },
+     "dense (>= 4 lights)": {
+      "gt": 140,
+      "tp": 109,
+      "fp": 28,
+      "fn": 31,
+      "precision": 0.7956,
+      "recall": 0.7786,
+      "f1": 0.787,
+      "ap50": 0.6939
+     },
+     "group dayClip8": {
+      "gt": 1963,
+      "tp": 1716,
+      "fp": 291,
+      "fn": 247,
+      "precision": 0.855,
+      "recall": 0.8742,
+      "f1": 0.8645,
+      "ap50": 0.8321
+     },
+     "group nightClip5": {
+      "gt": 864,
+      "tp": 714,
+      "fp": 266,
+      "fn": 150,
+      "precision": 0.7286,
+      "recall": 0.8264,
+      "f1": 0.7744,
+      "ap50": 0.7887
+     },
+     "sparse (1-3 lights)": {
+      "gt": 2687,
+      "tp": 2321,
+      "fp": 529,
+      "fn": 366,
+      "precision": 0.8144,
+      "recall": 0.8638,
+      "f1": 0.8384,
+      "ap50": 0.8322
+     }
+    }
+   }
+  },
+  "tiled_upper": {
+   "score_threshold_from_val": 0.4,
+   "val_sweep": [
+    {
+     "threshold": 0.05,
+     "precision": 0.1287,
+     "recall": 0.834,
+     "f1": 0.2229
+    },
+    {
+     "threshold": 0.1,
+     "precision": 0.2714,
+     "recall": 0.7985,
+     "f1": 0.4051
+    },
+    {
+     "threshold": 0.15,
+     "precision": 0.3847,
+     "recall": 0.77,
+     "f1": 0.5131
+    },
+    {
+     "threshold": 0.2,
+     "precision": 0.4643,
+     "recall": 0.7439,
+     "f1": 0.5718
+    },
+    {
+     "threshold": 0.25,
+     "precision": 0.5369,
+     "recall": 0.7204,
+     "f1": 0.6153
+    },
+    {
+     "threshold": 0.3,
+     "precision": 0.6013,
+     "recall": 0.697,
+     "f1": 0.6456
+    },
+    {
+     "threshold": 0.35,
+     "precision": 0.6561,
+     "recall": 0.6603,
+     "f1": 0.6582
+    },
+    {
+     "threshold": 0.4,
+     "precision": 0.7173,
+     "recall": 0.6283,
+     "f1": 0.6699
+    },
+    {
+     "threshold": 0.45,
+     "precision": 0.7698,
+     "recall": 0.5809,
+     "f1": 0.6621
+    },
+    {
+     "threshold": 0.5,
+     "precision": 0.8163,
+     "recall": 0.5309,
+     "f1": 0.6434
+    },
+    {
+     "threshold": 0.55,
+     "precision": 0.8603,
+     "recall": 0.4652,
+     "f1": 0.6039
+    },
+    {
+     "threshold": 0.6,
+     "precision": 0.879,
+     "recall": 0.3905,
+     "f1": 0.5408
+    },
+    {
+     "threshold": 0.65,
+     "precision": 0.8913,
+     "recall": 0.2941,
+     "f1": 0.4422
+    },
+    {
+     "threshold": 0.7,
+     "precision": 0.9315,
+     "recall": 0.1972,
+     "f1": 0.3255
+    },
+    {
+     "threshold": 0.75,
+     "precision": 0.9371,
+     "recall": 0.1144,
+     "f1": 0.2039
+    },
+    {
+     "threshold": 0.8,
+     "precision": 0.9651,
+     "recall": 0.0354,
+     "f1": 0.0683
+    },
+    {
+     "threshold": 0.85,
+     "precision": 1.0,
+     "recall": 0.0064,
+     "f1": 0.0127
+    }
+   ],
+   "openlane_v2_heldout": {
+    "overall": {
+     "gt": 2071,
+     "tp": 1430,
+     "fp": 457,
+     "fn": 641,
+     "precision": 0.7578,
+     "recall": 0.6905,
+     "f1": 0.7226,
+     "ap50": 0.723
+    },
+    "width <16": {
+     "gt": 574,
+     "tp": 345,
+     "fp": 170,
+     "fn": 229,
+     "precision": 0.6699,
+     "recall": 0.601,
+     "f1": 0.6336,
+     "ap50": 0.6298
+    },
+    "width 16-32": {
+     "gt": 775,
+     "tp": 560,
+     "fp": 209,
+     "fn": 215,
+     "precision": 0.7282,
+     "recall": 0.7226,
+     "f1": 0.7254,
+     "ap50": 0.7322
+    },
+    "width >=32": {
+     "gt": 722,
+     "tp": 525,
+     "fp": 78,
+     "fn": 197,
+     "precision": 0.8706,
+     "recall": 0.7271,
+     "f1": 0.7925,
+     "ap50": 0.7877
+    },
+    "recall_by_shorter_side (Phase 1 bins)": {
+     "<16": {
+      "tp": 406,
+      "gt": 685,
+      "recall": 0.5927
+     },
+     "16-32": {
+      "tp": 591,
+      "gt": 806,
+      "recall": 0.7333
+     },
+     ">=32": {
+      "tp": 433,
+      "gt": 580,
+      "recall": 0.7466
+     }
+    },
+    "subgroups": {
+     "bright (luma >= 80)": {
+      "gt": 2071,
+      "tp": 1430,
+      "fp": 457,
+      "fn": 641,
+      "precision": 0.7578,
+      "recall": 0.6905,
+      "f1": 0.7226,
+      "ap50": 0.723
+     },
+     "dark (upper-frame mean luma < 80)": {
+      "gt": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ap50": null
+     },
+     "dense (>= 4 lights)": {
+      "gt": 1676,
+      "tp": 1132,
+      "fp": 240,
+      "fn": 544,
+      "precision": 0.8251,
+      "recall": 0.6754,
+      "f1": 0.7428,
+      "ap50": 0.7361
+     },
+     "sparse (1-3 lights)": {
+      "gt": 395,
+      "tp": 298,
+      "fp": 217,
+      "fn": 97,
+      "precision": 0.5786,
+      "recall": 0.7544,
+      "f1": 0.6549,
+      "ap50": 0.7322
+     }
+    },
+    "missed_examples": {
+     "count_listed": 400,
+     "width_p50": 17.8,
+     "with_nearby_box_iou_0.1_to_0.5": 114,
+     "examples": [
+      {
+       "frame": "olv2/10014_315974103449927215.jpg",
+       "box": [
+        733.3,
+        981.8,
+        736.9,
+        993.2
+       ],
+       "width": 3.5,
+       "best_iou": 0.565
+      },
+      {
+       "frame": "olv2/10008_315969524849927223.jpg",
+       "box": [
+        982.2,
+        961.2,
+        989.6,
+        976.7
+       ],
+       "width": 7.4,
+       "best_iou": 0.594
+      },
+      {
+       "frame": "olv2/10008_315969531849927220.jpg",
+       "box": [
+        846.1,
+        954.2,
+        855.4,
+        972.4
+       ],
+       "width": 9.3,
+       "best_iou": 0.744
+      },
+      {
+       "frame": "olv2/10008_315969532849927216.jpg",
+       "box": [
+        944.9,
+        933.7,
+        955.2,
+        953.2
+       ],
+       "width": 10.3,
+       "best_iou": 0.0
+      },
+      {
+       "frame": "olv2/10027_315969635949927223.jpg",
+       "box": [
+        1110.7,
+        963.9,
+        1123.3,
+        984.5
+       ],
+       "width": 12.5,
+       "best_iou": 0.818
+      },
+      {
+       "frame": "olv2/10027_315969637949927223.jpg",
+       "box": [
+        774.6,
+        951.6,
+        788.8,
+        980.1
+       ],
+       "width": 14.2,
+       "best_iou": 0.555
+      },
+      {
+       "frame": "olv2/10036_315971014849927220.jpg",
+       "box": [
+        601.8,
+        812.9,
+        619.6,
+        860.7
+       ],
+       "width": 17.8,
+       "best_iou": 0.707
+      },
+      {
+       "frame": "olv2/10027_315969625949927221.jpg",
+       "box": [
+        545.1,
+        958.2,
+        564.9,
+        986.5
+       ],
+       "width": 19.8,
+       "best_iou": 0.579
+      },
+      {
+       "frame": "olv2/10067_315974836749927213.jpg",
+       "box": [
+        239.0,
+        779.6,
+        262.0,
+        827.2
+       ],
+       "width": 23.0,
+       "best_iou": 0.358
+      },
+      {
+       "frame": "olv2/10027_315969627449927211.jpg",
+       "box": [
+        455.3,
+        929.1,
+        482.5,
+        971.6
+       ],
+       "width": 27.1,
+       "best_iou": 0.407
+      },
+      {
+       "frame": "olv2/10067_315974841249927220.jpg",
+       "box": [
+        133.5,
+        770.5,
+        164.2,
+        830.2
+       ],
+       "width": 30.6,
+       "best_iou": 0.263
+      },
+      {
+       "frame": "olv2/10067_315974836749927213.jpg",
+       "box": [
+        517.2,
+        591.9,
+        562.7,
+        699.1
+       ],
+       "width": 45.5,
+       "best_iou": 0.539
+      }
+     ]
+    }
+   },
+   "latency": {
+    "frames": 957,
+    "p50_ms": 119.7,
+    "p95_ms": 163.6,
+    "mean_ms": 127.4
+   },
+   "bosch_test": {
+    "overall": {
+     "gt": 1149,
+     "tp": 800,
+     "fp": 312,
+     "fn": 349,
+     "precision": 0.7194,
+     "recall": 0.6963,
+     "f1": 0.7077,
+     "ap50": 0.6931
+    },
+    "width <16": {
+     "gt": 877,
+     "tp": 559,
+     "fp": 280,
+     "fn": 318,
+     "precision": 0.6663,
+     "recall": 0.6374,
+     "f1": 0.6515,
+     "ap50": 0.618
+    },
+    "width 16-32": {
+     "gt": 226,
+     "tp": 203,
+     "fp": 25,
+     "fn": 23,
+     "precision": 0.8904,
+     "recall": 0.8982,
+     "f1": 0.8943,
+     "ap50": 0.9302
+    },
+    "width >=32": {
+     "gt": 46,
+     "tp": 38,
+     "fp": 7,
+     "fn": 8,
+     "precision": 0.8444,
+     "recall": 0.8261,
+     "f1": 0.8352,
+     "ap50": 0.8477
+    },
+    "recall_by_shorter_side (Phase 1 bins)": {
+     "<16": {
+      "tp": 559,
+      "gt": 877,
+      "recall": 0.6374
+     },
+     "16-32": {
+      "tp": 203,
+      "gt": 228,
+      "recall": 0.8904
+     },
+     ">=32": {
+      "tp": 38,
+      "gt": 44,
+      "recall": 0.8636
+     }
+    },
+    "subgroups": {
+     "bright (luma >= 80)": {
+      "gt": 895,
+      "tp": 665,
+      "fp": 241,
+      "fn": 230,
+      "precision": 0.734,
+      "recall": 0.743,
+      "f1": 0.7385,
+      "ap50": 0.7437
+     },
+     "dark (upper-frame mean luma < 80)": {
+      "gt": 254,
+      "tp": 135,
+      "fp": 71,
+      "fn": 119,
+      "precision": 0.6553,
+      "recall": 0.5315,
+      "f1": 0.587,
+      "ap50": 0.5143
+     },
+     "dense (>= 4 lights)": {
+      "gt": 855,
+      "tp": 647,
+      "fp": 225,
+      "fn": 208,
+      "precision": 0.742,
+      "recall": 0.7567,
+      "f1": 0.7493,
+      "ap50": 0.7566
+     },
+     "group 2017-02-03-11-44-56_los_altos_mountain_view_traffic_lights_bag": {
+      "gt": 1149,
+      "tp": 800,
+      "fp": 312,
+      "fn": 349,
+      "precision": 0.7194,
+      "recall": 0.6963,
+      "f1": 0.7077,
+      "ap50": 0.6931
+     },
+     "sparse (1-3 lights)": {
+      "gt": 294,
+      "tp": 153,
+      "fp": 87,
+      "fn": 141,
+      "precision": 0.6375,
+      "recall": 0.5204,
+      "f1": 0.573,
+      "ap50": 0.5096
+     }
+    }
+   },
+   "lisa_test": {
+    "overall": {
+     "gt": 2827,
+     "tp": 2512,
+     "fp": 544,
+     "fn": 315,
+     "precision": 0.822,
+     "recall": 0.8886,
+     "f1": 0.854,
+     "ap50": 0.8582
+    },
+    "width <16": {
+     "gt": 747,
+     "tp": 603,
+     "fp": 299,
+     "fn": 144,
+     "precision": 0.6685,
+     "recall": 0.8072,
+     "f1": 0.7314,
+     "ap50": 0.7101
+    },
+    "width 16-32": {
+     "gt": 624,
+     "tp": 532,
+     "fp": 152,
+     "fn": 92,
+     "precision": 0.7778,
+     "recall": 0.8526,
+     "f1": 0.8135,
+     "ap50": 0.7896
+    },
+    "width >=32": {
+     "gt": 1456,
+     "tp": 1377,
+     "fp": 93,
+     "fn": 79,
+     "precision": 0.9367,
+     "recall": 0.9457,
+     "f1": 0.9412,
+     "ap50": 0.9257
+    },
+    "recall_by_shorter_side (Phase 1 bins)": {
+     "<16": {
+      "tp": 603,
+      "gt": 747,
+      "recall": 0.8072
+     },
+     "16-32": {
+      "tp": 532,
+      "gt": 628,
+      "recall": 0.8471
+     },
+     ">=32": {
+      "tp": 1377,
+      "gt": 1452,
+      "recall": 0.9483
+     }
+    },
+    "subgroups": {
+     "bright (luma >= 80)": {
+      "gt": 1963,
+      "tp": 1750,
+      "fp": 280,
+      "fn": 213,
+      "precision": 0.8621,
+      "recall": 0.8915,
+      "f1": 0.8765,
+      "ap50": 0.8588
+     },
+     "dark (upper-frame mean luma < 80)": {
+      "gt": 864,
+      "tp": 762,
+      "fp": 264,
+      "fn": 102,
+      "precision": 0.7427,
+      "recall": 0.8819,
+      "f1": 0.8063,
+      "ap50": 0.8531
+     },
+     "dense (>= 4 lights)": {
+      "gt": 140,
+      "tp": 108,
+      "fp": 57,
+      "fn": 32,
+      "precision": 0.6545,
+      "recall": 0.7714,
+      "f1": 0.7082,
+      "ap50": 0.5996
+     },
+     "group dayClip8": {
+      "gt": 1963,
+      "tp": 1750,
+      "fp": 280,
+      "fn": 213,
+      "precision": 0.8621,
+      "recall": 0.8915,
+      "f1": 0.8765,
+      "ap50": 0.8588
+     },
+     "group nightClip5": {
+      "gt": 864,
+      "tp": 762,
+      "fp": 264,
+      "fn": 102,
+      "precision": 0.7427,
+      "recall": 0.8819,
+      "f1": 0.8063,
+      "ap50": 0.8531
+     },
+     "sparse (1-3 lights)": {
+      "gt": 2687,
+      "tp": 2404,
+      "fp": 487,
+      "fn": 283,
+      "precision": 0.8315,
+      "recall": 0.8947,
+      "f1": 0.862,
+      "ap50": 0.8734
+     }
+    }
+   }
+  }
+ }
+}
