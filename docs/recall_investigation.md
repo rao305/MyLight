@@ -305,3 +305,18 @@ candidate remains isolated from the default artifacts. All 148 tests and
 the repository lint check passed.
 
 [Functional stage-four replay](../benchmarks/results/stage4_replay_smoke.json).
+
+### BDD explicit-marking search
+
+The training-only 300-frame screen produced 202 UNKNOWN, 48 STRAIGHT, 3
+LEFT, 1 RIGHT, and 46 formatting failures. Every formatting failure started
+with an unambiguous literal UNKNOWN, so no additional turn proposals were
+recovered. Review of all four proposed dedicated turns found one clear
+ego-lane left-arrow match, one arrow in an adjacent lane, one wrong-direction
+arrow, and one partially obscured/ambiguous assignment. These observations are
+not independent verified training labels; no location was established, and
+all verified-movement fields remain null. The result confirms that blindly
+pseudo-labeling random BDD images would introduce noise and scarcely increase
+turn coverage.
+
+[Screen summary](../benchmarks/results/bdd_lane_visual_screen.json).
