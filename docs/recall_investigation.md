@@ -164,3 +164,19 @@ The mixed model is an offline candidate, not an on-road replacement. BDD
 daytime precision falls and BDD recall remains too low for driving reliance.
 
 [Complete benchmark results](../benchmarks/results/mixed_domain_detector.json).
+
+### Offline candidate export
+
+The selected mixed checkpoint exported successfully to a static FP32 ONNX
+graph (4 tiles, 736×832 pixels). A 32-frame recorded sample, with LEFT specified
+manually, completed with both the original and candidate detector in the
+existing pipeline. Original: 27 GREEN observations and 5 abstentions;
+candidate: 31 GREEN observations and 1 abstention. Both had `go=false` on
+every frame. The sample is a functional smoke test; no independently verified
+frame-level governing-signal ground truth is available, so fewer abstentions
+do not establish a more accurate or safer result. The CPU timings are
+descriptive, not a controlled speed comparison. No Raspberry Pi test or
+automatic lane promotion has been performed.
+
+[Replay smoke report](../benchmarks/results/mixed_detector_replay_smoke.json).
+The experimental detector is kept separate from the original artifact path.
