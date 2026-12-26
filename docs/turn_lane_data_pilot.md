@@ -78,3 +78,33 @@ diagnostic, not a broad BDD100K score. It confirms that improving only the
 ego-lane classifier would leave severe detection misses in new settings.
 See [results](../benchmarks/results/bdd100k_detection_pilot.json) and
 [runner](../benchmarks/run_bdd_pilot_detection.py). Do not tune on these rows.
+
+## Detector adaptation, first split-aware experiment
+
+A second source, [BDD100K-enriched](https://huggingface.co/datasets/lance-format/BDD100K-enriched),
+offers original train/validation split fields and pixel-space traffic-light
+boxes. We sampled 1,200 official training frames (600 daytime and 600 night),
+200 separate development frames, and 200 evaluation frames from the original
+validation partition, avoiding duplicate image IDs/hashes and common ID
+prefixes between the splits. Prefix separation is **not** geographic
+independence. The data is noncommercial research-only and no images are
+included in the repository.
+
+Using the released MobileNetV3-Large FPN detector weights, we fine-tuned for
+1,000 steps with 512-pixel crops, batch 12, learning rate 2e-4, RTX A5000.
+The fixed 0.4 threshold comparison on 836 annotated boxes yielded:
+
+| Metric | Original | Adapted |
+| --- | ---: | ---: |
+| Overall recall | 137/836 (16.39%) | 398/836 (47.61%) |
+| Night recall | 23/416 (5.53%) | 180/416 (43.27%) |
+| Overall precision | 59.31% | 63.38% |
+| AP50 | 20.81% | 48.40% |
+
+Each model's separately development-selected precision-aware threshold yielded
+6.82% to 40.55% recall, with precision 87.69% to 69.33%. The matched 0.4
+threshold is the clearer comparison because both recall and precision improved.
+These are detector-only pilot results, not a complete intersection system.
+The original-domain regression check and full geographic validation remain
+outstanding. See [raw results](../benchmarks/results/bdd100k_adaptation_stage1.json)
+and [dataset audit](../benchmarks/results/bdd100k_adaptation_data_audit.json).
