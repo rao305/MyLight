@@ -1,0 +1,21 @@
+{
+  "pack_frames": 4604,
+  "matched": 4604,
+  "legacy_transitions": {
+    "STRAIGHT->STRAIGHT": 2402,
+    "LEFT->LEFT": 364,
+    "UNKNOWN->UNKNOWN": 1670,
+    "RIGHT->RIGHT": 168
+  },
+  "strict_transitions": {
+    "STRAIGHT->STRAIGHT": 1549,
+    "LEFT->LEFT": 364,
+    "UNKNOWN->UNKNOWN": 1670,
+    "STRAIGHT->UNKNOWN": 853,
+    "RIGHT->RIGHT": 168
+  },
+  "changed_frames": 853,
+  "changed_location_clusters": 76,
+  "fold_map_sha256": "a36425ca9f5d509e799fbd49190e0253ca7b7b3e9ddc8d7ec927ad0818554d91",
+  "source": "OpenLane-V2 subset_A original annotations and user-released development pack; no heldout rows"
+}

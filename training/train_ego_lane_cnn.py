@@ -209,6 +209,7 @@ def main() -> None:
     ap.add_argument("--hflip", type=int, default=1)
     ap.add_argument("--mode", choices=["cv", "final", "both"], default="cv")
     ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--fold-map", help="Frozen JSON mapping location cluster to CV fold")
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--steps", type=int, default=0)
     ap.add_argument("--bs", type=int, default=48)
@@ -241,7 +242,16 @@ def main() -> None:
     log(f"training support by independent locations: {audit}")
     with open(os.path.join(args.out, "pack_audit.json"), "w") as f:
         json.dump(audit, f, indent=2)
-    folds = assign_folds([r["cluster"] for r in rows], [r["movement"] for r in rows], args.folds)
+    if args.fold_map:
+        with open(args.fold_map) as f:
+            fold_map = json.load(f)
+        folds = np.asarray([fold_map[str(r["cluster"])] for r in rows], dtype=np.int64)
+        if set(folds.tolist()) != set(range(args.folds)):
+            raise ValueError("Frozen fold map does not cover all folds")
+    else:
+        folds = assign_folds(
+            [r["cluster"] for r in rows], [r["movement"] for r in rows], args.folds
+        )
     if args.mode in ("cv", "both"):
         validate_folds(rows, folds, args.folds)
     for f in range(args.folds):
