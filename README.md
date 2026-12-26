@@ -60,6 +60,15 @@ latency has not been measured; [deploy/pi](deploy/pi/README.md) is ready to run 
 
 ![Benchmark summary](docs/figures/benchmark_summary.png)
 
+### Automatic ego lane (`--movement auto`)
+
+`--movement auto` infers the ego lane and its movement from road markings and
+detected signal heads. On the 272 held-out queries it answered 154 (93 correct;
+LEFT recall 24/70, precision 24/33). An optional ConvNeXt-Tiny CNN
+(`MYLIGHT_EGO_LANE_CNN`) finds some RIGHT-only lanes (3/25, was 0/25) but fewer
+LEFT lanes (9/70), so it is not the default. Association stays 242/246 with 3
+wrong-lane greens. Red is never go; right-on-red is caution.
+
 ## Quickstart
 
 ```bash
@@ -68,7 +77,7 @@ uv pip install --python .venv/bin/python -e ".[dev,models]"
 .venv/bin/pytest -q
 
 mylight inspect --input clip_or_frames/
-mylight replay --input clip_or_frames/ --movement left --output-dir replay_out/
+mylight replay --input clip_or_frames/ --movement auto --output-dir replay_out/
 mylight evaluate --records association_records.pkl
 mylight benchmark --input frames/ --precision fp32
 ```

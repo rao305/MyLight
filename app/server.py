@@ -24,6 +24,8 @@ from pydantic import BaseModel
 
 STATIC = Path(__file__).parent / "static"
 NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
+MOVEMENTS = ("straight", "left", "right", "u_turn", "unknown", "auto")
+
 DISCLAIMER = (
     "MyLight is an offline research prototype. Replays and the optional chime are for "
     "recorded clips and stationary bench tests only. It is not a driver-assistance system "
@@ -70,6 +72,12 @@ def index() -> FileResponse:
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok", "mode": "offline replay only", "replay_root": str(replay_root())}
+
+
+@app.get("/api/movements")
+def movements() -> dict:
+    """Movement choices for a replay. "auto" infers the ego lane and its movement."""
+    return {"movements": list(MOVEMENTS), "manual_override": True}
 
 
 @app.get("/api/disclaimer")
@@ -198,6 +206,8 @@ def run_replay_endpoint(req: ReplayRequest) -> dict:
         raise HTTPException(400, "invalid replay name")
     if not os.path.exists(req.input):
         raise HTTPException(400, "input not found")
+    if req.movement.lower() not in MOVEMENTS:
+        raise HTTPException(400, f"movement must be one of {', '.join(MOVEMENTS)}")
     from mylight.inference.pipeline import MyLightPipeline
     from mylight.replay.runner import load_lane_contexts, run_replay
 

@@ -37,6 +37,7 @@ def crop_box(result: dict, width: int, height: int, roi: tuple | None) -> tuple[
 
 
 def _panel(image, result, which, roi, out_w):
+    full_h, full_w = image.shape[:2]
     x0, y0, x1, y1 = roi
     view = image[y0:y1, x0:x1].copy()
     scale = out_w / view.shape[1]
@@ -69,7 +70,24 @@ def _panel(image, result, which, roi, out_w):
                 col,
                 outline=True,
             )
+    if which == "mylight" and result.get("lane_bounds"):
+        _draw_lane_bounds(view, result["lane_bounds"], roi, scale, full_w, full_h)
     return view
+
+
+def _draw_lane_bounds(view, bounds: dict, roi, scale: float, full_w: int, full_h: int) -> None:
+    """Draw the detected ego-lane boundaries (normalised frame coordinates)."""
+    x0, y0, _, _ = roi
+    w_full, h_full = full_w, full_h
+    for side, col in (("left", (255, 200, 0)), ("right", (255, 200, 0))):
+        pts = bounds.get(side) or []
+        pix = [
+            (round((px * w_full - x0) * scale), round((py * h_full - y0) * scale)) for px, py in pts
+        ]
+        for a, b in zip(pix[:-1], pix[1:], strict=False):
+            cv2.line(view, a, b, col, 2, cv2.LINE_AA)
+        for q in pix:
+            cv2.circle(view, q, 3, col, -1, cv2.LINE_AA)
 
 
 def render_side_by_side(
@@ -90,6 +108,14 @@ def render_side_by_side(
     canvas[header_h : header_h + ph, :panel_width] = left
     canvas[header_h : header_h + ph, panel_width + gap :] = right
     mv = result.get("movement", "UNKNOWN")
+    if result.get("movement_mode") == "AUTO":
+        conf = result.get("ego_lane_confidence")
+        reason = result.get("ego_lane_abstention_reason")
+        mv = f"auto: {mv}"
+        if conf is not None:
+            mv += f" ({conf:.2f})"
+        if reason:
+            mv += f" [{reason}]"
     for k, (name, ans) in enumerate(
         (
             ("Baseline A: any green", result["baseline_a"]),
@@ -99,7 +125,8 @@ def render_side_by_side(
         x = k * (panel_width + gap) + 12
         _text(canvas, name, (x, 26), 0.65)
         label, col = _answer_label(ans)
-        _text(canvas, f"{mv.lower()} lane -> {label}", (x, 58), 0.8, col, 2)
+        text = f"{mv.lower()} lane -> {label}"
+        _text(canvas, text, (x, 58), 0.55 if len(text) > 34 else 0.8, col, 2)
         if k == 1:
             conf = ans.get("confidence")
             detail = ans.get("reason", "")

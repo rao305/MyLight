@@ -17,6 +17,18 @@
       <button id="play">Play</button>
       <input id="slider" type="range" min="0" max="0" value="0">
       <span id="frame-label">-</span>
+      <label>Movement
+        <select id="movement">
+          <option value="auto">auto (infer ego lane)</option>
+          <option value="straight">straight</option>
+          <option value="left">left</option>
+          <option value="right">right</option>
+          <option value="u_turn">u-turn</option>
+          <option value="unknown" selected>unknown</option>
+        </select>
+      </label>
+      <input id="replay-input" placeholder="clip or frames folder for a new replay">
+      <button id="run-replay">Run replay</button>
       <label class="chime"><input id="chime" type="checkbox"> simulated chime on MyLight GREEN
         (offline replay / stationary bench only)</label>
     </section>
@@ -27,6 +39,7 @@
       <div class="card"><h2>Baseline A: any green</h2><p id="a-answer" class="answer"></p><p id="a-reason" class="reason"></p></div>
       <div class="card"><h2>Baseline B: nearest/plausible</h2><p id="b-answer" class="answer"></p><p id="b-reason" class="reason"></p></div>
       <div class="card highlight"><h2>MyLight: lane-aware</h2><p id="m-answer" class="answer"></p><p id="m-reason" class="reason"></p></div>
+      <div class="card"><h2>Ego lane</h2><p id="ego-movement" class="answer"></p><p id="ego-detail" class="reason"></p></div>
       <div class="card"><h2>Per-stage CPU latency (ms)</h2><div id="latency"></div></div>
     </section>
     <section class="timeline">
