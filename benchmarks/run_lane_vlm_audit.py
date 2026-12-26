@@ -81,8 +81,10 @@ def main():
         a.out.write_text(
             json.dumps(
                 {
-                    "scope": ("one frame per class/location from corrected development set; "
-                              "topology and visible-marking labels may disagree; not ground truth"),
+                    "scope": (
+                        "one frame per class/location from corrected development set; "
+                        "topology and visible-marking labels may disagree; not ground truth"
+                    ),
                     "model": MODEL,
                     "revision": a.revision,
                     "prompt": PROMPT,

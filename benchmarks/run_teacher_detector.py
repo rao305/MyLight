@@ -131,8 +131,9 @@ def main():
     old_test = json.loads((a.pack / "heldout.json").read_text())
     report = {
         "model": a.model,
-        "scope": ("offline diagnostic rerun on previous mixed-domain test; "
-                  "not new independent holdout"),
+        "scope": (
+            "offline diagnostic rerun on previous mixed-domain test; not new independent holdout"
+        ),
         "variants": {},
     }
     for key, fn in (("full", infer), ("tiled", tiled)):

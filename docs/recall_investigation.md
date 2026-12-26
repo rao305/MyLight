@@ -217,3 +217,19 @@ attribute any improvement to zoom alone. The new evaluation does not
 establish geographic independence.
 
 [RF-DETR raw diagnostic](../benchmarks/results/rfdetr_large_diagnostic.json).
+
+A second independent pretrained reference, torchvision Faster R-CNN
+ResNet-50 FPN V2 (COCO weights), selected 640-pixel tiles and score threshold
+0.60 on the same development frames. Neither full nor tiled mode met the
+dual-domain precision floor. Diagnostic BDD recall was 44.3%, precision
+58.7%, AP50 0.4223; LISA recall 58.9%, precision 45.9%, AP50 0.5080.
+Of 666 missed BDD boxes, 334 were poorly localized, 236 had a suitable
+candidate below threshold, and 96 had no nearby candidate. At fixed
+threshold 0.40, BDD recall was 49.6%, but precision fell to 49.5%; the
+mixed MyLight checkpoint had 49.0% recall at 62.0% precision. Both generic
+COCO models show a domain-specific localization/confidence problem and
+neither is an appropriate replacement. The point of the comparison is
+diagnosis, not a claim of outperforming either architecture after task-specific
+fine-tuning.
+
+[Full Faster R-CNN diagnostic](../benchmarks/results/fasterrcnn_diagnostic.json).
