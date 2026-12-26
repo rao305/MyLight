@@ -53,6 +53,31 @@ def hog_features(images: list[np.ndarray]) -> np.ndarray:
     )
 
 
+class LinearMarkingClassifier:
+    """Portable linear head with scaler folded into weights, no pickle."""
+
+    def __init__(self, weights, bias, classes):
+        self.weights = np.asarray(weights, dtype=np.float32)
+        self.bias = np.asarray(bias, dtype=np.float32)
+        self.classes_ = np.asarray(classes)
+        if self.weights.ndim != 2 or self.weights.shape[0] != len(ARROW_CLASSES):
+            raise ValueError("Invalid marking weights")
+        if self.bias.shape != (len(ARROW_CLASSES),) or list(self.classes_) != list(
+            range(len(ARROW_CLASSES))
+        ):
+            raise ValueError("Invalid marking bias/class order")
+        if not np.isfinite(self.weights).all() or not np.isfinite(self.bias).all():
+            raise ValueError("Non-finite marking weights")
+
+    @classmethod
+    def load(cls, path):
+        with np.load(path, allow_pickle=False) as data:
+            return cls(data["weights"], data["bias"], data["classes"])
+
+    def decision_function(self, x):
+        return np.asarray(x, dtype=np.float32) @ self.weights.T + self.bias
+
+
 @dataclass(frozen=True)
 class MarkingEvidence:
     box: tuple[float, float, float, float]
