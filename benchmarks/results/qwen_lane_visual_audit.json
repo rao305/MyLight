@@ -1,0 +1,390 @@
+{
+  "scope": "one frame per class/location from corrected development set; topology and visible-marking labels may disagree; not ground truth",
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "prompt": "Look at the lane occupied by the camera vehicle, not adjacent lanes.\nWhat movement is EXPLICITLY indicated by visible road arrows or lane-specific signs?\nReport LEFT, RIGHT, STRAIGHT, MULTIPLE, or UNKNOWN. If markings/signs are missing,\nunreadable, ambiguous, or for another lane, answer UNKNOWN. Do not infer from\nother cars, green lights, or what a driver might choose. This is offline image\nannotation, not advice on whether to drive. Respond using one line:\nLABEL: <label>; EVIDENCE: <visible marking or why unknown>.",
+  "rows": [
+    {
+      "file": "images/00035.jpg",
+      "cluster": "t00019",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.9776307970169
+    },
+    {
+      "file": "images/02509.jpg",
+      "cluster": "t00037",
+      "movement": "LEFT",
+      "prediction": "LEFT",
+      "response": "LABEL: LEFT; EVIDENCE: A white left-turn arrow is painted on the road surface in the lane directly ahead of the camera vehicle.\n",
+      "seconds": 1.4767194330052007
+    },
+    {
+      "file": "images/03131.jpg",
+      "cluster": "t00045",
+      "movement": "LEFT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: The lane the camera vehicle is in has a white arrow painted on the road surface pointing straight ahead, explicitly indicating that traffic in this lane must proceed straight.\n",
+      "seconds": 1.9501548469997942
+    },
+    {
+      "file": "images/03632.jpg",
+      "cluster": "t00071",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.3012970210111234
+    },
+    {
+      "file": "images/01522.jpg",
+      "cluster": "t00092",
+      "movement": "LEFT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: A straight arrow is visible in the lane directly ahead of the camera vehicle, indicating that traffic in this lane should proceed straight.\n",
+      "seconds": 1.7416408299759496
+    },
+    {
+      "file": "images/00544.jpg",
+      "cluster": "t00117",
+      "movement": "LEFT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: The lane the camera vehicle is in has a visible white arrow painted on the road surface pointing straight ahead, indicating that traffic in this lane must proceed straight.\n",
+      "seconds": 1.9650434700015467
+    },
+    {
+      "file": "images/03927.jpg",
+      "cluster": "t00142",
+      "movement": "LEFT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: A white arrow painted on the road surface in the camera vehicle\u2019s lane points straight ahead.\n",
+      "seconds": 1.4378574510046747
+    },
+    {
+      "file": "images/02283.jpg",
+      "cluster": "t00194",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.4006546789896674
+    },
+    {
+      "file": "images/01094.jpg",
+      "cluster": "t00199",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2966344890010078
+    },
+    {
+      "file": "images/01145.jpg",
+      "cluster": "t00206",
+      "movement": "LEFT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: The lane the camera vehicle occupies has a visible white arrow painted on the road surface pointing straight ahead.\n",
+      "seconds": 1.4858394190086983
+    },
+    {
+      "file": "images/01645.jpg",
+      "cluster": "t00318",
+      "movement": "LEFT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: A white straight arrow is painted on the road surface in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.4393419320113026
+    },
+    {
+      "file": "images/01581.jpg",
+      "cluster": "t00389",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3646980090124998
+    },
+    {
+      "file": "images/01298.jpg",
+      "cluster": "t00394",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3514775180083234
+    },
+    {
+      "file": "images/03088.jpg",
+      "cluster": "t00401",
+      "movement": "LEFT",
+      "prediction": "LEFT",
+      "response": "LABEL: LEFT; EVIDENCE: A large white left-turn arrow is painted on the road surface in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.4537547579966486
+    },
+    {
+      "file": "images/02020.jpg",
+      "cluster": "t00406",
+      "movement": "LEFT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: A white straight-ahead arrow is painted on the road surface in the lane directly ahead of the camera vehicle.\n",
+      "seconds": 1.5147446900082286
+    },
+    {
+      "file": "images/01715.jpg",
+      "cluster": "t00424",
+      "movement": "LEFT",
+      "prediction": "LEFT",
+      "response": "LABEL: LEFT; EVIDENCE: A white left-turn arrow is painted on the road surface in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3825960050162394
+    },
+    {
+      "file": "images/03431.jpg",
+      "cluster": "t00473",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.349828576989239
+    },
+    {
+      "file": "images/02243.jpg",
+      "cluster": "t00582",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle\u2019s lane.\n",
+      "seconds": 1.2767874749843031
+    },
+    {
+      "file": "images/03198.jpg",
+      "cluster": "t00635",
+      "movement": "LEFT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3770046469871886
+    },
+    {
+      "file": "images/01445.jpg",
+      "cluster": "t00100",
+      "movement": "RIGHT",
+      "prediction": "RIGHT",
+      "response": "LABEL: RIGHT; EVIDENCE: A large white right-turn arrow is painted on the road surface in the lane directly ahead of the camera vehicle.\n",
+      "seconds": 1.499258871015627
+    },
+    {
+      "file": "images/00441.jpg",
+      "cluster": "t00103",
+      "movement": "RIGHT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: A white arrow painted on the road surface in the camera vehicle\u2019s lane points straight ahead.\n",
+      "seconds": 1.394093678012723
+    },
+    {
+      "file": "images/01044.jpg",
+      "cluster": "t00193",
+      "movement": "RIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3452495230012573
+    },
+    {
+      "file": "images/02044.jpg",
+      "cluster": "t00234",
+      "movement": "RIGHT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: The word \"ONLY\" is painted on the road surface in the lane occupied by the camera vehicle, indicating that traffic in this lane must proceed straight ahead.\n",
+      "seconds": 1.9132544239982963
+    },
+    {
+      "file": "images/01552.jpg",
+      "cluster": "t00318",
+      "movement": "RIGHT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: A white arrow painted on the road surface in the camera vehicle's lane points straight ahead.\n",
+      "seconds": 1.386886869004229
+    },
+    {
+      "file": "images/00573.jpg",
+      "cluster": "t00394",
+      "movement": "RIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.352365462022135
+    },
+    {
+      "file": "images/02058.jpg",
+      "cluster": "t00417",
+      "movement": "RIGHT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: A straight arrow is painted on the road surface in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3930232340062503
+    },
+    {
+      "file": "images/03168.jpg",
+      "cluster": "t00685",
+      "movement": "RIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.361377519002417
+    },
+    {
+      "file": "images/04413.jpg",
+      "cluster": "t00019",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2846129090175964
+    },
+    {
+      "file": "images/00087.jpg",
+      "cluster": "t00031",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.261685323988786
+    },
+    {
+      "file": "images/02500.jpg",
+      "cluster": "t00037",
+      "movement": "STRAIGHT",
+      "prediction": "STRAIGHT",
+      "response": "LABEL: STRAIGHT; EVIDENCE: white arrow painted on the road surface in the camera vehicle\u2019s lane points straight ahead.\n",
+      "seconds": 1.36221092499909
+    },
+    {
+      "file": "images/00133.jpg",
+      "cluster": "t00042",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2870307750126813
+    },
+    {
+      "file": "images/00164.jpg",
+      "cluster": "t00043",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2860066809807904
+    },
+    {
+      "file": "images/02336.jpg",
+      "cluster": "t00045",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.287401633016998
+    },
+    {
+      "file": "images/00215.jpg",
+      "cluster": "t00054",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3603790549968835
+    },
+    {
+      "file": "images/02436.jpg",
+      "cluster": "t00061",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.360117567004636
+    },
+    {
+      "file": "images/03626.jpg",
+      "cluster": "t00071",
+      "movement": "STRAIGHT",
+      "prediction": "LEFT",
+      "response": "LABEL: LEFT; EVIDENCE: A large purple arrow painted on the road surface in the camera vehicle's lane points to the left.\n",
+      "seconds": 1.4058148490148596
+    },
+    {
+      "file": "images/00287.jpg",
+      "cluster": "t00072",
+      "movement": "STRAIGHT",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3606889929797035
+    },
+    {
+      "file": "images/04407.jpg",
+      "cluster": "t00019",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.389430474024266
+    },
+    {
+      "file": "images/04334.jpg",
+      "cluster": "t00031",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2887891249847598
+    },
+    {
+      "file": "images/04157.jpg",
+      "cluster": "t00037",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2959032030194066
+    },
+    {
+      "file": "images/00111.jpg",
+      "cluster": "t00038",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.394007597991731
+    },
+    {
+      "file": "images/00129.jpg",
+      "cluster": "t00042",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2926688709994778
+    },
+    {
+      "file": "images/00150.jpg",
+      "cluster": "t00043",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.3092566349951085
+    },
+    {
+      "file": "images/02340.jpg",
+      "cluster": "t00045",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2947607999958564
+    },
+    {
+      "file": "images/00195.jpg",
+      "cluster": "t00050",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.304504822997842
+    },
+    {
+      "file": "images/00208.jpg",
+      "cluster": "t00054",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the lane occupied by the camera vehicle.\n",
+      "seconds": 1.3732969390111975
+    },
+    {
+      "file": "images/01176.jpg",
+      "cluster": "t00061",
+      "movement": "UNKNOWN",
+      "prediction": "UNKNOWN",
+      "response": "LABEL: UNKNOWN; EVIDENCE: No visible road arrows or lane-specific signs are present in the camera vehicle's lane.\n",
+      "seconds": 1.2842588610074017
+    }
+  ],
+  "counts": {
+    "UNKNOWN": 30,
+    "LEFT": 4,
+    "STRAIGHT": 12,
+    "RIGHT": 1
+  }
+}
