@@ -81,10 +81,17 @@ def load_crops(path, names):
 
 
 def hog_features(images):
-    hog = cv2.HOGDescriptor((96, 96), (16, 16), (8, 8), (8, 8), 9)
+    from skimage.feature import hog
+
     return np.stack(
         [
-            hog.compute(cv2.cvtColor(cv2.resize(x, (96, 96)), cv2.COLOR_RGB2GRAY)).reshape(-1)
+            hog(
+                cv2.cvtColor(cv2.resize(x, (96, 96)), cv2.COLOR_RGB2GRAY),
+                orientations=9,
+                pixels_per_cell=(8, 8),
+                cells_per_block=(2, 2),
+                block_norm="L2-Hys",
+            )
             for x in images
         ]
     )
