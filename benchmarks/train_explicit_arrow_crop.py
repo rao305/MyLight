@@ -141,6 +141,7 @@ def main():
     p.add_argument("--archives", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--ridge-only", action="store_true", help="Fast linear head for frozen features")
+    p.add_argument("--hog-only", action="store_true", help="Reproduce portable HOG baseline")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     train_zip, test_zip = (a.archives / f"{s}.zip" for s in ("train", "test"))
@@ -195,6 +196,8 @@ def main():
         if a.ridge_only
         else (("HOG_SVM", hog_features), ("ResNet50_SVM", resnet_features))
     )
+    if a.hog_only:
+        candidates_to_run = (("HOG_SVM", hog_features),)
     for name, feature in candidates_to_run:
         x = {k: feature(v[0]) for k, v in packs.items()}
         candidates = []
@@ -221,10 +224,9 @@ def main():
         }
         print(name, "val", val["macro_f1"], "test", test["macro_f1"], flush=True)
         (a.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-        if name.startswith("ResNet50"):
-            import joblib
+        import joblib
 
-            joblib.dump(model, a.out / "arrow_classifier.joblib")
+        joblib.dump(model, a.out / (name + "_arrow_classifier.joblib"))
 
 
 if __name__ == "__main__":
