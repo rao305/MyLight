@@ -1,99 +1,66 @@
 # MyLight
 
-Offline lane-aware traffic signal recognition (research prototype).
+**Lane-aware traffic signal research, built for offline computer vision.**
 
-A driver in a left-turn lane can face a red arrow while the through lanes beside it
-have a green light. A recognizer that reacts to any green in view gets this wrong.
-MyLight asks which signal head governs the ego lane and its intended movement, what
-state that head is in, and whether there is enough evidence to answer at all.
+A green light in the next lane is not necessarily your green light. MyLight explores how a perception system can distinguish signals, recognize painted turn arrows, and abstain when it cannot establish lane ownership.
 
-MyLight does not control a vehicle and must not be used to decide whether to proceed
-through an intersection.
+**95.8% painted-arrow detection recall** · 83.0% correct direction recall on held-out CeyMo.
 
-![Baseline any-green vs MyLight on a held-out left-turn conflict](docs/figures/demo_side_by_side.gif)
+[Benchmark](#benchmark) · [Try the model](#run-locally) · [Technical report](docs/explicit_arrow_research.md)
 
-## How it works
+![CeyMo full-image benchmark: 95.8% painted-arrow detection recall and 83.0% recall with correct direction](docs/figures/arrow_benchmark.svg)
 
-```mermaid
-flowchart LR
-    A[Front camera frame] --> B[Tiled upper-frame detector]
-    B --> C[Signal tracker]
-    C --> D[Colour / shape / direction classifier]
-    D --> E[Temporal state: steady, flashing, transition]
-    F[Ego lane and intended movement] --> G[Lane-to-signal pair scorer]
-    E --> G
-    G --> H{Enough evidence?}
-    H -->|yes| I[Governing signal state]
-    H -->|no| J[Abstain: UNKNOWN]
-```
+## Demo
 
-## Results
+![Recorded intersection replay comparing any-green detection against lane-aware signal association](docs/figures/demo_side_by_side.gif)
 
-Held-out OpenLane-V2 subset A split, location-disjoint, 272 scored ego-lane queries,
-end to end (detector + classifier + association):
+*Earlier recorded intersection replay: an adjacent through lane has a green light while the left-turn lane faces a red arrow. The association demo is not the new arrow detector's benchmark.*
 
-| Method | Coverage | Correct / answered | Wrong-lane green |
-| --- | --- | --- | --- |
-| A: generic any-green | 270/272 | 250/270 | 18 |
-| B: nearest/plausible heuristic | 162/272 | 150/162 | 3 |
-| MyLight learned association | 246/272 | 242/246 | 3 |
-| MyLight at B's coverage (val-tuned) | 208/272 | 208/208 | 0 |
+## Benchmark
 
-All 18 conflict queries come from one intersection, and the decision rule was revised
-after inspecting held-out failures, so treat these numbers as optimistic. See
-[docs/report.md](docs/report.md).
+The latest experiment trains a MobileNetV3-FPN localizer on road-marking annotations and combines it with a lightweight HOG/linear direction classifier. The ONNX localizer and NumPy-based direction head run offline on CPU.
 
-| Perception (held-out) | Result |
-| --- | --- |
-| Detector, tiled upper frame | P 1430/1887, R 1430/2071, AP@0.5 0.723 |
-| Classifier colour, ground-truth crops | 971/1003 at coverage, 1 red read as green |
+| Held-out CeyMo · 788 images | Precision | Recall |
+| --- | ---: | ---: |
+| Painted arrow localization | 88.8% | **95.8%** (547/571) |
+| Localization + correct direction | 81.9% | **83.0%** (474/571) |
 
-| ONNX Runtime CPU, x86-64 desktop | FP32 | "INT8" |
-| --- | --- | --- |
-| Pipeline total p50 / p95 (ms) | 112.7 / 131.9 | 118.2 / 136.2 |
-| FPS | 8.7 | 8.4 |
+Localization AP50: **96.4%**. IoU ≥ 0.5; checkpoint and thresholds selected on development data. See the [frozen benchmark](benchmarks/results/ceymo_full_frame_arrow.json) and [per-direction breakdown](docs/explicit_arrow_research.md#frozen-full-frame-results).
 
-Every INT8 variant lost more than 1 point of accuracy (best detector AP@0.5 0.695 vs
-0.723; best classifier colour 0.955 vs 0.968), so the INT8 pipeline keeps the FP32
-models. PyTorch and ONNX FP32 agree (classifier argmax agreement 1.0). Raspberry Pi 5
-latency has not been measured; [deploy/pi](deploy/pi/README.md) is ready to run on a Pi.
+Earlier signal-association research reduced wrong-lane green classifications from 18 to 3 on 272 OpenLane-V2 queries. All 18 original conflicts came from one intersection, and the rule was revised after inspecting held-out failures, so that result is exploratory. [Full association report](docs/report.md).
 
-![Benchmark summary](docs/figures/benchmark_summary.png)
+## Architecture
 
-### Automatic ego lane (`--movement auto`)
+- **Signal perception:** tiled detection → color/shape/direction classification → temporal tracking.
+- **Lane evidence:** separate arrow localization → direction classification → observed lane-boundary check.
+- **Association research:** score lane-to-signal evidence; abstain on ambiguity.
 
-`--movement auto` infers the ego lane and its movement from road markings and
-detected signal heads. On the 272 held-out queries it answered 154 (93 correct;
-LEFT recall 24/70, precision 24/33). An optional ConvNeXt-Tiny CNN
-(`MYLIGHT_EGO_LANE_CNN`) finds some RIGHT-only lanes (3/25, was 0/25) but fewer
-LEFT lanes (9/70), so it is not the default. Association stays 242/246 with 3
-wrong-lane greens. Red is never go; right-on-red is caution.
+The explicit arrow experiment remains separate from the original signal-association pipeline. Explore the [detector](src/mylight/perception/detector_model.py), [marking evidence](src/mylight/perception/road_arrow.py), and [training](training/train_ceymo_arrow_detector.py).
 
-## Quickstart
+## Run locally
+
+Python 3.12 · ONNX Runtime · no GPU required for the saved-image inspector.
 
 ```bash
+git clone https://github.com/rao305/MyLight.git
+cd MyLight
 uv venv .venv --python 3.12
-uv pip install --python .venv/bin/python -e ".[dev,models]"
-.venv/bin/pytest -q
-
-mylight inspect --input clip_or_frames/
-mylight replay --input clip_or_frames/ --movement auto --output-dir replay_out/
-mylight evaluate --records association_records.pkl
-mylight benchmark --input frames/ --precision fp32
+source .venv/bin/activate
+uv pip install -e ".[road-arrow]"
+mkdir -p models/arrow
+curl -fL https://github.com/rao305/MyLight/releases/download/v0.1.0-artifacts/MyLight-explicit-arrow-onnx.tar.gz | tar -xz -C models/arrow
+python benchmarks/replay_road_arrows.py --image saved-frame.jpg \
+  --detector models/arrow/arrow-detector.onnx \
+  --classifier models/arrow/arrow_linear.npz \
+  --report models/arrow/arrow-results/report.json --output inspection
 ```
 
-Trained weights and datasets are not included. `replay`, `evaluate` and `benchmark`
-need the exported models under `training/artifacts/`.
+Supply a saved road image. Outputs: annotated JPEG and JSON; ownership is unknown without observed bounds.
 
-## Documentation
+## Project status
 
-- [Technical report](docs/report.md)
-- [Data sources and licences](docs/data_and_licenses.md)
-- [Phase 1 feasibility](docs/phase1_feasibility.md)
-- [Detector and classifier model cards](docs/phase2_3_models.md)
+Offline prototype and benchmark complete. Left-turn and combined-arrow recall remain weaker; US lane-to-signal ownership and Raspberry Pi performance are unverified. **Not a driving aid or permission to proceed.**
 
-## Licences and attribution
+[Recall investigation](docs/recall_investigation.md) · [Original model cards](docs/phase2_3_models.md) · [Data and licenses](docs/data_and_licenses.md) · [MIT license](LICENSE)
 
-Code is MIT licensed. OpenLane-V2, Argoverse 2 sensor data and LISA Traffic Light are
-CC BY-NC-SA 4.0; Bosch Small Traffic Lights is non-commercial. The MobileNetV3
-backbones come from torchvision (BSD-3-Clause). ONNX Runtime is MIT licensed.
+Road-marking data: [CeyMo](https://github.com/oshadajay/CeyMo), Jayasinghe et al. (WACV 2022).
