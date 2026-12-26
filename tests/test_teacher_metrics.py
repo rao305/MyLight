@@ -1,6 +1,5 @@
 import cv2
 import numpy as np
-
 from benchmarks.run_teacher_detector import evaluate
 
 
