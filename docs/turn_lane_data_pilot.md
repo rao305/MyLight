@@ -65,3 +65,16 @@ downloading images or renting a GPU. Keep source and location provenance,
 validate lane movement visually, and hold out entire intersections before
 training. Do not substitute camera orientation, vehicle motion, or red/green
 coincidence for governing-lane labels. 
+
+## Detection-only external-domain check
+
+The existing released FP32 ONNX detectors ran on all 48 frozen BDD frames
+using the original thresholds, IoU ≥ 0.5, four CPU threads and all labeled
+traffic-light boxes (including occluded boxes). Full-frame recall was 59/269
+(21.9%) at 62.1% precision; tiled recall was 62/269 (23.0%) at 68.9% precision.
+The source annotation conventions may differ from the original detector
+training set. This small deliberately difficult sample is a domain-shift
+diagnostic, not a broad BDD100K score. It confirms that improving only the
+ego-lane classifier would leave severe detection misses in new settings.
+See [results](../benchmarks/results/bdd100k_detection_pilot.json) and
+[runner](../benchmarks/run_bdd_pilot_detection.py). Do not tune on these rows.
