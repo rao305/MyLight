@@ -108,3 +108,12 @@ These are detector-only pilot results, not a complete intersection system.
 The original-domain regression check and full geographic validation remain
 outstanding. See [raw results](../benchmarks/results/bdd100k_adaptation_stage1.json)
 and [dataset audit](../benchmarks/results/bdd100k_adaptation_data_audit.json).
+
+A regression check on evenly spaced frames from the previously used LISA
+dayClip8 and nightClip5 test sequences caught severe forgetting. At 0.4, 200
+frames (384 boxes), the original model was 88.0% recall / 77.2% precision
+versus the first adapted model's 62.8% recall / 41.8% precision. Night recall
+fell from 89.4% to 45.2%. These clips are not fresh held-out locations and
+were not used to adapt the model. The BDD-only checkpoint is therefore
+**not a replacement** for the original detector. See
+[LISA regression](../benchmarks/results/lisa_adaptation_stage1_regression.json).
