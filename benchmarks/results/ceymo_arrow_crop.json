@@ -1,0 +1,431 @@
+{
+  "scope": "CeyMo annotated marking crops (oracle crop); Sri Lanka, not US ego movement, no deployment",
+  "classes": [
+    "left_arrow",
+    "right_arrow",
+    "straight_arrow",
+    "straight_left_arrow",
+    "straight_right_arrow",
+    "other"
+  ],
+  "excluded_overlap_filename_groups": [
+    "419",
+    "780",
+    "879",
+    "880",
+    "940"
+  ],
+  "split_rule": "Official test; exclude shared numeric stems from training; group validation by numeric stem",
+  "split_image_counts": {
+    "train": 1790,
+    "validation": 296,
+    "test": 788
+  },
+  "archive_sha256": {
+    "train.zip": "68ca45aec220c0eec25381ea48fbb5d0246d11fb153ffeb27cbeff809a3c451a",
+    "test.zip": "c6c32e428d2934e08acd4b6f69e66109086901873f4d4fb2a610e177235252d3"
+  },
+  "models": {
+    "HOG_SVM": {
+      "C": 0.01,
+      "validation": {
+        "accuracy": 0.9516728624535316,
+        "macro_f1": 0.8325456822225341,
+        "classes": {
+          "left_arrow": {
+            "precision": 1.0,
+            "recall": 0.6956521739130435,
+            "f1-score": 0.8205128205128205,
+            "support": 23.0
+          },
+          "right_arrow": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8,
+            "f1-score": 0.8275862068965517,
+            "support": 30.0
+          },
+          "straight_arrow": {
+            "precision": 0.9015544041450777,
+            "recall": 0.9775280898876404,
+            "f1-score": 0.9380053908355795,
+            "support": 178.0
+          },
+          "straight_left_arrow": {
+            "precision": 1.0,
+            "recall": 0.8518518518518519,
+            "f1-score": 0.92,
+            "support": 27.0
+          },
+          "straight_right_arrow": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 3.0
+          },
+          "other": {
+            "precision": 0.9891696750902527,
+            "recall": 0.9891696750902527,
+            "f1-score": 0.9891696750902527,
+            "support": 277.0
+          }
+        },
+        "confusion": [
+          [
+            16,
+            0,
+            6,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            24,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            174,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            4,
+            23,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            0,
+            274
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9556650246305419,
+        "macro_f1": 0.8488025212272016,
+        "classes": {
+          "left_arrow": {
+            "precision": 0.9,
+            "recall": 0.8181818181818182,
+            "f1-score": 0.8571428571428571,
+            "support": 44.0
+          },
+          "right_arrow": {
+            "precision": 0.956989247311828,
+            "recall": 0.967391304347826,
+            "f1-score": 0.9621621621621622,
+            "support": 92.0
+          },
+          "straight_arrow": {
+            "precision": 0.9132791327913279,
+            "recall": 0.9573863636363636,
+            "f1-score": 0.9348127600554785,
+            "support": 352.0
+          },
+          "straight_left_arrow": {
+            "precision": 0.8947368421052632,
+            "recall": 0.8360655737704918,
+            "f1-score": 0.864406779661017,
+            "support": 61.0
+          },
+          "straight_right_arrow": {
+            "precision": 1.0,
+            "recall": 0.3181818181818182,
+            "f1-score": 0.4827586206896552,
+            "support": 22.0
+          },
+          "other": {
+            "precision": 0.9877300613496932,
+            "recall": 0.9953632148377125,
+            "f1-score": 0.99153194765204,
+            "support": 647.0
+          }
+        },
+        "confusion": [
+          [
+            36,
+            0,
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            89,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            4,
+            337,
+            4,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            9,
+            51,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            11,
+            2,
+            7,
+            2
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            644
+          ]
+        ]
+      }
+    },
+    "ResNet50_Ridge": {
+      "alpha": 100.0,
+      "validation": {
+        "accuracy": 0.8940520446096655,
+        "macro_f1": 0.6831241086903167,
+        "classes": {
+          "left_arrow": {
+            "precision": 0.6,
+            "recall": 0.6521739130434783,
+            "f1-score": 0.625,
+            "support": 23.0
+          },
+          "right_arrow": {
+            "precision": 0.5652173913043478,
+            "recall": 0.43333333333333335,
+            "f1-score": 0.49056603773584906,
+            "support": 30.0
+          },
+          "straight_arrow": {
+            "precision": 0.8736263736263736,
+            "recall": 0.8932584269662921,
+            "f1-score": 0.8833333333333333,
+            "support": 178.0
+          },
+          "straight_left_arrow": {
+            "precision": 0.6896551724137931,
+            "recall": 0.7407407407407407,
+            "f1-score": 0.7142857142857143,
+            "support": 27.0
+          },
+          "straight_right_arrow": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "other": {
+            "precision": 0.9855595667870036,
+            "recall": 0.9855595667870036,
+            "f1-score": 0.9855595667870036,
+            "support": 277.0
+          }
+        },
+        "confusion": [
+          [
+            15,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            13,
+            10,
+            2,
+            0,
+            1
+          ],
+          [
+            4,
+            4,
+            159,
+            7,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            5,
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            273
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.8899835796387521,
+        "macro_f1": 0.6332899192234405,
+        "classes": {
+          "left_arrow": {
+            "precision": 0.35714285714285715,
+            "recall": 0.22727272727272727,
+            "f1-score": 0.2777777777777778,
+            "support": 44.0
+          },
+          "right_arrow": {
+            "precision": 0.646551724137931,
+            "recall": 0.8152173913043478,
+            "f1-score": 0.7211538461538461,
+            "support": 92.0
+          },
+          "straight_arrow": {
+            "precision": 0.8882521489971347,
+            "recall": 0.8806818181818182,
+            "f1-score": 0.884450784593438,
+            "support": 352.0
+          },
+          "straight_left_arrow": {
+            "precision": 0.6818181818181818,
+            "recall": 0.7377049180327869,
+            "f1-score": 0.7086614173228346,
+            "support": 61.0
+          },
+          "straight_right_arrow": {
+            "precision": 0.26666666666666666,
+            "recall": 0.18181818181818182,
+            "f1-score": 0.21621621621621623,
+            "support": 22.0
+          },
+          "other": {
+            "precision": 0.9937888198757764,
+            "recall": 0.9891808346213292,
+            "f1-score": 0.9914794732765299,
+            "support": 647.0
+          }
+        },
+        "confusion": [
+          [
+            10,
+            20,
+            10,
+            1,
+            0,
+            3
+          ],
+          [
+            7,
+            75,
+            8,
+            0,
+            2,
+            0
+          ],
+          [
+            8,
+            18,
+            310,
+            10,
+            5,
+            1
+          ],
+          [
+            0,
+            2,
+            12,
+            45,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            5,
+            10,
+            4,
+            0
+          ],
+          [
+            1,
+            0,
+            4,
+            0,
+            2,
+            640
+          ]
+        ]
+      }
+    }
+  },
+  "counts": {
+    "train": {
+      "left_arrow": 95,
+      "right_arrow": 230,
+      "straight_arrow": 899,
+      "straight_left_arrow": 148,
+      "straight_right_arrow": 52,
+      "other": 1504
+    },
+    "validation": {
+      "left_arrow": 23,
+      "right_arrow": 30,
+      "straight_arrow": 178,
+      "straight_left_arrow": 27,
+      "straight_right_arrow": 3,
+      "other": 277
+    },
+    "test": {
+      "left_arrow": 44,
+      "right_arrow": 92,
+      "straight_arrow": 352,
+      "straight_left_arrow": 61,
+      "straight_right_arrow": 22,
+      "other": 647
+    }
+  },
+  "note": "ResNet50 + LinearSVC did not finish within local CPU time, so no result reported for it. Ridge alternative has regularization selected on the same validation split. All test outcomes are crop recognition, not ego lane inference."
+}

@@ -320,3 +320,42 @@ pseudo-labeling random BDD images would introduce noise and scarcely increase
 turn coverage.
 
 [Screen summary](../benchmarks/results/bdd_lane_visual_screen.json).
+
+## Explicit road-marking recognition feasibility
+
+[CeyMo, the WACV 2022 road-marking dataset](https://github.com/oshadajay/CeyMo)
+was downloaded from its original publisher. It supplies bounding-box
+annotations for explicit road markings in Sri Lanka, not USA ego-lane
+movement labels. The original test archive is retained intact. Five numeric
+filename groups overlap the original train/test archives, so those groups
+were removed from training. The remaining original training archive was
+divided into development and training by numeric filename stem (seed 305).
+No exact image hash overlaps between the resulting splits were found.
+There is no independently verified geographic location mapping.
+
+The experiment classifies known annotation crops (small context margin,
+160×160 RGB); it does not find the arrow in a full frame, match it to the
+ego lane, or infer permitted movement without explicit evidence.
+
+| Test metric | HOG + linear SVM | Frozen ResNet50 + ridge |
+| --- | ---: | ---: |
+| Overall accuracy (1,218 annotated crops) | 95.6% | 89.0% |
+| Macro F1 (6 classes) | 84.9% | 63.3% |
+| Left-only recall (44 crops) | 81.8% | 22.7% |
+| Right-only recall (92 crops) | 96.7% | 81.5% |
+| Straight arrow recall (352 crops) | 95.7% | 88.1% |
+| Straight-left recall (61 crops) | 83.6% | 73.8% |
+| Straight-right recall (22 crops) | 31.8% | 18.2% |
+
+The simple shape features were more suitable on this task than generic
+ImageNet embeddings. The validation split had just three straight-right
+crops, and the held-out combined-right recall is poor. A larger frozen
+ResNet50 + SVM run was stopped before completion; no result is claimed.
+
+HOG crop classification is a promising separate offline component, but not
+a solution to lane ownership or arbitrary camera frames. The remaining
+research gates are full-frame marking localization, rejection of backgrounds
+and occlusions, matching to the correct lane, and a newly labeled,
+location-disjoint US dataset. Do not integrate this into an on-road alert.
+
+[Raw crop benchmark](../benchmarks/results/ceymo_arrow_crop.json).
