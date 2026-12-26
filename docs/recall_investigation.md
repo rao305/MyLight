@@ -233,3 +233,32 @@ diagnosis, not a claim of outperforming either architecture after task-specific
 fine-tuning.
 
 [Full Faster R-CNN diagnostic](../benchmarks/results/fasterrcnn_diagnostic.json).
+
+## Qwen visual-evidence audit
+
+Qwen3.5-9B (pinned revision c202236235762e1c871ad0ccb60c8ee5ba337b9a) was
+asked to report only explicit ego-lane arrow/sign evidence. The sample
+contains one middle frame per class/location from the corrected development
+manifest, 47 frames total. It is not an independent test, and topology labels
+and visually explicit labels are not interchangeable.
+
+| Corrected topology label | Sample | VLM matching | VLM UNKNOWN | Other prediction |
+| --- | ---: | ---: | ---: | ---: |
+| LEFT | 19 | 3 | 9 | 7 STRAIGHT |
+| RIGHT | 8 | 1 | 3 | 4 STRAIGHT |
+| STRAIGHT | 10 | 1 | 8 | 1 LEFT |
+| UNKNOWN | 10 | 10 | 10 | 0 |
+
+Only four of 27 turn-labeled locations yielded matching *model-reported*
+explicit markings. Twelve had no model-reported evidence and eleven had a
+different reported marking. The model can be wrong; this is evidence of a
+possible task/label mismatch, not a measured human label error or reliable
+VLM ground truth. Review original frames and visible evidence manually.
+
+The next data pass screens 300 BDD official-training frames, one per
+image-ID prefix (240 daytime / 60 nighttime where available), for explicit
+ego-lane turn markings. The result is a review queue, not a label set.
+The queue cannot be used for training until evidence and real location
+independence are established. Shared/ambiguous lanes remain unknown.
+
+[Raw Qwen audit](../benchmarks/results/qwen_lane_visual_audit.json).
