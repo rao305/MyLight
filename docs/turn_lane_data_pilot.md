@@ -1,0 +1,67 @@
+# Turn-lane data feasibility, December 25, 2026
+
+This is an offline research investigation. None of the newly screened frames
+was used to train, calibrate or independently evaluate MyLight.
+
+## Matched capacity experiment
+
+The A40 comparison used 4,604 frames, the same five grouped folds, 432 × 576
+inputs, pretrained ConvNeXt backbones, 300 optimization steps/fold, batch size
+16, and learning rate 1e-4. Raw argmax accuracy changed from 52.52% (Tiny) to
+56.93% (Small). With each configuration's development-optimized calibration
+and temporal window, LEFT recall changed from 13.74% to 19.78% and RIGHT from
+16.07% to 11.31%. The corresponding precision was 16.23% to 24.41% and 27.84%
+to 37.25%. These are out-of-fold development results, **not** an independent
+held-out improvement. The larger model did not solve the turn-lane problem.
+
+See [raw summary](../benchmarks/results/ego_lane_convnext_capacity_cv.json).
+The original corpus has only 19 LEFT and 8 RIGHT location clusters in the
+4,604-frame pack; 700-segment source metadata had no eligible unused dedicated
+turn segments after excluding evaluation and nearby locations.
+
+## New corpus feasibility
+
+BDD100K permits educational and research use under its
+[dataset license](https://github.com/bdd100k/bdd100k/blob/master/doc/source/license.rst).
+The [original dataset](https://bdd-data.berkeley.edu/) includes image labels,
+boxes and scene/time/weather attributes, not verified ego-to-signal relations.
+A pinned public [mirror](https://huggingface.co/datasets/dgural/bdd100k) supplied
+10,000 image records. Filtering city streets with at least two non-occluded,
+non-truncated light annotations, a readable color annotation and at least one
+head ≥10 pixels wide yielded 3,429 candidates (1,522 daytime, 1,659 night,
+248 dawn/dusk). Mixed red/green annotations are only a sampling signal, not
+proof that competing lights govern nearby lanes.
+
+All 48 selected images were downloaded and visually screened. Five warrant
+further review, including one probable right-turn lane and one visible forward
+arrow. The others lacked clear dedicated ego-turn evidence in this preliminary
+screen. Neither multiple lights nor nearby arrow signs establish ego-lane
+ownership. No verified movement, location cluster or split was assigned.
+No images or model weights from this source are included in the repository.
+Retain the dataset's license notices when acquiring or distributing data.
+
+Reproduce the selection from the mirror's pinned samples.json:
+
+```sh
+python training/select_bdd_intersections.py samples.json --out candidates.json
+python training/audit_intersection_pilot.py data/manifests/bdd100k_intersection_pilot.json
+```
+
+The [manifest](../data/manifests/bdd100k_intersection_pilot.json) includes
+image IDs, content hashes and preliminary review notes. The audit rejects
+duplicates, unverified split membership and a location appearing in multiple
+splits. Its training-ready gate requires 100 verified training locations and
+30 separate test locations for each dedicated turn; those are collection
+targets, not achieved counts or a road-safety certification.
+
+## Next source
+
+OpenLane-V2 subset B provides separately annotated lane-to-traffic-element
+topology on nuScenes scenes from Boston and Singapore. Boston is the more
+directly relevant US domain. Its annotation download alone is ~7.7 GB and
+requires appropriate nuScenes dataset terms. Start by checking an authorized
+sample and location metadata, then audit dedicated turn counts before
+downloading images or renting a GPU. Keep source and location provenance,
+validate lane movement visually, and hold out entire intersections before
+training. Do not substitute camera orientation, vehicle motion, or red/green
+coincidence for governing-lane labels. 

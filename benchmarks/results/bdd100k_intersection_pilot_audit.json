@@ -1,0 +1,10 @@
+{
+  "candidates": 48,
+  "review_status": {
+    "NO_EXPLICIT_EGO_TURN_EVIDENCE": 43,
+    "NEEDS_REVIEW": 5
+  },
+  "verified_labels": 0,
+  "eligible_by_split_movement": {},
+  "training_ready": false
+}
