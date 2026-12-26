@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, WeightedRandomSampler
 from training.finetune_bdd_detector import THRESHOLDS
-from training.train_detector import CropDataset, collate
+from training.train_detector import SCALE_RANGE, CropDataset, collate
 
 from mylight.perception.det_metrics import DetectionAccumulator
 from mylight.perception.detector import SignalHeadDetector
@@ -62,8 +62,14 @@ def main():
     p.add_argument("--batch", type=int, default=12)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--lr", type=float, default=1e-4)
+    p.add_argument("--bdd-scale", nargs=2, type=float, default=(0.7, 1.5))
+    p.add_argument("--name", default="mixed")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
+    if not 0 < a.bdd_scale[0] <= a.bdd_scale[1]:
+        p.error("invalid BDD crop scale")
+    SCALE_RANGE["bdd"] = tuple(a.bdd_scale)
     train, dev, held = (
         json.loads((a.pack / f"{g}.json").read_text()) for g in ("train", "dev", "heldout")
     )
@@ -83,6 +89,9 @@ def main():
         "scope": "Fresh BDD validation subset plus historical LISA regression clips; "
         "not geographic independent or vehicle use",
         "steps": a.steps,
+        "experiment": a.name,
+        "learning_rate": a.lr,
+        "bdd_scale": list(a.bdd_scale),
         "counts": {
             g: dict(Counter(r["domain"] for r in rows))
             for g, rows in (("train", train), ("dev", dev), ("heldout", held))
@@ -119,7 +128,7 @@ def main():
         collate_fn=collate,
         pin_memory=a.device == "cuda",
     )
-    opt = torch.optim.AdamW(net.parameters(), lr=1e-4, weight_decay=1e-4)
+    opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     best = -1.0
     t0 = time.monotonic()
     for step, (img, heat, reg, mask) in enumerate(dl, 1):
