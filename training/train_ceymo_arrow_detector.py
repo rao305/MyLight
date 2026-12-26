@@ -132,7 +132,10 @@ def main():
     net = SignalHeadNet(pretrained=True).to(a.device)
     opt = torch.optim.AdamW(net.parameters(), lr=2e-4, weight_decay=1e-4)
     report = {
-        "scope": "CeyMo offline marking localization and predicted-crop direction; no ego-lane or US deployment claims",
+        "scope": (
+            "CeyMo offline marking localization and predicted-crop direction; "
+            "no ego-lane or US deployment claims"
+        ),
         "counts": {
             k: {"images": len(v), "arrows": sum(len(r["boxes"]) for r in v)}
             for k, v in (("train", train), ("dev", dev), ("heldout", test))
