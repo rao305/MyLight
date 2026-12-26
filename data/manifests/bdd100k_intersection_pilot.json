@@ -1,0 +1,855 @@
+{
+  "metadata_rows": 10000,
+  "eligible": 3429,
+  "selected": [
+    {
+      "path": "data/bbeefd23-dbf4d60e.jpg",
+      "time": "daytime",
+      "weather": "undefined",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 6,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd000",
+      "image_sha256": "efff4a9d7ccc314c2d710a8b3ed19ee616345c987692d371bb74665efa831c63",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c4bc3dee-58920c9c.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 10,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd001",
+      "image_sha256": "8e0e3d2a001d54e08c8cb479ceb98f6dfbd1b5af90b0616af4e71f693f15f579",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bfc06497-fc2b4581.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd002",
+      "image_sha256": "6179b6739fb03bb2cf65e5126dcd9070c1064790eca1b5323a010624fe67d17b",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b975a665-aed15a8d.jpg",
+      "time": "daytime",
+      "weather": "undefined",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd003",
+      "image_sha256": "84850de64915d1e3665a27be5bd8c5393011dbdf95f7d9c3651f0ef407b2cfab",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c2bd70f5-d811bd56.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 2,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd004",
+      "image_sha256": "06fc28048d2097a826d1a74e5abbe0410ece9bfab7b012f96506040760cdcc96",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bea6dbeb-3292525a.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 8,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd005",
+      "image_sha256": "e3c78b983d1f21ee07a022276a12054730564924c77c48580acadf8ebc13be56",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c68e50e0-65803c55.jpg",
+      "time": "daytime",
+      "weather": "rainy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd006",
+      "image_sha256": "9c13b4ff62498802ce5d05a4099fd3613140316419aee3db7d9f35acef77baab",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c5f4b6d4-92bcf575.jpg",
+      "time": "daytime",
+      "weather": "snowy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd007",
+      "image_sha256": "7a33d209187e6260e37194fca8af47dca676b9e176bd5d07ac3923221828ed37",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c154b889-24d4f272.jpg",
+      "time": "daytime",
+      "weather": "undefined",
+      "colors": [
+        "G",
+        "R",
+        "Y"
+      ],
+      "n_lights": 15,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd008",
+      "image_sha256": "a179fcc83d0a7fef35448b3dfea20f282060889c171299fea27e4f2fd3865071",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c4d8d2c5-4b12f422.jpg",
+      "time": "daytime",
+      "weather": "overcast",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 6,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd009",
+      "image_sha256": "e33f8ffaf7426903c4df2f47f413cc9d78ea8b328825222168f26fed8763fe41",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bec7b5c0-5cf322d9.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd010",
+      "image_sha256": "08bb9096033879c50f3d1cfd17c0c66718afa08c132bd9b2b3b699a0a455b132",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bfc43556-5db6add1.jpg",
+      "time": "daytime",
+      "weather": "partly cloudy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 6,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd011",
+      "image_sha256": "dcdee2cdfb432d96b00e317a438e165098a015eb3d10b92a2862f0ddff286fee",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bb71ba86-3204e97e.jpg",
+      "time": "daytime",
+      "weather": "partly cloudy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 12,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd012",
+      "image_sha256": "9aa42dee29e4ded9d17366c11af0c88983f7166a691fe46715660eda359e89d8",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/ca1b1f3e-64dd9b2a.jpg",
+      "time": "daytime",
+      "weather": "snowy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 7,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd013",
+      "image_sha256": "505376e79f56f2b69cacf6451ae41d67949e8c5a4b910c67460770225c3db535",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b5a72f23-5cb9552b.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd014",
+      "image_sha256": "631ebead43f7946405373756023ea7d7c5b4e3d4d0750c40f4f2e73c8025f922",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c0b731b5-5f8f2b02.jpg",
+      "time": "daytime",
+      "weather": "partly cloudy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd015",
+      "image_sha256": "a698243f1e14d1f328d16760aec67cfa8bd4139e5cc2e16b2a867f514e115b82",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c3bfdcda-e1e6bd15.jpg",
+      "time": "daytime",
+      "weather": "undefined",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 8,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd016",
+      "image_sha256": "4597d06c95e9f7110e69a09f93a4d3d6d977b0bbf8694d1352d066ebaa474236",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c242b4b8-7d73aa05.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "R"
+      ],
+      "n_lights": 3,
+      "status": "NEEDS_REVIEW",
+      "id": "bdd017",
+      "image_sha256": "897ed7888948126ad99495ff4629c930ba28f79d65d78128d54fcc01b3f1795c",
+      "provisional_movement": "RIGHT",
+      "review_note": "Lane-use sign depicts left, straight and right arrows; ego appears in right branch. Confirm lane association and location before label.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c405a5e6-c5687e69.jpg",
+      "time": "daytime",
+      "weather": "overcast",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 5,
+      "status": "NEEDS_REVIEW",
+      "id": "bdd018",
+      "image_sha256": "7fd8c57db0187399987dc96273142a4ef431148e70cfd05a32f49414a108205f",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "ONLY visible in ego lane; directional arrow obscured by truck.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b406dc5a-7a946e61.jpg",
+      "time": "daytime",
+      "weather": "snowy",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 8,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd019",
+      "image_sha256": "3e1458c3dfb70e0eb24b071459b1b80a718c48622eaa8c639195d99727fac27d",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bf054de4-025bb1c3.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "R"
+      ],
+      "n_lights": 5,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd020",
+      "image_sha256": "0f9c1b66c0a47c5464c97e9a9610b1a4b5c92918f8fdfe0c6d38065b74b6b5e9",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c417a291-7ea03054.jpg",
+      "time": "daytime",
+      "weather": "overcast",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd021",
+      "image_sha256": "2a37d1dfdf8f72d63aba2e6a7f5ca4d8f7be4790938f24bcdbb9c7bb782ab331",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c6468284-3d60a86b.jpg",
+      "time": "daytime",
+      "weather": "partly cloudy",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 7,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd022",
+      "image_sha256": "e0cb9db9229a045519b5c1245a2f01bc80e10d5b44695e2b8bfbf2415befc3e0",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b422ec08-d42660b6.jpg",
+      "time": "daytime",
+      "weather": "overcast",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 2,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd023",
+      "image_sha256": "47f7707552138acd806f7ed315fa478077b7a35f2fc5774832ecbc4aef0770e0",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c6148dad-32f6f2b2.jpg",
+      "time": "daytime",
+      "weather": "partly cloudy",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd024",
+      "image_sha256": "612420ba68c2c325281d06f2ebad579cbe65bd8fa3660040e9f67ebee5fff7b4",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b8afaffa-5ec67bbb.jpg",
+      "time": "daytime",
+      "weather": "rainy",
+      "colors": [
+        "R"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd025",
+      "image_sha256": "c4b7c5132447aef914115a0836ea23c050f6cfb62ea449c18ba3bbd71fdf8822",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bc2a1273-31065eb2.jpg",
+      "time": "daytime",
+      "weather": "undefined",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd026",
+      "image_sha256": "f0909ff7adbc009fa514505caa839fbbede4ee7e3fbf17217a49fe9c8e104685",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bb9071ac-4ee8ed8c.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 8,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd027",
+      "image_sha256": "9c3b1a8c9424db6be0c5b395102245decd6254bf0d5fb96df0e608d7be49db15",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c9aa50be-9e8cd399.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 7,
+      "status": "NEEDS_REVIEW",
+      "id": "bdd028",
+      "image_sha256": "2a4ea025589cca1279053f11ec9d8d3972600706e8e352f2718dee149f0e1276",
+      "provisional_movement": "STRAIGHT",
+      "review_note": "Worn arrow pointing forward in ego lane; exclusive permitted movement needs verification.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c718a581-814b4e2d.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd029",
+      "image_sha256": "375d9041d16c0f6140fce4fb916c84177920e701ed32a4d35d81a00fcd1aebae",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b1d0a191-65deaeef.jpg",
+      "time": "daytime",
+      "weather": "snowy",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 3,
+      "status": "NEEDS_REVIEW",
+      "id": "bdd030",
+      "image_sha256": "6d179f859ba71e817b0fddb7b885d81df2124a8ee3cd76d84ad9ba789f20ec05",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "Partial pavement lettering; direction and permitted movement unclear.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bb6264e8-e8dfd14d.jpg",
+      "time": "daytime",
+      "weather": "clear",
+      "colors": [
+        "R"
+      ],
+      "n_lights": 5,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd031",
+      "image_sha256": "66abe435a109b22f13702eee94a06734d8454ed7e702e074f2851fb0da0cf2fe",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c3f3dd92-23328dbb.jpg",
+      "time": "night",
+      "weather": "partly cloudy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 3,
+      "status": "NEEDS_REVIEW",
+      "id": "bdd032",
+      "image_sha256": "d76c70d24c0577c353113121746bd919422465808d63628169038cc2dc89d85b",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "Worn marking in ego lane is ambiguous in dark image.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bcbaa999-aeee8ed7.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 7,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd033",
+      "image_sha256": "884d02745361cf0655c60174736df9b821909006096929d35bd9bcfd2f876443",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bc31b583-be060375.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 6,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd034",
+      "image_sha256": "0501b59300bc96d2f2e62eb05a6fc32bcaac3bf051fa19b9e2ef4af4c5f4ef11",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c5fac5ad-8854736e.jpg",
+      "time": "night",
+      "weather": "overcast",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd035",
+      "image_sha256": "e79366323a502d7e0e308e119a5dbacdf857dd4399c22583ea6ce5015466a6d8",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bdf33dc4-ae128055.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd036",
+      "image_sha256": "d6f84422c3369e8e0223f7f563efc3478454fe0e7a4f63206662fc3cffc74ade",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b42e1548-6b544378.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 8,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd037",
+      "image_sha256": "3fcfe267bd1ab359ac46abb61f1f23738ad67b9e3f379ae0fa67eb62297e25ec",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c2021f20-46a5823b.jpg",
+      "time": "night",
+      "weather": "rainy",
+      "colors": [
+        "G",
+        "R",
+        "Y"
+      ],
+      "n_lights": 12,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd038",
+      "image_sha256": "411723a5cc8148226cb67e2ee1e3d497e2a24e9efbc7a851155ac0b18dabd59c",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c71664d9-6ce742a8.jpg",
+      "time": "night",
+      "weather": "snowy",
+      "colors": [
+        "G",
+        "R"
+      ],
+      "n_lights": 6,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd039",
+      "image_sha256": "50dc1701469a908da0d17b2c775aa874c3c95e54bae357b5b9be1dc47e723074",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c21fba09-8236eb51.jpg",
+      "time": "night",
+      "weather": "snowy",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 5,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd040",
+      "image_sha256": "bb191d656e6b663ceaed92594ce2fad43db9e66ea9aa12f72f36275f2d710ce0",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c58bb853-256a6c3e.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 2,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd041",
+      "image_sha256": "5fb7424abb46dd02af88b1a1e791901dc9e82db93157b5ab16561d9b0fbafd7c",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/c24bfc75-858cdb28.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "R",
+        "Y"
+      ],
+      "n_lights": 4,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd042",
+      "image_sha256": "567511354ca009a54c4c1ae3a99fb57d97ad210e769c26199a6461332681affe",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b1d22449-15fb948f.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "R"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd043",
+      "image_sha256": "b514bacc81a27bce610f15ea9692450c848c09fa3154ad51596122e56f00c269",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b39fe3cd-29b2a728.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 2,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd044",
+      "image_sha256": "ddd596abe8f60fbbc4edd4d901e08dea6108c8ba6596bd09e39d804e6c2d8d77",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/bf1f6e6e-56f03a2b.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "R"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd045",
+      "image_sha256": "7ce329653a22ea06aeeca3bb4373878db5aa0d1f88ba44b7d6a05b627829b0f0",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b4253085-ce679d21.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "G"
+      ],
+      "n_lights": 3,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd046",
+      "image_sha256": "130ec7a9280678dbf6c6716cf9f0b3cba6545f13ef5a2aa1956f5347846b2dcb",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    },
+    {
+      "path": "data/b2194b15-1825056a.jpg",
+      "time": "night",
+      "weather": "clear",
+      "colors": [
+        "R"
+      ],
+      "n_lights": 5,
+      "status": "NO_EXPLICIT_EGO_TURN_EVIDENCE",
+      "id": "bdd047",
+      "image_sha256": "33b5c6d2f79f57630c433cdef3d47fbdb02caa5d1c34e1ca8f2dc39e49a63c59",
+      "provisional_movement": "UNKNOWN",
+      "review_note": "No unambiguous dedicated ego-lane turn evidence in preliminary visual screen.",
+      "location_cluster": null,
+      "verified_movement": null,
+      "split": null
+    }
+  ],
+  "dataset": "BDD100K",
+  "source": "https://huggingface.co/datasets/dgural/bdd100k",
+  "revision": "c2e7f266756bcd07b87f1a45a35937c8eac20241",
+  "license_url": "https://github.com/bdd100k/bdd100k/blob/master/doc/source/license.rst",
+  "metadata_sha256": "1e8853904e2926c434557bb90a36b1638ac03ebb77adfc21f04d821a6a998a09",
+  "review": "Single preliminary visual screen; no confirmed labels or geographic split. Not training or held-out data."
+}

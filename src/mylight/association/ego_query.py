@@ -56,7 +56,16 @@ def _wrap(angle: float) -> float:
     return (angle + np.pi) % (2 * np.pi) - np.pi
 
 
-def build_ego_query(annotation: dict, max_lane_distance: float = 3.0) -> EgoQuery | None:
+def build_ego_query(
+    annotation: dict,
+    max_lane_distance: float = 3.0,
+    *,
+    legacy_missing_connector_straight: bool = False,
+) -> EgoQuery | None:
+    """Build a research query; missing connectors do not establish straight-only intent.
+
+    The legacy flag is solely for reproducing historic benchmark manifests.
+    """
     tes = annotation["traffic_element"]
     lanes = annotation["lane_segment"]
     topo = np.asarray(annotation["topology_lste"], dtype=float)
@@ -137,7 +146,7 @@ def build_ego_query(annotation: dict, max_lane_distance: float = 3.0) -> EgoQuer
     ordered = [m for m in ("LEFT", "STRAIGHT", "RIGHT") if m in movements]
     if len(ordered) == 1:
         movement = ordered[0]
-    elif not ordered:
+    elif not ordered and legacy_missing_connector_straight:
         movement = "STRAIGHT"
     else:
         movement = "UNKNOWN"

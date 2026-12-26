@@ -30,6 +30,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from mylight.association.ego_lane_data import audit_rows, validate_folds
 from mylight.association.ego_lane_model import CNN_CLASSES, build_torch_model
 
 FLIP_IDX = [CNN_CLASSES.index(c) for c in ("RIGHT", "STRAIGHT", "LEFT", "UNKNOWN")]
@@ -60,9 +61,15 @@ def assign_folds(clusters: list[str], labels: list[str], k: int, seed: int = 0) 
 def load_pack(pack: str, limit: int | None = None):
     meta = json.load(open(os.path.join(pack, "pack.json")))
     rows = meta["rows"][:limit] if limit else meta["rows"]
+    audit_rows(rows)
     imgs = []
     for r in rows:
         im = cv2.imread(os.path.join(pack, r["file"]))
+        if im is None:
+            raise ValueError(f"unreadable training image: {r['file']}")
+        expected = meta.get("summary", {}).get("input_size_wh")
+        if expected and [im.shape[1], im.shape[0]] != expected:
+            raise ValueError(f"wrong image resolution: {r['file']}")
         imgs.append(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
     x = torch.from_numpy(np.stack(imgs)).permute(0, 3, 1, 2).contiguous()  # uint8 NCHW
     y = torch.tensor([CNN_CLASSES.index(r["movement"]) for r in rows])
@@ -202,6 +209,7 @@ def main() -> None:
     ap.add_argument("--hflip", type=int, default=1)
     ap.add_argument("--mode", choices=["cv", "final", "both"], default="cv")
     ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--fold-map", help="Frozen JSON mapping location cluster to CV fold")
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--steps", type=int, default=0)
     ap.add_argument("--bs", type=int, default=48)
@@ -230,8 +238,22 @@ def main() -> None:
     if dev.type == "cuda":
         x = x.pin_memory()
     log(f"config {vars(args)}")
-    log(f"frames {len(rows)} classes {dict(Counter(r['movement'] for r in rows))}")
-    folds = assign_folds([r["cluster"] for r in rows], [r["movement"] for r in rows], args.folds)
+    audit = audit_rows(rows)
+    log(f"training support by independent locations: {audit}")
+    with open(os.path.join(args.out, "pack_audit.json"), "w") as f:
+        json.dump(audit, f, indent=2)
+    if args.fold_map:
+        with open(args.fold_map) as f:
+            fold_map = json.load(f)
+        folds = np.asarray([fold_map[str(r["cluster"])] for r in rows], dtype=np.int64)
+        if set(folds.tolist()) != set(range(args.folds)):
+            raise ValueError("Frozen fold map does not cover all folds")
+    else:
+        folds = assign_folds(
+            [r["cluster"] for r in rows], [r["movement"] for r in rows], args.folds
+        )
+    if args.mode in ("cv", "both"):
+        validate_folds(rows, folds, args.folds)
     for f in range(args.folds):
         counts = Counter(r["movement"] for r, g in zip(rows, folds, strict=True) if g == f)
         log(f"fold {f}: {dict(counts)}")

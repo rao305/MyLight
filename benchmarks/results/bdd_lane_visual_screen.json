@@ -1,0 +1,54 @@
+{
+  "scope": "BDD training-only evidence screen, not a test of turn accuracy, not new ground truth. Private visual review, no independent location verification.",
+  "frames": 300,
+  "unique_image_id_prefixes": 300,
+  "raw_counts": {
+    "UNKNOWN": 202,
+    "UNPARSEABLE": 46,
+    "STRAIGHT": 48,
+    "LEFT": 3,
+    "RIGHT": 1
+  },
+  "leading_label_recovery": {
+    "UNKNOWN": 46
+  },
+  "review": [
+    {
+      "image_id": "220d92ac-36d9ffb7",
+      "image_sha256": "9980bb7a781e76699d14e05085812309b8edd44d443f67e8ac017275d6eac3f9",
+      "prediction": "LEFT",
+      "review_status": "VISIBLE_MATCH",
+      "review_note": "Clear painted left arrow in bounded lane immediately ahead of camera.",
+      "verified_movement": null,
+      "location_cluster": null
+    },
+    {
+      "image_id": "554aa65e-2adbd1de",
+      "image_sha256": "9bd6e8a2feb7bbef3565379f8f14b1cf3cdce62645ea7ad6d2c737413ea0993b",
+      "prediction": "LEFT",
+      "review_status": "ADJACENT_LANE",
+      "review_note": "Left-only pavement arrow is in adjacent lane; ego lane marking is SCHOOL.",
+      "verified_movement": null,
+      "location_cluster": null
+    },
+    {
+      "image_id": "26c2ef28-9d81f4aa",
+      "image_sha256": "ab0173f02e660a4bc62629dd482e01ef6db40fd9965a43b8c753b0dc935d5621",
+      "prediction": "RIGHT",
+      "review_status": "AMBIGUOUS",
+      "review_note": "Partial rightward arrow is visible at windshield edge; exact lane assignment is unclear.",
+      "verified_movement": null,
+      "location_cluster": null
+    },
+    {
+      "image_id": "524d5d48-973a88c2",
+      "image_sha256": "b63289d14cb8ff5bbd204c03f75d4022d5e220e65ec968e7f0129f42253f92db",
+      "prediction": "LEFT",
+      "review_status": "WRONG_DIRECTION",
+      "review_note": "Lane ahead has a visible rightward arrow and ONLY marking, not left.",
+      "verified_movement": null,
+      "location_cluster": null
+    }
+  ],
+  "training_ready": false
+}

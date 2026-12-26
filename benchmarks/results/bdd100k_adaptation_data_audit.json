@@ -1,0 +1,48 @@
+{
+  "dataset": "BDD100K-enriched, original BDD split field",
+  "source": "https://huggingface.co/datasets/lance-format/BDD100K-enriched",
+  "license": "https://github.com/bdd100k/bdd100k/blob/master/doc/source/license.rst",
+  "seed": 305,
+  "source_shards": [
+    "df617d84ed9f48c3e6dced911a4fcad3958f483c70c28d33a87f78df274b2617  0000.parquet",
+    "624692bcd79d4b0de7f6e66b479c4a9bf895b1197afc4283ea904aff3ffc79d5  0004.parquet",
+    "6637b44f7300adfd4656f7b3c9b6862d6a04b67401dc076b45eeb61b5914440e  0009.parquet"
+  ],
+  "splits": {
+    "train": {
+      "frames": 1200,
+      "boxes": 5049,
+      "day_night": {
+        "daytime": 600,
+        "night": 600
+      },
+      "id_prefixes": 1123,
+      "manifest_sha256": "80b9c04256f6455dde7d0cf3dc3aee5551e46df4ebb9260f7dda128b49a8424b"
+    },
+    "dev": {
+      "frames": 200,
+      "boxes": 864,
+      "day_night": {
+        "daytime": 100,
+        "night": 100
+      },
+      "id_prefixes": 182,
+      "manifest_sha256": "ba485d08b56e037ed99b55b0e89e0700a477e6d3154619066136064144d50a65"
+    },
+    "heldout": {
+      "frames": 200,
+      "boxes": 836,
+      "day_night": {
+        "night": 100,
+        "daytime": 100
+      },
+      "id_prefixes": 183,
+      "manifest_sha256": "761cdaca6fe2935cb772041d04fefe138e457d4e58fa3c4bee9a50e0b6e14c34"
+    }
+  },
+  "pairwise_prefix_overlaps": {
+    "train_dev": 0,
+    "train_heldout": 0,
+    "dev_heldout": 0
+  }
+}

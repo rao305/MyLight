@@ -20,14 +20,14 @@ import json
 import os
 import platform
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import cv2
 import numpy as np
 import torch
 
 from mylight.datasets import bosch_frames, lisa_frames, olv2_frames, resolve_lisa
-from mylight.perception.det_metrics import SIZE_BINS, DetectionAccumulator, iou_matrix
+from mylight.perception.det_metrics import SIZE_BINS, DetectionAccumulator, missed_box_diagnostic
 from mylight.perception.detector import SignalHeadDetector, onnx_backend
 from mylight.perception.detector_model import SignalHeadNet, export_onnx
 
@@ -78,6 +78,7 @@ def evaluate(frames, results, thr, extra_bins=True) -> dict:
     groups: dict[str, DetectionAccumulator] = defaultdict(DetectionAccumulator)
     shorter = {b[0]: [0, 0] for b in SIZE_BINS}
     misses = []
+    miss_reasons = Counter()
     for f, r in zip(frames, results, strict=True):
         gt = np.array(f["boxes"], np.float64).reshape(-1, 4)
         keep = r["scores"] >= 0.05
@@ -93,14 +94,15 @@ def evaluate(frames, results, thr, extra_bins=True) -> dict:
             name = "<16" if side < 16 else "16-32" if side < 32 else ">=32"
             shorter[name][1] += 1
             shorter[name][0] += int(j in hit)
-            if j not in hit and len(misses) < 400:
-                best_iou = float(iou_matrix(r["boxes"][keep], g[None]).max()) if keep.any() else 0.0
+            if j not in hit:
+                diagnostic = missed_box_diagnostic(g, r["boxes"][keep], r["scores"][keep], thr)
+                miss_reasons[diagnostic["reason"]] += 1
                 misses.append(
                     {
                         "frame": f["rel"],
                         "box": [round(float(v), 1) for v in g],
                         "width": round(float(g[2] - g[0]), 1),
-                        "best_iou": round(best_iou, 3),
+                        **diagnostic,
                     }
                 )
     s = acc.summary(threshold=thr)
@@ -111,7 +113,8 @@ def evaluate(frames, results, thr, extra_bins=True) -> dict:
     s["subgroups"] = {k: g.summary(threshold=thr)["overall"] for k, g in sorted(groups.items())}
     miss_w = np.array([m["width"] for m in misses]) if misses else np.zeros(0)
     s["missed_examples"] = {
-        "count_listed": len(misses),
+        "total_missed": len(misses),
+        "reason_counts": dict(miss_reasons),
         "width_p50": round(float(np.median(miss_w)), 1) if len(miss_w) else None,
         "with_nearby_box_iou_0.1_to_0.5": int(sum(0.1 <= m["best_iou"] < 0.5 for m in misses)),
         "examples": sorted(misses, key=lambda m: m["width"])[:: max(1, len(misses) // 12)][:12],

@@ -1,9 +1,8 @@
-"""Turn-safety flags applied after a governing-signal decision.
+"""Offline replay annotations, never permission to enter an intersection.
 
-A red indication is never treated as permission to proceed. A right turn on red
-is reported as a caution: stop first, and proceed only where a right turn on red
-is allowed. Flashing red is a stop. Flashing yellow is a caution. The colour
-itself is not rewritten to GREEN.
+A recognized green is a model observation; it is not a driving decision.
+Retain the old go field as false for compatibility so a consumer cannot mistake
+an experimental prediction for an authorization to proceed.
 """
 
 from __future__ import annotations
@@ -14,19 +13,17 @@ def turn_safety(color: str, movement: str, temporal_state: str | None = None) ->
     movement = str(movement).upper()
     temporal = str(temporal_state or "")
     caution = None
-    go = color == "GREEN"
+    observed_green = (
+        color == "GREEN"
+        and movement in {"LEFT", "RIGHT", "STRAIGHT", "U_TURN"}
+        and not temporal.startswith("FLASHING")
+    )
     if temporal.startswith("FLASHING_RED") or (color == "RED" and "FLASHING" in temporal):
-        go = False
         caution = "flashing_red_stop"
     elif temporal.startswith("FLASHING_YELLOW"):
-        go = False
         caution = "flashing_yellow_caution"
     elif color == "RED" and movement == "RIGHT":
-        go = False
         caution = "right_on_red_stop_then_proceed_only_if_permitted"
     elif color == "RED":
-        go = False
         caution = "red_stop"
-    elif color != "GREEN":
-        go = False
-    return {"go": bool(go), "caution": caution}
+    return {"go": False, "observed_green": observed_green, "caution": caution}

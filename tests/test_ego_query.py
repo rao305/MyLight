@@ -72,3 +72,12 @@ def test_conflicting_governing_colours_are_not_scored():
     ann = annotation(lanes, lights, links=[(0, 0), (0, 1)], succ=[])
     q = build_ego_query(ann)
     assert q.gt_color is None
+
+
+def test_missing_connector_is_not_evidence_of_straight_only():
+    lanes = [lane("ego", (-20, 0), (5, 0))]
+    ann = annotation(lanes, [light("a", 2, 500)], links=[(0, 0)], succ=[])
+    q = build_ego_query(ann)
+    assert q is not None and q.movement == "UNKNOWN"
+    legacy = build_ego_query(ann, legacy_missing_connector_straight=True)
+    assert legacy is not None and legacy.movement == "STRAIGHT"

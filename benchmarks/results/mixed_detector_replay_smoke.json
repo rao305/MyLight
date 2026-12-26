@@ -1,0 +1,78 @@
+{
+  "original": {
+    "frames": 32,
+    "answers": {
+      "GREEN": 27,
+      "ABSTAIN": 5
+    },
+    "go_true": 0,
+    "latency_ms": {
+      "preprocess": {
+        "p50": 14.17,
+        "p95": 26.8
+      },
+      "detection": {
+        "p50": 269.75,
+        "p95": 385.37
+      },
+      "classification": {
+        "p50": 4.25,
+        "p95": 17.73
+      },
+      "temporal": {
+        "p50": 1.39,
+        "p95": 5.56
+      },
+      "association": {
+        "p50": 4.99,
+        "p95": 12.27
+      },
+      "total": {
+        "p50": 297.38,
+        "p95": 415.49
+      }
+    },
+    "total_predicted_signal_boxes": 163
+  },
+  "mixed": {
+    "frames": 32,
+    "answers": {
+      "GREEN": 31,
+      "ABSTAIN": 1
+    },
+    "go_true": 0,
+    "latency_ms": {
+      "preprocess": {
+        "p50": 15.35,
+        "p95": 28.53
+      },
+      "detection": {
+        "p50": 310.17,
+        "p95": 417.44
+      },
+      "classification": {
+        "p50": 4.29,
+        "p95": 16.37
+      },
+      "temporal": {
+        "p50": 1.58,
+        "p95": 3.74
+      },
+      "association": {
+        "p50": 5.05,
+        "p95": 9.28
+      },
+      "total": {
+        "p50": 334.16,
+        "p95": 448.35
+      }
+    },
+    "total_predicted_signal_boxes": 164
+  },
+  "scope": "Functional offline replay, 32 frames, manual LEFT, no verified frame-level governing-signal truth; no accuracy claim. CPU latency single run with concurrent tests, not performance comparison.",
+  "environment": {
+    "architecture": "x86_64",
+    "onnx_threads": 4
+  },
+  "candidate_onnx_sha256": "15a33c1b03ad4bf26a8bb95f850be2e86a1d8ada18981a9a489d43858e61a337"
+}

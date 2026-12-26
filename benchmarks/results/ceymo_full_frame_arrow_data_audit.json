@@ -1,0 +1,29 @@
+{
+  "source": "Original CeyMo publisher archives",
+  "excluded_filename_groups": [
+    "419",
+    "780",
+    "879",
+    "880",
+    "940"
+  ],
+  "split_scope": "grouped by numeric filename stem; not verified geographic independence",
+  "counts": {
+    "train": {
+      "images": 1790,
+      "arrows": 1424
+    },
+    "dev": {
+      "images": 296,
+      "arrows": 261
+    },
+    "heldout": {
+      "images": 788,
+      "arrows": 571
+    }
+  },
+  "archives_sha256": {
+    "train.zip": "68ca45aec220c0eec25381ea48fbb5d0246d11fb153ffeb27cbeff809a3c451a",
+    "test.zip": "c6c32e428d2934e08acd4b6f69e66109086901873f4d4fb2a610e177235252d3"
+  }
+}

@@ -4,7 +4,7 @@ let rows = [];
 let current = 0;
 let timer = null;
 let replay = null;
-let lastAnswer = null;
+let lastObservedGreen = false;
 
 async function getJSON(url) {
   const res = await fetch(url);
@@ -64,9 +64,9 @@ function renderFrame(i) {
   $("signals").querySelector("tbody").innerHTML = r.signals
     .map((s) => `<tr class="${s.governing ? "gov" : ""}"><td>${s.track_id}</td><td class="${s.color.toLowerCase()}">${s.color}</td><td>${s.shape} / ${s.direction}</td><td>${s.temporal_state}</td><td>${s.association_score ?? "-"}</td><td>${s.governing ? "yes" : ""}</td></tr>`)
     .join("");
-  const ans = label(r.mylight);
-  if ($("chime").checked && ans === "GREEN" && lastAnswer !== "GREEN") chime();
-  lastAnswer = ans;
+  const observedGreen = r.mylight.observed_green === true;
+  if ($("chime").checked && observedGreen && !lastObservedGreen) chime();
+  lastObservedGreen = observedGreen;
 }
 
 async function loadReplay(name) {
@@ -79,7 +79,7 @@ async function loadReplay(name) {
     .map((a) => `<li data-i="${a.index}">t=${a.timestamp.toFixed(1)}s: MyLight ${a.mylight} (Baseline A ${a.baseline_a}) - ${a.reason}</li>`)
     .join("");
   $("timeline").querySelectorAll("li").forEach((li) => li.addEventListener("click", () => renderFrame(Number(li.dataset.i))));
-  lastAnswer = null;
+  lastObservedGreen = false;
   renderFrame(0);
 }
 

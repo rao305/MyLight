@@ -1,0 +1,273 @@
+{
+  "scope": "Previously inspected original LISA test clips, evenly spaced sample; regression check, not new heldout benchmark",
+  "threshold": 0.4,
+  "iou": 0.5,
+  "clips": {
+    "dayClip8": 100,
+    "nightClip5": 100
+  },
+  "models": {
+    "detector_tiles4_736x832_fp32.onnx": {
+      "sha256": "36299d3e0bc4f226c54fcb299ee45afdda78ce375294d78685c51a4916c2be92",
+      "metrics": {
+        "all": {
+          "overall": {
+            "gt": 384,
+            "tp": 338,
+            "fp": 100,
+            "fn": 46,
+            "precision": 0.7717,
+            "recall": 0.8802,
+            "f1": 0.8224,
+            "ap50": 0.8424
+          },
+          "width <16": {
+            "gt": 150,
+            "tp": 125,
+            "fp": 61,
+            "fn": 25,
+            "precision": 0.672,
+            "recall": 0.8333,
+            "f1": 0.744,
+            "ap50": 0.777
+          },
+          "width 16-32": {
+            "gt": 84,
+            "tp": 69,
+            "fp": 27,
+            "fn": 15,
+            "precision": 0.7188,
+            "recall": 0.8214,
+            "f1": 0.7667,
+            "ap50": 0.7411
+          },
+          "width >=32": {
+            "gt": 150,
+            "tp": 144,
+            "fp": 12,
+            "fn": 6,
+            "precision": 0.9231,
+            "recall": 0.96,
+            "f1": 0.9412,
+            "ap50": 0.9325
+          }
+        },
+        "dayClip8": {
+          "overall": {
+            "gt": 196,
+            "tp": 170,
+            "fp": 36,
+            "fn": 26,
+            "precision": 0.8252,
+            "recall": 0.8673,
+            "f1": 0.8458,
+            "ap50": 0.8348
+          },
+          "width <16": {
+            "gt": 17,
+            "tp": 11,
+            "fp": 13,
+            "fn": 6,
+            "precision": 0.4583,
+            "recall": 0.6471,
+            "f1": 0.5366,
+            "ap50": 0.5973
+          },
+          "width 16-32": {
+            "gt": 39,
+            "tp": 25,
+            "fp": 15,
+            "fn": 14,
+            "precision": 0.625,
+            "recall": 0.641,
+            "f1": 0.6329,
+            "ap50": 0.5272
+          },
+          "width >=32": {
+            "gt": 140,
+            "tp": 134,
+            "fp": 8,
+            "fn": 6,
+            "precision": 0.9437,
+            "recall": 0.9571,
+            "f1": 0.9504,
+            "ap50": 0.9365
+          }
+        },
+        "nightClip5": {
+          "overall": {
+            "gt": 188,
+            "tp": 168,
+            "fp": 64,
+            "fn": 20,
+            "precision": 0.7241,
+            "recall": 0.8936,
+            "f1": 0.8,
+            "ap50": 0.8536
+          },
+          "width <16": {
+            "gt": 133,
+            "tp": 114,
+            "fp": 48,
+            "fn": 19,
+            "precision": 0.7037,
+            "recall": 0.8571,
+            "f1": 0.7729,
+            "ap50": 0.8064
+          },
+          "width 16-32": {
+            "gt": 45,
+            "tp": 44,
+            "fp": 12,
+            "fn": 1,
+            "precision": 0.7857,
+            "recall": 0.9778,
+            "f1": 0.8713,
+            "ap50": 0.9689
+          },
+          "width >=32": {
+            "gt": 10,
+            "tp": 10,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.7143,
+            "recall": 1.0,
+            "f1": 0.8333,
+            "ap50": 0.8778
+          }
+        }
+      }
+    },
+    "adapted_stage1_tiles_fp32.onnx": {
+      "sha256": "7bfc23591ca5d5661425226fbc485132847b26da07e1dcbf696ec02632b36b19",
+      "metrics": {
+        "all": {
+          "overall": {
+            "gt": 384,
+            "tp": 241,
+            "fp": 335,
+            "fn": 143,
+            "precision": 0.4184,
+            "recall": 0.6276,
+            "f1": 0.5021,
+            "ap50": 0.4003
+          },
+          "width <16": {
+            "gt": 150,
+            "tp": 88,
+            "fp": 266,
+            "fn": 62,
+            "precision": 0.2486,
+            "recall": 0.5867,
+            "f1": 0.3492,
+            "ap50": 0.3136
+          },
+          "width 16-32": {
+            "gt": 84,
+            "tp": 23,
+            "fp": 63,
+            "fn": 61,
+            "precision": 0.2674,
+            "recall": 0.2738,
+            "f1": 0.2706,
+            "ap50": 0.2018
+          },
+          "width >=32": {
+            "gt": 150,
+            "tp": 130,
+            "fp": 6,
+            "fn": 20,
+            "precision": 0.9559,
+            "recall": 0.8667,
+            "f1": 0.9091,
+            "ap50": 0.8595
+          }
+        },
+        "dayClip8": {
+          "overall": {
+            "gt": 196,
+            "tp": 156,
+            "fp": 50,
+            "fn": 40,
+            "precision": 0.7573,
+            "recall": 0.7959,
+            "f1": 0.7761,
+            "ap50": 0.7413
+          },
+          "width <16": {
+            "gt": 17,
+            "tp": 8,
+            "fp": 30,
+            "fn": 9,
+            "precision": 0.2105,
+            "recall": 0.4706,
+            "f1": 0.2909,
+            "ap50": 0.2895
+          },
+          "width 16-32": {
+            "gt": 39,
+            "tp": 18,
+            "fp": 14,
+            "fn": 21,
+            "precision": 0.5625,
+            "recall": 0.4615,
+            "f1": 0.507,
+            "ap50": 0.4688
+          },
+          "width >=32": {
+            "gt": 140,
+            "tp": 130,
+            "fp": 6,
+            "fn": 10,
+            "precision": 0.9559,
+            "recall": 0.9286,
+            "f1": 0.942,
+            "ap50": 0.9209
+          }
+        },
+        "nightClip5": {
+          "overall": {
+            "gt": 188,
+            "tp": 85,
+            "fp": 285,
+            "fn": 103,
+            "precision": 0.2297,
+            "recall": 0.4521,
+            "f1": 0.3047,
+            "ap50": 0.237
+          },
+          "width <16": {
+            "gt": 133,
+            "tp": 80,
+            "fp": 236,
+            "fn": 53,
+            "precision": 0.2532,
+            "recall": 0.6015,
+            "f1": 0.3563,
+            "ap50": 0.3199
+          },
+          "width 16-32": {
+            "gt": 45,
+            "tp": 5,
+            "fp": 49,
+            "fn": 40,
+            "precision": 0.0926,
+            "recall": 0.1111,
+            "f1": 0.101,
+            "ap50": 0.0613
+          },
+          "width >=32": {
+            "gt": 10,
+            "tp": 0,
+            "fp": 0,
+            "fn": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap50": 0.0
+          }
+        }
+      }
+    }
+  }
+}

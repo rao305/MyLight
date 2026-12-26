@@ -145,3 +145,20 @@ def test_onnx_export_static_shape_matches_torch(tmp_path):
     both = (p_onnx > 0) & (p_t > 0)
     assert both.mean() > 0 and ((p_onnx > 0) != (p_t > 0)).mean() < 0.01
     np.testing.assert_allclose(p_onnx[both], p_t[both], atol=1e-4)
+
+
+def test_missed_box_diagnostic_separates_threshold_and_localization():
+    from mylight.perception.det_metrics import missed_box_diagnostic
+
+    gt = np.array([0, 0, 10, 10])
+    exact = np.array([[0, 0, 10, 10]])
+    near = np.array([[5, 5, 15, 15]])
+    assert (
+        missed_box_diagnostic(gt, exact, np.array([0.2]), 0.4)["reason"] == "below_score_threshold"
+    )
+    assert missed_box_diagnostic(gt, exact, np.array([0.8]), 0.4)["reason"] == "matching_contention"
+    assert missed_box_diagnostic(gt, near, np.array([0.8]), 0.4)["reason"] == "poor_localization"
+    assert (
+        missed_box_diagnostic(gt, np.empty((0, 4)), np.empty(0), 0.4)["reason"]
+        == "no_nearby_candidate"
+    )

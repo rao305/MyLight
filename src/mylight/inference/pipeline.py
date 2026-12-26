@@ -295,6 +295,7 @@ class MyLightPipeline:
 
         safety = turn_safety(my["color"], movement, my["temporal_state"])
         my["go"] = safety["go"]
+        my["observed_green"] = safety["observed_green"] and not dec.abstained
         my["caution"] = safety["caution"]
 
         def base(r) -> dict:
