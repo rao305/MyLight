@@ -1,0 +1,429 @@
+{
+  "scope": "exploratory dev-only detector sweep; no classifier or vehicle output",
+  "frames": 100,
+  "configurations": {
+    "1.0": {
+      "detector_p50_ms": 223.47288799994658,
+      "thresholds": {
+        "0.05": {
+          "detection": {
+            "gt": 852,
+            "tp": 461,
+            "fp": 1384,
+            "fn": 391,
+            "precision": 0.2499,
+            "recall": 0.5411,
+            "f1": 0.3419,
+            "ap50": 0.4049
+          },
+          "relevant_box_recall": {
+            "num": 78,
+            "den": 100,
+            "value": 0.78
+          }
+        },
+        "0.1": {
+          "detection": {
+            "gt": 852,
+            "tp": 389,
+            "fp": 485,
+            "fn": 463,
+            "precision": 0.4451,
+            "recall": 0.4566,
+            "f1": 0.4508,
+            "ap50": 0.3759
+          },
+          "relevant_box_recall": {
+            "num": 69,
+            "den": 100,
+            "value": 0.69
+          }
+        },
+        "0.15": {
+          "detection": {
+            "gt": 852,
+            "tp": 340,
+            "fp": 243,
+            "fn": 512,
+            "precision": 0.5832,
+            "recall": 0.3991,
+            "f1": 0.4739,
+            "ap50": 0.3462
+          },
+          "relevant_box_recall": {
+            "num": 66,
+            "den": 100,
+            "value": 0.66
+          }
+        },
+        "0.2": {
+          "detection": {
+            "gt": 852,
+            "tp": 307,
+            "fp": 143,
+            "fn": 545,
+            "precision": 0.6822,
+            "recall": 0.3603,
+            "f1": 0.4716,
+            "ap50": 0.322
+          },
+          "relevant_box_recall": {
+            "num": 66,
+            "den": 100,
+            "value": 0.66
+          }
+        },
+        "0.25": {
+          "detection": {
+            "gt": 852,
+            "tp": 278,
+            "fp": 97,
+            "fn": 574,
+            "precision": 0.7413,
+            "recall": 0.3263,
+            "f1": 0.4531,
+            "ap50": 0.2976
+          },
+          "relevant_box_recall": {
+            "num": 65,
+            "den": 100,
+            "value": 0.65
+          }
+        },
+        "0.3": {
+          "detection": {
+            "gt": 852,
+            "tp": 244,
+            "fp": 55,
+            "fn": 608,
+            "precision": 0.8161,
+            "recall": 0.2864,
+            "f1": 0.424,
+            "ap50": 0.2665
+          },
+          "relevant_box_recall": {
+            "num": 60,
+            "den": 100,
+            "value": 0.6
+          }
+        },
+        "0.35": {
+          "detection": {
+            "gt": 852,
+            "tp": 210,
+            "fp": 36,
+            "fn": 642,
+            "precision": 0.8537,
+            "recall": 0.2465,
+            "f1": 0.3825,
+            "ap50": 0.2332
+          },
+          "relevant_box_recall": {
+            "num": 55,
+            "den": 100,
+            "value": 0.55
+          }
+        },
+        "0.4": {
+          "detection": {
+            "gt": 852,
+            "tp": 184,
+            "fp": 26,
+            "fn": 668,
+            "precision": 0.8762,
+            "recall": 0.216,
+            "f1": 0.3465,
+            "ap50": 0.2067
+          },
+          "relevant_box_recall": {
+            "num": 51,
+            "den": 100,
+            "value": 0.51
+          }
+        }
+      }
+    },
+    "1.5": {
+      "detector_p50_ms": 234.69761199999084,
+      "thresholds": {
+        "0.05": {
+          "detection": {
+            "gt": 852,
+            "tp": 482,
+            "fp": 1431,
+            "fn": 370,
+            "precision": 0.252,
+            "recall": 0.5657,
+            "f1": 0.3486,
+            "ap50": 0.4432
+          },
+          "relevant_box_recall": {
+            "num": 67,
+            "den": 100,
+            "value": 0.67
+          }
+        },
+        "0.1": {
+          "detection": {
+            "gt": 852,
+            "tp": 427,
+            "fp": 512,
+            "fn": 425,
+            "precision": 0.4547,
+            "recall": 0.5012,
+            "f1": 0.4768,
+            "ap50": 0.4201
+          },
+          "relevant_box_recall": {
+            "num": 66,
+            "den": 100,
+            "value": 0.66
+          }
+        },
+        "0.15": {
+          "detection": {
+            "gt": 852,
+            "tp": 375,
+            "fp": 258,
+            "fn": 477,
+            "precision": 0.5924,
+            "recall": 0.4401,
+            "f1": 0.5051,
+            "ap50": 0.3884
+          },
+          "relevant_box_recall": {
+            "num": 62,
+            "den": 100,
+            "value": 0.62
+          }
+        },
+        "0.2": {
+          "detection": {
+            "gt": 852,
+            "tp": 350,
+            "fp": 164,
+            "fn": 502,
+            "precision": 0.6809,
+            "recall": 0.4108,
+            "f1": 0.5124,
+            "ap50": 0.3697
+          },
+          "relevant_box_recall": {
+            "num": 62,
+            "den": 100,
+            "value": 0.62
+          }
+        },
+        "0.25": {
+          "detection": {
+            "gt": 852,
+            "tp": 315,
+            "fp": 99,
+            "fn": 537,
+            "precision": 0.7609,
+            "recall": 0.3697,
+            "f1": 0.4976,
+            "ap50": 0.3398
+          },
+          "relevant_box_recall": {
+            "num": 59,
+            "den": 100,
+            "value": 0.59
+          }
+        },
+        "0.3": {
+          "detection": {
+            "gt": 852,
+            "tp": 284,
+            "fp": 62,
+            "fn": 568,
+            "precision": 0.8208,
+            "recall": 0.3333,
+            "f1": 0.4741,
+            "ap50": 0.311
+          },
+          "relevant_box_recall": {
+            "num": 57,
+            "den": 100,
+            "value": 0.57
+          }
+        },
+        "0.35": {
+          "detection": {
+            "gt": 852,
+            "tp": 256,
+            "fp": 45,
+            "fn": 596,
+            "precision": 0.8505,
+            "recall": 0.3005,
+            "f1": 0.4441,
+            "ap50": 0.2835
+          },
+          "relevant_box_recall": {
+            "num": 54,
+            "den": 100,
+            "value": 0.54
+          }
+        },
+        "0.4": {
+          "detection": {
+            "gt": 852,
+            "tp": 227,
+            "fp": 30,
+            "fn": 625,
+            "precision": 0.8833,
+            "recall": 0.2664,
+            "f1": 0.4094,
+            "ap50": 0.2541
+          },
+          "relevant_box_recall": {
+            "num": 51,
+            "den": 100,
+            "value": 0.51
+          }
+        }
+      }
+    },
+    "2.0": {
+      "detector_p50_ms": 461.5439039998819,
+      "thresholds": {
+        "0.05": {
+          "detection": {
+            "gt": 852,
+            "tp": 499,
+            "fp": 2403,
+            "fn": 353,
+            "precision": 0.172,
+            "recall": 0.5857,
+            "f1": 0.2658,
+            "ap50": 0.4275
+          },
+          "relevant_box_recall": {
+            "num": 69,
+            "den": 100,
+            "value": 0.69
+          }
+        },
+        "0.1": {
+          "detection": {
+            "gt": 852,
+            "tp": 434,
+            "fp": 810,
+            "fn": 418,
+            "precision": 0.3489,
+            "recall": 0.5094,
+            "f1": 0.4141,
+            "ap50": 0.4079
+          },
+          "relevant_box_recall": {
+            "num": 67,
+            "den": 100,
+            "value": 0.67
+          }
+        },
+        "0.15": {
+          "detection": {
+            "gt": 852,
+            "tp": 391,
+            "fp": 390,
+            "fn": 461,
+            "precision": 0.5006,
+            "recall": 0.4589,
+            "f1": 0.4789,
+            "ap50": 0.3864
+          },
+          "relevant_box_recall": {
+            "num": 63,
+            "den": 100,
+            "value": 0.63
+          }
+        },
+        "0.2": {
+          "detection": {
+            "gt": 852,
+            "tp": 360,
+            "fp": 229,
+            "fn": 492,
+            "precision": 0.6112,
+            "recall": 0.4225,
+            "f1": 0.4997,
+            "ap50": 0.3662
+          },
+          "relevant_box_recall": {
+            "num": 62,
+            "den": 100,
+            "value": 0.62
+          }
+        },
+        "0.25": {
+          "detection": {
+            "gt": 852,
+            "tp": 329,
+            "fp": 144,
+            "fn": 523,
+            "precision": 0.6956,
+            "recall": 0.3862,
+            "f1": 0.4966,
+            "ap50": 0.3424
+          },
+          "relevant_box_recall": {
+            "num": 61,
+            "den": 100,
+            "value": 0.61
+          }
+        },
+        "0.3": {
+          "detection": {
+            "gt": 852,
+            "tp": 292,
+            "fp": 105,
+            "fn": 560,
+            "precision": 0.7355,
+            "recall": 0.3427,
+            "f1": 0.4676,
+            "ap50": 0.3111
+          },
+          "relevant_box_recall": {
+            "num": 57,
+            "den": 100,
+            "value": 0.57
+          }
+        },
+        "0.35": {
+          "detection": {
+            "gt": 852,
+            "tp": 264,
+            "fp": 68,
+            "fn": 588,
+            "precision": 0.7952,
+            "recall": 0.3099,
+            "f1": 0.4459,
+            "ap50": 0.2862
+          },
+          "relevant_box_recall": {
+            "num": 53,
+            "den": 100,
+            "value": 0.53
+          }
+        },
+        "0.4": {
+          "detection": {
+            "gt": 852,
+            "tp": 231,
+            "fp": 42,
+            "fn": 621,
+            "precision": 0.8462,
+            "recall": 0.2711,
+            "f1": 0.4107,
+            "ap50": 0.2544
+          },
+          "relevant_box_recall": {
+            "num": 49,
+            "den": 100,
+            "value": 0.49
+          }
+        }
+      }
+    }
+  }
+}

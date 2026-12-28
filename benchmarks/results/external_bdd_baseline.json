@@ -1,0 +1,202 @@
+{
+  "scope": "oracle boxes and colors, no road use, no movement or lane geometry, reconstructed IDs matched all 537 labels across 200 records from validation mirror; geographic independence unverified",
+  "records": 200,
+  "signals": 537,
+  "generic_any_green": {
+    "query": {
+      "queries": 91,
+      "answered": 91,
+      "abstained": 0,
+      "coverage": {
+        "num": 91,
+        "den": 91,
+        "value": 1.0
+      },
+      "abstention_rate": {
+        "num": 0,
+        "den": 91,
+        "value": 0.0
+      },
+      "accuracy_at_coverage": {
+        "num": 87,
+        "den": 91,
+        "value": 0.956
+      },
+      "correct_over_all_queries": {
+        "num": 87,
+        "den": 91,
+        "value": 0.956
+      },
+      "wrong_answers": 4,
+      "wrong_lane_green_events": 3,
+      "wrong_lane_green_rate_over_not_green_queries": {
+        "num": 3,
+        "den": 16,
+        "value": 0.1875
+      },
+      "wrong_lane_green_on_other_lane_green_queries": {
+        "num": 3,
+        "den": 3,
+        "value": 1.0
+      },
+      "green_precision": {
+        "num": 75,
+        "den": 78,
+        "value": 0.9615
+      },
+      "selected_signal_is_governing": {
+        "num": 78,
+        "den": 91,
+        "value": 0.8571
+      },
+      "by_gt_color": {
+        "GREEN": {
+          "n": 75,
+          "answered": 75,
+          "correct": 75,
+          "wrong_lane_green": 0
+        },
+        "RED": {
+          "n": 14,
+          "answered": 14,
+          "correct": 12,
+          "wrong_lane_green": 2
+        },
+        "YELLOW": {
+          "n": 2,
+          "answered": 2,
+          "correct": 0,
+          "wrong_lane_green": 1
+        }
+      },
+      "by_movement": {
+        "UNKNOWN": {
+          "n": 91,
+          "answered": 91,
+          "correct": 87,
+          "wrong_lane_green": 3
+        }
+      },
+      "abstain_reasons": {}
+    },
+    "pair": {
+      "pairs": 537,
+      "positives": 162,
+      "tp": 78,
+      "fp": 22,
+      "fn": 84,
+      "precision": {
+        "num": 78,
+        "den": 100,
+        "value": 0.78
+      },
+      "recall": {
+        "num": 78,
+        "den": 162,
+        "value": 0.4815
+      },
+      "f1": 0.5954
+    }
+  },
+  "original_hgb": {
+    "query": {
+      "queries": 91,
+      "answered": 77,
+      "abstained": 14,
+      "coverage": {
+        "num": 77,
+        "den": 91,
+        "value": 0.8462
+      },
+      "abstention_rate": {
+        "num": 14,
+        "den": 91,
+        "value": 0.1538
+      },
+      "accuracy_at_coverage": {
+        "num": 75,
+        "den": 77,
+        "value": 0.974
+      },
+      "correct_over_all_queries": {
+        "num": 75,
+        "den": 91,
+        "value": 0.8242
+      },
+      "wrong_answers": 2,
+      "wrong_lane_green_events": 0,
+      "wrong_lane_green_rate_over_not_green_queries": {
+        "num": 0,
+        "den": 16,
+        "value": 0.0
+      },
+      "wrong_lane_green_on_other_lane_green_queries": {
+        "num": 0,
+        "den": 3,
+        "value": 0.0
+      },
+      "green_precision": {
+        "num": 61,
+        "den": 61,
+        "value": 1.0
+      },
+      "selected_signal_is_governing": {
+        "num": 66,
+        "den": 77,
+        "value": 0.8571
+      },
+      "by_gt_color": {
+        "GREEN": {
+          "n": 75,
+          "answered": 63,
+          "correct": 61,
+          "wrong_lane_green": 0
+        },
+        "RED": {
+          "n": 14,
+          "answered": 12,
+          "correct": 12,
+          "wrong_lane_green": 0
+        },
+        "YELLOW": {
+          "n": 2,
+          "answered": 2,
+          "correct": 2,
+          "wrong_lane_green": 0
+        }
+      },
+      "by_movement": {
+        "UNKNOWN": {
+          "n": 91,
+          "answered": 77,
+          "correct": 75,
+          "wrong_lane_green": 0
+        }
+      },
+      "abstain_reasons": {
+        "governing signals conflict: GREEN vs RED": 12,
+        "max association score 0.01 below 0.10": 1,
+        "max association score 0.02 below 0.10": 1
+      }
+    },
+    "pair": {
+      "pairs": 537,
+      "positives": 162,
+      "tp": 119,
+      "fp": 75,
+      "fn": 43,
+      "precision": {
+        "num": 119,
+        "den": 194,
+        "value": 0.6134
+      },
+      "recall": {
+        "num": 119,
+        "den": 162,
+        "value": 0.7346
+      },
+      "f1": 0.6685,
+      "average_precision": 0.7049
+    }
+  }
+}

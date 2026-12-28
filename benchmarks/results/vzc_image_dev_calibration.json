@@ -1,0 +1,119 @@
+{
+  "selection_scope": "development-only; require more correct queries and relevant lights, no increased wrong greens, >=75% detector precision, and no decrease in pair precision",
+  "feasible": 163,
+  "selected_configuration": "vzc_image_dev_scale15_025",
+  "scale": 1.5,
+  "detector_threshold": 0.25,
+  "sweep_decode": true,
+  "thresholds": {
+    "min_score": 0.1,
+    "select": 0.3,
+    "green_min_score": 0.3
+  },
+  "selected_dev_metrics": {
+    "query": {
+      "queries": 86,
+      "answered": 49,
+      "abstained": 37,
+      "coverage": {
+        "num": 49,
+        "den": 86,
+        "value": 0.5698
+      },
+      "abstention_rate": {
+        "num": 37,
+        "den": 86,
+        "value": 0.4302
+      },
+      "accuracy_at_coverage": {
+        "num": 45,
+        "den": 49,
+        "value": 0.9184
+      },
+      "correct_over_all_queries": {
+        "num": 45,
+        "den": 86,
+        "value": 0.5233
+      },
+      "wrong_answers": 4,
+      "wrong_lane_green_events": 1,
+      "wrong_lane_green_rate_over_not_green_queries": {
+        "num": 1,
+        "den": 66,
+        "value": 0.0152
+      },
+      "wrong_lane_green_on_other_lane_green_queries": {
+        "num": 1,
+        "den": 11,
+        "value": 0.0909
+      },
+      "green_precision": {
+        "num": 6,
+        "den": 7,
+        "value": 0.8571
+      },
+      "selected_signal_is_governing": {
+        "num": 29,
+        "den": 49,
+        "value": 0.5918
+      },
+      "by_gt_color": {
+        "GREEN": {
+          "n": 20,
+          "answered": 7,
+          "correct": 6,
+          "wrong_lane_green": 0
+        },
+        "RED": {
+          "n": 54,
+          "answered": 40,
+          "correct": 39,
+          "wrong_lane_green": 1
+        },
+        "YELLOW": {
+          "n": 12,
+          "answered": 2,
+          "correct": 0,
+          "wrong_lane_green": 0
+        }
+      },
+      "by_movement": {
+        "UNKNOWN": {
+          "n": 86,
+          "answered": 49,
+          "correct": 45,
+          "wrong_lane_green": 1
+        }
+      },
+      "abstain_reasons": {
+        "governing signal unreadable": 12,
+        "no signal detected": 10,
+        "max association score 0.05 below 0.10": 3,
+        "max association score 0.08 below 0.10": 2,
+        "green association score 0.28 below 0.30": 2,
+        "max association score 0.01 below 0.10": 2,
+        "governing signals conflict: GREEN vs RED": 2,
+        "green association score 0.25 below 0.30": 1
+      }
+    },
+    "pair": {
+      "pairs": 414,
+      "positives": 59,
+      "tp": 37,
+      "fp": 44,
+      "fn": 22,
+      "precision": {
+        "num": 37,
+        "den": 81,
+        "value": 0.4568
+      },
+      "recall": {
+        "num": 37,
+        "den": 59,
+        "value": 0.6271
+      },
+      "f1": 0.5286,
+      "average_precision": 0.504
+    }
+  }
+}
