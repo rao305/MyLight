@@ -1,0 +1,4 @@
+{
+  "gate": "strictly more correct and relevant predictions; no additional wrong greens; detector precision >=75%; selected on dev before test",
+  "selected": null
+}

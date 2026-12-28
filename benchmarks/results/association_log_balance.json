@@ -1,0 +1,449 @@
+{
+  "experiment": "inverse-square-root log-frequency weight; unchanged labels and thresholds",
+  "sklearn": "1.8.0",
+  "training_logs": 65,
+  "training_pairs": 48344,
+  "validation": {
+    "original": {
+      "query": {
+        "queries": 289,
+        "answered": 256,
+        "abstained": 33,
+        "coverage": {
+          "num": 256,
+          "den": 289,
+          "value": 0.8858
+        },
+        "abstention_rate": {
+          "num": 33,
+          "den": 289,
+          "value": 0.1142
+        },
+        "accuracy_at_coverage": {
+          "num": 256,
+          "den": 256,
+          "value": 1.0
+        },
+        "correct_over_all_queries": {
+          "num": 256,
+          "den": 289,
+          "value": 0.8858
+        },
+        "wrong_answers": 0,
+        "wrong_lane_green_events": 0,
+        "wrong_lane_green_rate_over_not_green_queries": {
+          "num": 0,
+          "den": 78,
+          "value": 0.0
+        },
+        "wrong_lane_green_on_other_lane_green_queries": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "green_precision": {
+          "num": 208,
+          "den": 208,
+          "value": 1.0
+        },
+        "selected_signal_is_governing": {
+          "num": 230,
+          "den": 256,
+          "value": 0.8984
+        },
+        "by_gt_color": {
+          "GREEN": {
+            "n": 211,
+            "answered": 208,
+            "correct": 208,
+            "wrong_lane_green": 0
+          },
+          "RED": {
+            "n": 78,
+            "answered": 48,
+            "correct": 48,
+            "wrong_lane_green": 0
+          }
+        },
+        "by_movement": {
+          "STRAIGHT": {
+            "n": 161,
+            "answered": 128,
+            "correct": 128,
+            "wrong_lane_green": 0
+          },
+          "UNKNOWN": {
+            "n": 128,
+            "answered": 128,
+            "correct": 128,
+            "wrong_lane_green": 0
+          }
+        },
+        "abstain_reasons": {
+          "no signal detected": 15,
+          "max association score 0.01 below 0.10": 10,
+          "max association score 0.00 below 0.10": 2,
+          "max association score 0.02 below 0.10": 2,
+          "max association score 0.03 below 0.10": 1,
+          "max association score 0.10 below 0.10": 1,
+          "governing signals conflict: GREEN vs RED": 1,
+          "max association score 0.07 below 0.10": 1
+        }
+      },
+      "pair": {
+        "pairs": 1465,
+        "positives": 481,
+        "tp": 457,
+        "fp": 56,
+        "fn": 24,
+        "precision": {
+          "num": 457,
+          "den": 513,
+          "value": 0.8908
+        },
+        "recall": {
+          "num": 457,
+          "den": 481,
+          "value": 0.9501
+        },
+        "f1": 0.9195,
+        "average_precision": 0.9185
+      }
+    },
+    "log_balanced": {
+      "query": {
+        "queries": 289,
+        "answered": 257,
+        "abstained": 32,
+        "coverage": {
+          "num": 257,
+          "den": 289,
+          "value": 0.8893
+        },
+        "abstention_rate": {
+          "num": 32,
+          "den": 289,
+          "value": 0.1107
+        },
+        "accuracy_at_coverage": {
+          "num": 257,
+          "den": 257,
+          "value": 1.0
+        },
+        "correct_over_all_queries": {
+          "num": 257,
+          "den": 289,
+          "value": 0.8893
+        },
+        "wrong_answers": 0,
+        "wrong_lane_green_events": 0,
+        "wrong_lane_green_rate_over_not_green_queries": {
+          "num": 0,
+          "den": 78,
+          "value": 0.0
+        },
+        "wrong_lane_green_on_other_lane_green_queries": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "green_precision": {
+          "num": 209,
+          "den": 209,
+          "value": 1.0
+        },
+        "selected_signal_is_governing": {
+          "num": 225,
+          "den": 257,
+          "value": 0.8755
+        },
+        "by_gt_color": {
+          "GREEN": {
+            "n": 211,
+            "answered": 209,
+            "correct": 209,
+            "wrong_lane_green": 0
+          },
+          "RED": {
+            "n": 78,
+            "answered": 48,
+            "correct": 48,
+            "wrong_lane_green": 0
+          }
+        },
+        "by_movement": {
+          "STRAIGHT": {
+            "n": 161,
+            "answered": 129,
+            "correct": 129,
+            "wrong_lane_green": 0
+          },
+          "UNKNOWN": {
+            "n": 128,
+            "answered": 128,
+            "correct": 128,
+            "wrong_lane_green": 0
+          }
+        },
+        "abstain_reasons": {
+          "no signal detected": 15,
+          "max association score 0.01 below 0.10": 10,
+          "max association score 0.00 below 0.10": 2,
+          "max association score 0.02 below 0.10": 2,
+          "max association score 0.03 below 0.10": 1,
+          "max association score 0.06 below 0.10": 1,
+          "max association score 0.05 below 0.10": 1
+        }
+      },
+      "pair": {
+        "pairs": 1465,
+        "positives": 481,
+        "tp": 456,
+        "fp": 57,
+        "fn": 25,
+        "precision": {
+          "num": 456,
+          "den": 513,
+          "value": 0.8889
+        },
+        "recall": {
+          "num": 456,
+          "den": 481,
+          "value": 0.948
+        },
+        "f1": 0.9175,
+        "average_precision": 0.9119
+      }
+    }
+  },
+  "validation_gate_passed": true,
+  "historical_regression": {
+    "original": {
+      "query": {
+        "queries": 272,
+        "answered": 246,
+        "abstained": 26,
+        "coverage": {
+          "num": 246,
+          "den": 272,
+          "value": 0.9044
+        },
+        "abstention_rate": {
+          "num": 26,
+          "den": 272,
+          "value": 0.0956
+        },
+        "accuracy_at_coverage": {
+          "num": 242,
+          "den": 246,
+          "value": 0.9837
+        },
+        "correct_over_all_queries": {
+          "num": 242,
+          "den": 272,
+          "value": 0.8897
+        },
+        "wrong_answers": 4,
+        "wrong_lane_green_events": 3,
+        "wrong_lane_green_rate_over_not_green_queries": {
+          "num": 3,
+          "den": 98,
+          "value": 0.0306
+        },
+        "wrong_lane_green_on_other_lane_green_queries": {
+          "num": 3,
+          "den": 18,
+          "value": 0.1667
+        },
+        "green_precision": {
+          "num": 162,
+          "den": 165,
+          "value": 0.9818
+        },
+        "selected_signal_is_governing": {
+          "num": 226,
+          "den": 246,
+          "value": 0.9187
+        },
+        "by_gt_color": {
+          "GREEN": {
+            "n": 174,
+            "answered": 163,
+            "correct": 162,
+            "wrong_lane_green": 0
+          },
+          "RED": {
+            "n": 84,
+            "answered": 69,
+            "correct": 66,
+            "wrong_lane_green": 3
+          },
+          "YELLOW": {
+            "n": 14,
+            "answered": 14,
+            "correct": 14,
+            "wrong_lane_green": 0
+          }
+        },
+        "by_movement": {
+          "LEFT": {
+            "n": 70,
+            "answered": 45,
+            "correct": 41,
+            "wrong_lane_green": 3
+          },
+          "STRAIGHT": {
+            "n": 95,
+            "answered": 94,
+            "correct": 94,
+            "wrong_lane_green": 0
+          },
+          "UNKNOWN": {
+            "n": 107,
+            "answered": 107,
+            "correct": 107,
+            "wrong_lane_green": 0
+          }
+        },
+        "abstain_reasons": {
+          "governing signals conflict: GREEN vs RED": 22,
+          "governing signals conflict: GREEN vs YELLOW": 2,
+          "governing signal unreadable": 1,
+          "no signal detected": 1
+        }
+      },
+      "pair": {
+        "pairs": 1461,
+        "positives": 543,
+        "tp": 481,
+        "fp": 104,
+        "fn": 62,
+        "precision": {
+          "num": 481,
+          "den": 585,
+          "value": 0.8222
+        },
+        "recall": {
+          "num": 481,
+          "den": 543,
+          "value": 0.8858
+        },
+        "f1": 0.8528,
+        "average_precision": 0.8709
+      }
+    },
+    "log_balanced": {
+      "query": {
+        "queries": 272,
+        "answered": 248,
+        "abstained": 24,
+        "coverage": {
+          "num": 248,
+          "den": 272,
+          "value": 0.9118
+        },
+        "abstention_rate": {
+          "num": 24,
+          "den": 272,
+          "value": 0.0882
+        },
+        "accuracy_at_coverage": {
+          "num": 243,
+          "den": 248,
+          "value": 0.9798
+        },
+        "correct_over_all_queries": {
+          "num": 243,
+          "den": 272,
+          "value": 0.8934
+        },
+        "wrong_answers": 5,
+        "wrong_lane_green_events": 3,
+        "wrong_lane_green_rate_over_not_green_queries": {
+          "num": 3,
+          "den": 98,
+          "value": 0.0306
+        },
+        "wrong_lane_green_on_other_lane_green_queries": {
+          "num": 3,
+          "den": 18,
+          "value": 0.1667
+        },
+        "green_precision": {
+          "num": 164,
+          "den": 167,
+          "value": 0.982
+        },
+        "selected_signal_is_governing": {
+          "num": 227,
+          "den": 248,
+          "value": 0.9153
+        },
+        "by_gt_color": {
+          "GREEN": {
+            "n": 174,
+            "answered": 166,
+            "correct": 164,
+            "wrong_lane_green": 0
+          },
+          "RED": {
+            "n": 84,
+            "answered": 68,
+            "correct": 65,
+            "wrong_lane_green": 3
+          },
+          "YELLOW": {
+            "n": 14,
+            "answered": 14,
+            "correct": 14,
+            "wrong_lane_green": 0
+          }
+        },
+        "by_movement": {
+          "LEFT": {
+            "n": 70,
+            "answered": 48,
+            "correct": 43,
+            "wrong_lane_green": 3
+          },
+          "STRAIGHT": {
+            "n": 95,
+            "answered": 94,
+            "correct": 94,
+            "wrong_lane_green": 0
+          },
+          "UNKNOWN": {
+            "n": 107,
+            "answered": 106,
+            "correct": 106,
+            "wrong_lane_green": 0
+          }
+        },
+        "abstain_reasons": {
+          "governing signals conflict: GREEN vs RED": 21,
+          "governing signal unreadable": 2,
+          "no signal detected": 1
+        }
+      },
+      "pair": {
+        "pairs": 1461,
+        "positives": 543,
+        "tp": 481,
+        "fp": 103,
+        "fn": 62,
+        "precision": {
+          "num": 481,
+          "den": 584,
+          "value": 0.8236
+        },
+        "recall": {
+          "num": 481,
+          "den": 543,
+          "value": 0.8858
+        },
+        "f1": 0.8536,
+        "average_precision": 0.8704
+      }
+    }
+  }
+}
